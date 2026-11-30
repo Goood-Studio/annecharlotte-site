@@ -284,7 +284,9 @@ body.en-cours .wa-flottant { display: none; }
   // Belgique : toutes les pilules du répertoire CBIP (version du 19/11/2026).
   // France : les plus courantes. « Nom|œstrogène (ou -)|progestatif ».
   var OES = { ee: 'éthinylestradiol', e2: 'estradiol', e4: 'estétrol' };
-  var MOL = { lng: 'lévonorgestrel', dsg: 'désogestrel', gsd: 'gestodène', drsp: 'drospirénone', dng: 'diénogest', ngm: 'norgestimate', cma: 'chlormadinone', cpa: 'cyprotérone', nomac: 'nomégestrol' };
+  var MOL = { lng: 'lévonorgestrel', dsg: 'désogestrel', gsd: 'gestodène', drsp: 'drospirénone', dng: 'diénogest', ngm: 'norgestimate', cma: 'chlormadinone', cpa: 'cyprotérone', nomac: 'nomégestrol', lyn: 'lynestrénol', net: 'noréthistérone' };
+  // 4e champ (facultatif) : prise hors contraception (CBIP 6.6 « Progestatifs utilisés hors contraception » et Ryeqo).
+  var NOTES = { endo: 'pour l’endométriose', hors: 'prescrite hors contraception', endofib: 'pour l’endométriose ou les fibromes' };
   var LISTE = [
     // Belgique, combinées
     'Annaïs 20|ee|drsp', 'Annaïs 30|ee|drsp', 'Annaïs Continu|ee|drsp', 'Bellina|ee|cma', 'Cibel|ee|ngm', 'Cibel Continu|ee|ngm',
@@ -306,6 +308,9 @@ body.en-cours .wa-flottant { display: none; }
     'Jasminelle Continu|ee|drsp', 'Convuline|ee|drsp', 'Rimendia|ee|drsp', 'Belanette|ee|drsp', 'Effiprev|ee|ngm', 'Triafemi|ee|ngm',
     'Tricilest|ee|ngm', 'Belara|ee|cma', 'Belaracontinu|ee|cma', 'Diane 35|ee|cpa', 'Minerva|ee|cpa', 'Evepar|ee|cpa', 'Holgyème|ee|cpa',
     'Optimizette|-|dsg', 'Antigone|-|dsg', 'Clareal|-|dsg', 'Microval|-|lng',
+    // Progestatifs pris hors contraception (endométriose surtout) : Belgique (CBIP 6.6.1 et Ryeqo), puis France
+    'Dimetrum|-|dng|endo', 'Visannette|-|dng|endo', 'Pauline|-|dng|endo', 'Lutényl|-|nomac|hors', 'Orgametril|-|lyn|hors',
+    'Ryeqo|e2|net|endofib', 'Visanne|-|dng|endo', 'Lutéran|-|cma|hors', 'Diénogest (générique)|-|dng|endo',
     // Les génériques au nom de la molécule
     'Désogestrel (générique)|-|dsg', 'Lévonorgestrel + éthinylestradiol (générique)|ee|lng', 'Désogestrel + éthinylestradiol (générique)|ee|dsg',
     'Gestodène + éthinylestradiol (générique)|ee|gsd', 'Drospirénone + éthinylestradiol (générique)|ee|drsp'
@@ -313,12 +318,20 @@ body.en-cours .wa-flottant { display: none; }
   function norm(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   var PILULES = LISTE.map(function (l) {
     var p = l.split('|');
-    return { nom: p[0], oes: p[1] === '-' ? null : p[1], pro: p[2], id: norm(p[0]).replace(/ /g, '-').slice(0, 40),
-      cherche: norm(p[0] + ' ' + (p[1] === '-' ? '' : OES[p[1]]) + ' ' + MOL[p[2]]) };
+    return { nom: p[0], oes: p[1] === '-' ? null : p[1], pro: p[2], note: p[3] || null, id: norm(p[0]).replace(/ /g, '-').slice(0, 40),
+      cherche: norm(p[0] + ' ' + (p[1] === '-' ? '' : OES[p[1]]) + ' ' + MOL[p[2]] + (p[3] === 'endofib' ? ' relugolix' : '')) };
   });
   var PAR_ID = {}; PILULES.forEach(function (p) { PAR_ID[p.id] = p; });
-  function typePilule(p) { return p.oes ? 'Combinée' : 'Progestative seule'; }
-  function molecules(p) { return p.oes ? OES[p.oes] + ' + ' + MOL[p.pro] : MOL[p.pro]; }
+  // combinee, progestative, ou autre (Ryeqo : rélugolix + estradiol + noréthistérone).
+  function typeCode(p) { return p.note === 'endofib' ? 'autre' : p.oes ? 'combinee' : 'progestative'; }
+  function typePilule(p) {
+    var t = { combinee: 'Combinée', progestative: 'Progestative seule', autre: 'Traitement hormonal' }[typeCode(p)];
+    return p.note ? t + ', ' + NOTES[p.note] : t;
+  }
+  function molecules(p) {
+    if (p.note === 'endofib') return 'rélugolix + ' + OES[p.oes] + ' + ' + MOL[p.pro];
+    return p.oes ? OES[p.oes] + ' + ' + MOL[p.pro] : MOL[p.pro];
+  }
   function chercher(q) {
     var n = norm(q); if (n.length < 2) return [];
     var mots = n.split(' ');
@@ -525,7 +538,7 @@ body.en-cours .wa-flottant { display: none; }
     var p = PAR_ID[etat.pilule];
     var corps = JSON.stringify({
       outil: 'pilule', via: arrivee.via, source: arrivee.source,
-      reponses: { v: 2, pilule: p ? p.id : 'inconnue', type: p ? (p.oes ? 'combinee' : 'progestative') : 'nsp', progestatif: p ? p.pro : null,
+      reponses: { v: 2, pilule: p ? p.id : 'inconnue', type: p ? typeCode(p) : 'nsp', progestatif: p ? p.pro : null,
         duree: etat.duree, dims: etat.dims, priorite: etat.priorite }
     });
     var parti = false;
