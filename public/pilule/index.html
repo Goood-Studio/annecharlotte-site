@@ -138,15 +138,6 @@ textarea:focus { outline: 3px solid var(--rose); outline-offset: 1px; }
 .piste-corps .label:first-child { margin-top: 0; }
 .piste-corps p { margin: 4px 0 0; }
 .comprendre { font-style: italic; font-weight: 500; }
-.semaine { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 12px 0 14px; }
-.semaine input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.semaine label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); font-weight: 600; font-size: 14px; cursor: pointer; }
-.semaine label i { font-style: normal; font-size: 16px; line-height: 1; color: transparent; }
-.semaine input:checked + label { background: var(--forest); border-color: var(--forest); color: #fff; }
-.semaine input:checked + label i { color: #fff; }
-.semaine input:focus-visible + label { outline: 3px solid var(--rose); outline-offset: 2px; }
-.test label.note-label { display: block; font-weight: 600; font-size: 15px; margin: 0 0 6px; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .garder { border: 2px solid var(--forest); background: transparent; }
 .garder ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }
 
@@ -176,33 +167,6 @@ body.en-cours .wa-flottant { display: none; }
 }
 @media (max-width: 420px) { .question { padding: 14px 12px; } }
 
-/* Feuille imprimée : le test de 7 jours, en A4 */
-#impression { display: none; }
-@media print {
-  @page { size: A4 portrait; margin: 12mm; }
-  body { background: #fff; font-size: 10pt; }
-  body.carnet-pret > *:not(#impression) { display: none !important; }
-  .wa-flottant { display: none !important; }
-  body.carnet-pret #impression { display: block; color: #24382b; font-family: Poppins, system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .imp-entete { display: flex; justify-content: space-between; font-size: 8pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #5d6b60; border-bottom: 1px solid #ddd5c5; padding-bottom: 3mm; }
-  .imp-titre { font-family: Archivo, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 24pt; line-height: 1; margin: 6mm 0 2.5mm; }
-  .imp-surligne { display: inline-block; background: #e5b3aa; border-radius: 3mm; padding: 1.5mm 4mm; font-family: Archivo, sans-serif; font-weight: 800; font-style: italic; font-size: 11pt; }
-  .imp-intro { font-size: 9.5pt; margin: 4mm 0 0; }
-  .imp-piste { margin: 4mm 0 0; background: #fbecea; border-radius: 3mm; padding: 3mm 4mm; font-size: 10pt; }
-  table.imp { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 5mm; }
-  table.imp th, table.imp td { border: .3mm solid #ddd5c5; padding: 5mm 1.6mm; text-align: center; vertical-align: middle; font-size: 9pt; }
-  table.imp thead th { background: #2e4a38; color: #fff; font-weight: 600; padding: 2.5mm 1.6mm; }
-  table.imp th.q { text-align: left; width: 44mm; background: #f7f4ed; color: #24382b; font-weight: 600; }
-  table.imp th.q small { display: block; font-weight: 400; color: #5d6b60; font-size: 7.5pt; }
-  .opt { display: inline-block; min-width: 4.6mm; margin: 0 .4mm; font-weight: 600; }
-  .case { display: inline-block; width: 5mm; height: 5mm; border: .35mm solid #2e4a38; border-radius: 1mm; vertical-align: middle; line-height: 4.6mm; font-size: 9pt; }
-  .case.on { background: #2e4a38; color: #fff; }
-  td.texte { height: 48mm; }
-  .imp-fin { border: .3mm solid #ddd5c5; border-radius: 3mm; padding: 3mm; min-height: 42mm; margin-top: 5mm; font-size: 9pt; }
-  .imp-fin b { display: block; font-size: 9.5pt; margin-bottom: 1.5mm; }
-  .imp-pied { margin-top: 5mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 8pt; color: #5d6b60; }
-  .imp-pied b { color: #24382b; }
-}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Depuis ta pilule, qu’est-ce qui a changé ? Le bilan", "url": "https://www.annecharlotte.be/pilule/", "inLanguage": "fr-BE", "description": "Le bilan de la vidéo sur la pilule, en 2 minutes : ce qui a bougé dans ta faim, tes envies et ton ventre, par où on commence, et un test de 7 jours sans calories ni pesée.", "image": "https://www.annecharlotte.be/pilule/og.jpg", "author": {"@type": "Person", "name": "Anne-Charlotte Jalhay", "jobTitle": "Diététicienne agréée", "url": "https://www.annecharlotte.be/"}}</script>
 </head>
@@ -230,7 +194,7 @@ body.en-cours .wa-flottant { display: none; }
       <ul class="dedans">
         <li>3 petites étapes&nbsp;: ta pilule, ce qui a changé, ce qui te pèse</li>
         <li>Ta carte, et par où on commence</li>
-        <li>Un test de 7 jours, sans calories ni pesée</li>
+        <li>Ton test de 7 jours à télécharger, sans calories ni pesée</li>
       </ul>
       <p class="rassure"><b>Tes réponses restent sur ton téléphone.</b> À la fin, tu choisis si tu veux les partager, de façon anonyme. Ce bilan t’aide à observer&nbsp;: il ne pose pas de diagnostic et ne dit pas si ta pilule est en cause.</p>
     </div>
@@ -261,7 +225,6 @@ body.en-cours .wa-flottant { display: none; }
 <a class="wa-flottant" href="https://wa.me/32472629195?text=Bonjour%2C%20je%20suis%20sur%20votre%20site%20et%20j%E2%80%99ai%20une%20question%20%3A%20" aria-label="Poser une question sur WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M16 2.9C8.8 2.9 3 8.7 3 15.9c0 2.3.6 4.5 1.8 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.8 13-13S23.2 2.9 16 2.9zm0 23.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.700-1.6-5.7 0-5.9 4.8-10.7 10.7-10.7s10.7 4.8 10.7 10.7-4.8 10.7-10.7 10.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span class="wa-texte">Une question ?</span></a>
 
 
-<div id="impression" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -387,7 +350,7 @@ body.en-cours .wa-flottant { display: none; }
   }
 
   // ── L'état, gardé sur l'appareil ───────────────────────────────
-  function vide() { return { etape: -1, fini: false, pilule: null, duree: null, dims: {}, priorite: null, partage: false, essaye: {}, note: '' }; }
+  function vide() { return { etape: -1, fini: false, pilule: null, duree: null, dims: {}, priorite: null, partage: false }; }
   var etat = vide();
   function charger() {
     try { var t = localStorage.getItem(CLE); if (t) { var o = JSON.parse(t); if (o && typeof o === 'object') etat = Object.assign(vide(), o); } } catch (e) {}
@@ -601,11 +564,9 @@ body.en-cours .wa-flottant { display: none; }
       '<span class="label">Ce qu’on cherche à comprendre</span><p class="comprendre">' + esc(fr(ps.comprendre)) + '</p>' +
       '<span class="label">Le test</span><p>' + esc(fr(ps.test)) + '</p></div></div>';
 
-    h += '<div class="bloc test" id="test"><h3>Ton test de 7 jours</h3><p>Ton habitude de la semaine&nbsp;: <b>' + esc(fr(ps.habitude)) + '</b>. Tu coches chaque jour où tu l’as essayée. Pas de calories, pas de pesée.</p><div class="semaine" role="group" aria-label="Les jours où tu as essayé">';
-    for (var j = 1; j <= 7; j++) h += '<input type="checkbox" id="j' + j + '" data-jour="' + j + '"' + (etat.essaye[j] ? ' checked' : '') + '><label for="j' + j + '">J' + j + '<i aria-hidden="true">✓</i></label>';
-    h += '</div><label class="note-label" for="note">Ce que je remarque</label><textarea id="note" placeholder="Ma faim le soir, mes envies, mon énergie…">' + esc(etat.note) + '</textarea>';
-    h += '<div class="actions"><button type="button" class="btn btn-contour" id="imprimer">Imprimer mon test</button></div>';
-    h += '<p class="petit" style="margin-top:10px">Ça reste sur ce téléphone&nbsp;: garde la page en favori. Et si ça te prend la tête, tu peux t’arrêter.</p></div>';
+    h += '<div class="bloc test" id="test"><h3>Ton test de 7 jours</h3><p>Ton habitude de la semaine&nbsp;: <b>' + esc(fr(ps.habitude)) + '</b>.</p>' +
+      '<p>Tout est sur une feuille&nbsp;: tu la gardes sur ton téléphone ou tu l’imprimes, et tu coches chaque jour. Pas de calories, pas de pesée.</p>' +
+      '<a class="bouton" href="' + fichierTest(prio) + '"><b>Télécharger mon test</b><span>PDF gratuit · 1 page</span></a></div>';
 
     var garder = [];
     if (stats('emotions').v >= 1 || stats('restriction').v >= 2) garder.push('Si tu as souvent l’impression de perdre le contrôle en mangeant, ou si la nourriture prend beaucoup de place dans ta tête, tu n’as pas à gérer ça seule. Parles-en à ton médecin, ou à une diététicienne formée aux troubles alimentaires.');
@@ -616,43 +577,19 @@ body.en-cours .wa-flottant { display: none; }
     h += '<p class="recommencer"><button type="button" class="lien" id="refaire">Refaire le bilan</button></p>';
 
     var sec = $('#resultat'); sec.innerHTML = h;
-    sec.querySelector('.semaine').addEventListener('change', function (e) { var j = e.target.dataset.jour; if (j) { etat.essaye[j] = e.target.checked; sauver(); } });
-    $('#note').addEventListener('input', function (e) { etat.note = e.target.value; sauver(); });
-    $('#imprimer').addEventListener('click', function () { preparerImpression(); window.print(); });
     $('#refaire').addEventListener('click', function () {
-      if (!confirm('Refaire le bilan ? Tes réponses repartent de zéro. Ton test de 7 jours est gardé.')) return;
-      var essaye = etat.essaye, note = etat.note; etat = vide(); etat.essaye = essaye; etat.note = note; sauver(); allerEtape(0, true);
+      if (!confirm('Refaire le bilan ? Tes réponses repartent de zéro.')) return;
+      etat = vide(); sauver(); allerEtape(0, true);
     });
     window.scrollTo(0, 0);
     sec.querySelector('h2').focus({ preventScroll: true });
     if (pousser) history.pushState({ r: 1 }, '', '#resultat');
   }
 
-  // ── Impression : une feuille A4 ────────────────────────────────
-  function preparerImpression() {
-    var ps = piste(prioritaire());
-    var h = '<div class="imp-entete"><span>Je t’ai fait un truc</span><span>@annecharlotte.diet</span></div>';
-    h += '<div class="imp-titre">Mon test de 7 jours</div><span class="imp-surligne">Pas de calories. Pas de pesée.</span>';
-    h += '<p class="imp-intro">Une minute par jour. Tu coches, tu entoures, tu notes ce que tu remarques. Si ça te prend la tête, tu peux t’arrêter.</p>';
-    h += '<div class="imp-piste"><b>Mon habitude de la semaine&nbsp;:</b> ' + esc(fr(ps.habitude)) + '</div>';
-    h += '<table class="imp"><thead><tr><th class="q" style="background:#2e4a38;color:#fff">Jour</th>';
-    for (var j = 1; j <= 7; j++) h += '<th>J' + j + '</th>';
-    h += '</tr></thead><tbody><tr><th class="q">J’ai essayé mon habitude</th>';
-    for (j = 1; j <= 7; j++) h += '<td><span class="case' + (etat.essaye[j] ? ' on' : '') + '">' + (etat.essaye[j] ? '✓' : '') + '</span></td>';
-    h += '</tr><tr><th class="q">Ma faim<small>− petite · = normale · + grande</small></th>';
-    for (j = 1; j <= 7; j++) h += '<td><span class="opt">−</span><span class="opt">=</span><span class="opt">+</span></td>';
-    h += '</tr><tr><th class="q">Mon énergie<small>− basse · = moyenne · + bonne</small></th>';
-    for (j = 1; j <= 7; j++) h += '<td><span class="opt">−</span><span class="opt">=</span><span class="opt">+</span></td>';
-    h += '</tr><tr><th class="q">Ce que je remarque</th>';
-    for (j = 1; j <= 7; j++) h += '<td class="texte"></td>';
-    h += '</tr></tbody></table>';
-    h += '<div class="imp-fin"><b>Au bout des 7 jours, ce que j’ai découvert</b>' + esc(etat.note || '') + '</div>';
-    h += '<div class="imp-pied"><span>Envie qu’on regarde ça ensemble&nbsp;? <b>annecharlotte.be/bilan</b></span><span>Anne-Charlotte Jalhay, diététicienne agréée</span></div>';
-    $('#impression').innerHTML = h;
-    document.body.classList.add('carnet-pret');
+  // ── Le PDF du test : un par piste, l'habitude déjà écrite dessus ──
+  function fichierTest(id) {
+    return 'test-7-jours-' + id + (id === 'faim' && stats('faim').v < 0 ? '-moins' : '') + '-anne-charlotte.pdf';
   }
-  window.addEventListener('beforeprint', function () { if (!$('#resultat').hidden) preparerImpression(); });
-  window.addEventListener('afterprint', function () { document.body.classList.remove('carnet-pret'); });
 
   // ── Démarrage ──────────────────────────────────────────────────
   function majAccueil() {
@@ -672,7 +609,7 @@ body.en-cours .wa-flottant { display: none; }
     r.innerHTML = 'Ou <button type="button" class="lien" id="zero">recommencer à zéro</button>';
     r.hidden = false;
     $('#zero').addEventListener('click', function () {
-      if (!confirm('Recommencer à zéro ? Tes réponses et ton test seront effacés de ce téléphone.')) return;
+      if (!confirm('Recommencer à zéro ? Tes réponses seront effacées de ce téléphone.')) return;
       etat = vide(); try { localStorage.removeItem(CLE); } catch (e) {} majAccueil();
     });
   }
