@@ -7,9 +7,17 @@
 // liste d'attente (#prevenir, lien depuis /bingo/suite/). Prix : 59 € (puis 79 €) ou 119 € avec un appel ;
 // à deux, 99 € et 199 € (choix Seule / À deux en bas de page).
 // Le jour de l'ouverture : remplacer les <span aria-disabled> par des liens vers le bilan.
+// 01/12/2026 : textes repris avec ses mots des vidéos YouTube (photos « juste pour voir », « on n'enlève rien,
+// on ajoute », « même assiette, pas la même vie », « si t'as faim, tu manges »), profils alignés sur le bilan
+// (« Depuis les enfants », « Depuis la pilule »), frise en 6 semaines, sa vidéo dans « Ma méthode ».
 import Base from '../../layouts/Base.astro';
 import ListeAttente from '../../components/ListeAttente.astro';
 import Reseaux from '../../components/Reseaux.astro';
+import VideoCarte from '../../components/VideoCarte.astro';
+import { video } from '../../data/videos';
+
+// 01/12/2026 : sa vision en vidéo dans « Ma méthode » (la carte ouvre YouTube).
+const videoVision = video('-5pd6xxpw6o');
 import { u } from '../../data/site';
 
 const IMG = {
@@ -149,11 +157,11 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 <span style="font-family: 'Young Serif', Georgia, serif; font-size: 20px; line-height: 1.15; color: #16352C; margin-top: 2px;">Qu'est-ce qui te ressemble ?</span>
 <span style="font-size: 12px; color: #52625B; margin-top: -6px;">Plusieurs réponses possibles.</span>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.3; color: #22312C;">
-<div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #16352C; background: #F7DCE1;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; background: #16352C; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FAF5EE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>J'ai fait tous les régimes, et je ne perds plus</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #16352C; background: #F7DCE1;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; background: #16352C; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FAF5EE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Depuis les enfants, mon corps a changé, petit à petit</span></div>
 <div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #16352C; background: #F7DCE1;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; background: #16352C; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FAF5EE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Je m'occupe de tout le monde, et je suis crevée</span></div>
-<div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #E3D8C7; background: #FFFFFF;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C9BBA5; box-sizing: border-box;"></span><span>Je suis stressée, débordée</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #E3D8C7; background: #FFFFFF;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C9BBA5; box-sizing: border-box;"></span><span>J'ai fait tous les régimes, et je ne perds plus</span></div>
 <div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #E3D8C7; background: #FFFFFF;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C9BBA5; box-sizing: border-box;"></span><span>Mon corps change, la périménopause arrive</span></div>
-<div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #E3D8C7; background: #FFFFFF;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C9BBA5; box-sizing: border-box;"></span><span>Avant mes règles, c'est compliqué</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #E3D8C7; background: #FFFFFF;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C9BBA5; box-sizing: border-box;"></span><span>Depuis la pilule, je ne sais pas si c'est elle ou moi</span></div>
 <div style="display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #E3D8C7; background: #FFFFFF;"><span style="flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C9BBA5; box-sizing: border-box;"></span><span>Mon ventre gonfle souvent</span></div>
 </div>
 <span style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: #16352C; color: #FAF5EE; font-size: 14px; font-weight: 700;">Continuer</span>
@@ -212,7 +220,7 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 </figure>
 <div style="display: flex; gap: 14px; align-items: flex-start; width: 100%;">
 <span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #F0C3CB; color: #16352C; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 20px;">2</span>
-<div><h3 style="margin: 0 0 6px;">Tu m'envoies tes assiettes sur WhatsApp</h3><p style="margin: 0; font-size: 16.5px; color: #52625B;">Une photo, comme à une amie. Et si t'as oublié de la prendre, un vocal suffit.</p></div>
+<div><h3 style="margin: 0 0 6px;">Tu m'envoies tes assiettes sur WhatsApp</h3><p style="margin: 0; font-size: 16.5px; color: #52625B;">Une photo, comme à une amie. Pas pour compter ni pour vérifier si t'as bien mangé : juste pour voir à quoi ressemblent tes repas. Et si t'as oublié de la prendre, un vocal suffit.</p></div>
 </div>
 </div>
 
@@ -276,7 +284,7 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 </figure>
 <div style="display: flex; gap: 14px; align-items: flex-start; width: 100%;">
 <span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #F0C3CB; color: #16352C; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 20px;">3</span>
-<div><h3 style="margin: 0 0 6px;">Une habitude par semaine, cochée chaque jour</h3><p style="margin: 0; font-size: 16.5px; color: #52625B;">Par exemple : une protéine au petit-déj. Tu la coches sur WhatsApp, et le dimanche tu vois combien de jours tu l'as tenue.</p></div>
+<div><h3 style="margin: 0 0 6px;">Une habitude par semaine, cochée chaque jour</h3><p style="margin: 0; font-size: 16.5px; color: #52625B;">On n'enlève rien, on ajoute. Ta tartine choco, tu l'aimes ? On la garde, et on ajoute un fruit à côté. Tu la coches chaque jour sur WhatsApp : si ça marche, tu la gardes, sinon on essaie autre chose.</p></div>
 </div>
 </div>
 
@@ -288,15 +296,17 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 <div class="contenu" style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start;">
 <div style="flex: 1 1 300px; max-width: 380px; min-width: 0;">
 <h2>C'est pour toi si tu te reconnais là-dedans</h2>
-<p style="color: #52625B;">À 30 ou 35 ans, c'est rarement une histoire d'hormones : tu t'oublies, à force de tout gérer. Ton bilan regarde d'où tu pars. Tu peux cocher plusieurs choses, on en tient compte dans l'ordre.</p>
+<p style="color: #52625B;">À 30 ou 35 ans, c'est rarement une histoire d'hormones : tu t'oublies, à force de tout gérer. Et souvent, ce n'est pas ton assiette qui a changé, c'est ta vie autour. Ton bilan regarde d'où tu pars. Tu peux cocher plusieurs choses, on en tient compte dans l'ordre.</p>
 <img src={IMG.maman} alt="Dessin au crayon d'une maman et de son assiette" style="display: block; width: 100%; margin-top: 18px; border-radius: 26px;">
 </div>
 <div style="flex: 999 1 520px; min-width: 0;">
 <div class="rangs">
+<div class="rang"><h3 style="font-size: 20px;">« Depuis les enfants, mon corps a changé, petit à petit »</h3><p>Tu manges comme avant, et pourtant. Souvent, ce n'est pas ton assiette qui a changé, c'est ta vie autour : tes nuits, tes journées, tes repas debout. Même assiette, pas la même vie.</p></div>
 <div class="rang"><h3 style="font-size: 20px;">« Je gère tout, et je m'oublie au passage »</h3><p>Le boulot, les enfants, la maison, la charge mentale : tu passes après tout le reste. Tu nourris tout le monde. Et toi ? On commence souvent par tes matins.</p></div>
-<div class="rang"><h3 style="font-size: 20px;">« J'ai fait tous les régimes, et je ne perds plus »</h3><p>On arrête de compter. On regarde ce qui se passe vraiment dans tes assiettes, une habitude à la fois.</p></div>
-<div class="rang"><h3 style="font-size: 20px;">« Je suis stressée, débordée »</h3><p>Pas une liste de plus. Une seule habitude par semaine, qui tient dans ta vie telle qu'elle est.</p></div>
-<div class="rang"><h3 style="font-size: 20px;">« Mon corps change, la périménopause arrive »</h3><p>Ce qui se passe dans ton corps, et ce qui t'aide vraiment. Si tu le coches, on en parle. Sinon, non.</p></div>
+<div class="rang"><h3 style="font-size: 20px;">« J'ai fait tous les régimes, et je ne perds plus »</h3><p>On arrête de compter. Se priver en ayant faim, c'est souvent la pire façon de commencer : si t'as faim, tu manges. On regarde ce qui se passe vraiment dans tes assiettes, une habitude à la fois.</p></div>
+<div class="rang"><h3 style="font-size: 20px;">« Je suis stressée, débordée »</h3><p>Pas une liste de plus. Ta dernière semaine idéale, elle était quand ? Une seule habitude par semaine, qui tient dans ta vie telle qu'elle est.</p></div>
+<div class="rang"><h3 style="font-size: 20px;">« Mon corps change, la périménopause arrive »</h3><p>Tes hormones peuvent bouger dès la fin de la trentaine, et le ventre s'arrondit. Mais ton métabolisme, lui, ne ralentit pas : on regarde ce qui a vraiment changé, et ce qui t'aide. Si tu le coches, on en parle. Sinon, non.</p></div>
+<div class="rang"><h3 style="font-size: 20px;">« Depuis la pilule, je ne sais pas si c'est elle ou moi »</h3><p>On ne cherche pas une coupable : on remonte le temps. Ton poids, ta faim, tes envies : ce qui est venu en premier dit par où on commence. Et on ne touche jamais à ta contraception sans ton médecin.</p></div>
 <div class="rang"><h3 style="font-size: 20px;">« Avant mes règles, c'est compliqué »</h3><p>On repère ta semaine difficile dans tes assiettes, et on la prépare.</p></div>
 <div class="rang"><h3 style="font-size: 20px;">« Mon ventre gonfle souvent »</h3><p>On commence par le comment et le quand, avant de retirer quoi que ce soit.</p></div>
 </div>
@@ -375,7 +385,7 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 <div class="rangs" style="margin-top: 22px;">
 <div class="rang"><h3 style="font-size: 20px;">Tes nuits</h3><p>Après une nuit courte, ton idée repas du jour s'adapte.</p></div>
 <div class="rang"><h3 style="font-size: 20px;">Tes pas</h3><p>« Marcher après le souper » se coche tout seul.</p></div>
-<div class="rang"><h3 style="font-size: 20px;">Ton cycle</h3><p>Ta semaine avant les règles, on la voit venir.</p></div>
+<div class="rang"><h3 style="font-size: 20px;">Ton cycle</h3><p>Ta semaine avant les règles, on la voit venir. Sous pilule, on suit plutôt ta plaquette.</p></div>
 <div class="rang"><h3 style="font-size: 20px;">Le dimanche</h3><p>Les liens apparaissent : « tes nuits courtes arrivent souvent avant tes grignotages de 16 h ».</p></div>
 </div>
 <p style="margin-top: 18px; font-size: 16px; color: #52625B;">Sans ça, tout marche aussi : on te demande juste comment s'annonce ta journée.</p>
@@ -453,7 +463,7 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 </li>
 <li style="flex: 1 1 170px; margin: 0; display: flex; flex-direction: column; gap: 10px;">
 <div style="display: flex; align-items: center; gap: 10px;"><span style="flex: none; width: 16px; height: 16px; border-radius: 50%; background: #16352C;"></span><span style="flex: 1; height: 2px; background: transparent;"></span></div>
-<span style="font-family: 'Young Serif', Georgia, serif; font-size: 22px; color: #16352C;">Semaine 8</span>
+<span style="font-family: 'Young Serif', Georgia, serif; font-size: 22px; color: #16352C;">Semaine 6</span>
 <span style="font-size: 16.5px; color: #52625B;">Manger sans y penser tout le temps.</span>
 </li>
 </ol>
@@ -533,8 +543,9 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 </div>
 <div style="flex: 999 1 420px; min-width: 0;">
 <h2>Ma méthode de consultation, dans ton WhatsApp</h2>
-<p>En consultation, mes patientes m'envoient leurs assiettes en photo sur WhatsApp, et on avance une habitude à la fois. C'est ce qui marche le mieux, et de loin.</p>
+<p>En consultation, je ne commence jamais par un menu. Je pars de ce que tu manges déjà : mes patientes m'envoient leurs assiettes en photo sur WhatsApp, et on avance une habitude à la fois. On n'enlève rien, on ajoute. C'est ce qui marche le mieux, et de loin.</p>
 <p>« Et toi » reprend cette méthode pour celles qui veulent avancer seules, à leur rythme. Les cartes, les vidéos et les vocaux, c'est moi. Floris, mon assistante IA, regarde tes photos avec mes repères.</p>
+{videoVision && <div class="etoi-video"><VideoCarte video={videoVision} /></div>}
 <p style="color: #52625B; font-size: 16px; margin-bottom: 4px;">Anne-Charlotte Jalhay, diététicienne agréée en Belgique.</p>
 <Reseaux class="etoi-reseaux" />
 </div>
@@ -633,6 +644,7 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 
 <style>
   :global(.etoi-reseaux) { color: #52625B; --reseaux-survol: var(--sapin); }
+  .etoi-video { margin: 18px 0 22px; max-width: 460px; }
   .et-toi { background: #FAF5EE; color: #22312C; }
   .et-attente { display: flex; justify-content: center; text-align: left; margin-top: 34px; }
 </style>
