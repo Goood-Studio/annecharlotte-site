@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Depuis ta pilule, qu’est-ce qui a changé ? Le bilan · Anne-Charlotte, diététicienne</title>
-<meta name="description" content="Le bilan de la vidéo sur la pilule, en 2 minutes : ta faim, tes envies, ton ventre. Ce qui a bougé depuis ta pilule, par où on commence, et un test de 7 jours sans calories ni pesée.">
+<title>La pilule, ou tout le reste ? Ta ligne du temps · Anne-Charlotte, diététicienne</title>
+<meta name="description" content="La ligne du temps de la vidéo sur la pilule : le jour où tu l’as commencée, aujourd’hui, et tout ce qui s’est passé entre les deux. En 2 minutes, par où commencer, et un test de 7 jours sans calories ni pesée.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Depuis ta pilule, qu’est-ce qui a changé ? Le bilan">
-<meta property="og:description" content="Ta faim, tes envies, ton ventre. Le bilan en 2 minutes, sans balance. Par Anne-Charlotte, diététicienne agréée.">
+<meta property="og:title" content="La pilule, ou tout le reste ? Ta ligne du temps">
+<meta property="og:description" content="Refais ta ligne du temps, du début de ta pilule à aujourd’hui. 2 minutes. Par Anne-Charlotte, diététicienne agréée.">
 <meta property="og:image" content="https://www.annecharlotte.be/pilule/og.jpg">
 <meta property="og:url" content="https://www.annecharlotte.be/pilule/">
 <link rel="canonical" href="https://www.annecharlotte.be/pilule/">
@@ -110,7 +110,7 @@ h1 { font-family: Archivo, sans-serif; font-weight: 800; text-transform: upperca
 textarea { width: 100%; min-height: 84px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 15px; color: var(--ink); background: var(--white); resize: vertical; }
 textarea:focus { outline: 3px solid var(--rose); outline-offset: 1px; }
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; }
-.btn { border: 0; border-radius: 14px; padding: 14px 22px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn { border: 0; border-radius: 14px; padding: 14px 22px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .btn-plein { background: var(--forest); color: #fff; margin-left: auto; }
 .btn-doux { background: transparent; color: var(--ink-soft); padding-left: 4px; padding-right: 4px; }
 .btn-contour { background: transparent; border: 1.5px solid var(--forest); color: var(--forest); }
@@ -167,8 +167,48 @@ body.en-cours .wa-flottant { display: none; }
 }
 @media (max-width: 420px) { .question { padding: 14px 12px; } }
 
+
+/* La ligne du temps */
+.ligne { position: relative; margin: 0; padding: 4px 0 4px 30px; list-style: none; }
+.ligne::before { content: ''; position: absolute; left: 10px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--rose); }
+.ligne > li { position: relative; padding: 6px 0 12px; }
+.ligne > li::before { content: ''; position: absolute; left: -26px; top: 11px; width: 13px; height: 13px; border-radius: 50%; background: var(--white); border: 3px solid var(--rose-fonce); }
+.ligne > li.borne::before { width: 17px; height: 17px; left: -28px; top: 9px; background: var(--forest); border-color: var(--forest); }
+.ligne .quand { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.ligne .quoi { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.ligne .quoi small { font-weight: 400; color: var(--ink-soft); font-size: 13px; }
+.ligne .vide { font-weight: 400; font-style: italic; color: var(--ink-soft); font-size: 14px; }
+.puces-ligne { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.puce-ligne { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 4px 11px; font-size: 13.5px; background: var(--rose-pale); }
+.puce-ligne.auj { background: var(--cream-dark); }
+.puce-ligne .force { letter-spacing: 1px; color: var(--rose-fonce); font-size: 11px; }
+.apercu-ligne { background: var(--white); border-radius: 18px; padding: 14px 16px 6px; margin: 0 0 16px; }
+.apercu-ligne .titre-apercu { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; }
+/* Ce qui s'est passé : une puce par événement, puis « quand ? » */
+.evenements { display: flex; flex-wrap: wrap; gap: 8px; }
+.evenements input, .quand-choix input, .remarques input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.evenements label { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 99px; background: var(--white); font-size: 14.5px; line-height: 1.25; cursor: pointer; }
+.evenements input:checked + label { background: var(--forest); border-color: var(--forest); color: #fff; }
+.evenements input:focus-visible + label, .quand-choix input:focus-visible + label { outline: 3px solid var(--rose); outline-offset: 2px; }
+.placer { display: grid; gap: 10px; margin-top: 14px; }
+.placer:empty { display: none; }
+.placer-ligne { background: var(--cream); border-radius: 14px; padding: 10px 12px; }
+.placer-ligne b { display: block; font-size: 14px; margin-bottom: 6px; }
+.quand-choix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.quand-choix label { display: flex; align-items: center; justify-content: center; min-height: 38px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--white); font-size: 13px; text-align: center; cursor: pointer; }
+.quand-choix input:checked + label { background: var(--rose); border-color: var(--rose); color: var(--ink); font-weight: 600; }
+/* Aujourd'hui : on touche une fois (un peu), deux fois (beaucoup), trois fois (on enlève) */
+.remarques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.remarque { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 64px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--white); font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.25; color: var(--ink); text-align: left; cursor: pointer; }
+.remarque .niveau { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.remarque .points { letter-spacing: 2px; color: var(--line); font-size: 12px; }
+.remarque[data-n="1"] { border-color: var(--rose); background: var(--rose-pale); }
+.remarque[data-n="2"] { border-color: var(--rose-fonce); background: var(--rose-soft); }
+.remarque[data-n="1"] .points, .remarque[data-n="2"] .points { color: var(--rose-fonce); }
+.remarque:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.astuce { font-size: 13px; color: var(--ink-soft); margin: 0 0 12px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Depuis ta pilule, qu’est-ce qui a changé ? Le bilan", "url": "https://www.annecharlotte.be/pilule/", "inLanguage": "fr-BE", "description": "Le bilan de la vidéo sur la pilule, en 2 minutes : ce qui a bougé dans ta faim, tes envies et ton ventre, par où on commence, et un test de 7 jours sans calories ni pesée.", "image": "https://www.annecharlotte.be/pilule/og.jpg", "author": {"@type": "Person", "name": "Anne-Charlotte Jalhay", "jobTitle": "Diététicienne agréée", "url": "https://www.annecharlotte.be/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "La pilule, ou tout le reste ? Ta ligne du temps", "url": "https://www.annecharlotte.be/pilule/", "inLanguage": "fr-BE", "description": "La ligne du temps de la vidéo sur la pilule : du début de ta pilule à aujourd’hui, ce qui s’est passé entre les deux, par où on commence, et un test de 7 jours sans calories ni pesée.", "image": "https://www.annecharlotte.be/pilule/og.jpg", "author": {"@type": "Person", "name": "Anne-Charlotte Jalhay", "jobTitle": "Diététicienne agréée", "url": "https://www.annecharlotte.be/"}}</script>
 </head>
 <body>
 <main>
@@ -182,28 +222,26 @@ body.en-cours .wa-flottant { display: none; }
 
   <section id="accueil" class="grille">
     <div>
-      <span class="badge">Le bilan de la vidéo</span>
-      <h1>Depuis ta pilule, qu’est-ce qui a changé&nbsp;?</h1>
-      <span class="surligne">Ta faim, tes envies, ton ventre. Sans balance.</span>
-      <p class="chapeau">Plus faim qu’avant. Des envies qui débarquent. Un ventre qui gonfle. Avant de tout mettre sur le dos de ta pilule, ou de manger encore moins, on regarde ce qui a vraiment bougé chez toi.</p>
+      <span class="badge">La ligne du temps de la vidéo</span>
+      <h1>La pilule, ou tout le reste&nbsp;?</h1>
+      <span class="surligne">Refais ta ligne du temps en 2&nbsp;minutes.</span>
+      <p class="chapeau">D’un côté, le jour où tu as commencé ta pilule. De l’autre, aujourd’hui. Et entre les deux&nbsp;? Un boulot, un déménagement, des nuits courtes, du stress… On remet tout sur ta ligne, et on regarde ensemble par où commencer.</p>
       <button type="button" class="bouton" id="commencer">
-        <b>Commencer mon bilan</b>
+        <b>Faire ma ligne du temps</b>
         <span>2 minutes · gratuit · sans inscription</span>
       </button>
       <p class="reprendre" id="reprendre" hidden></p>
       <ul class="dedans">
-        <li>3 petites étapes&nbsp;: ta pilule, ce qui a changé, ce qui te pèse</li>
-        <li>Ta carte, et par où on commence</li>
+        <li>Ta pilule, ce qui s’est passé depuis, ce que tu remarques aujourd’hui</li>
+        <li>Ta ligne du temps, et par où on commence</li>
         <li>Ton test de 7 jours à télécharger, sans calories ni pesée</li>
       </ul>
-      <p class="rassure"><b>Tes réponses restent sur ton téléphone.</b> À la fin, tu choisis si tu veux les partager, de façon anonyme. Ce bilan t’aide à observer&nbsp;: il ne pose pas de diagnostic et ne dit pas si ta pilule est en cause.</p>
+      <p class="rassure"><b>Tes réponses restent sur ton téléphone.</b> À la fin, tu choisis si tu veux les partager, de façon anonyme. Ta ligne du temps t’aide à observer&nbsp;: elle ne pose pas de diagnostic et ne dit pas si ta pilule est en cause.</p>
     </div>
-    <figure class="apercu" aria-label="Exemple de résultat">
-      <span class="exemple">Exemple de résultat</span>
-      <h2>Ce qui a bougé chez toi</h2>
-      <div id="apercu-radar"></div>
-      <p class="legende" aria-hidden="true"><span><span class="pastille"></span>ce qui te pèse le plus</span></p>
-      <div class="piste-mini"><b>Par où on commence</b>Avant d’essayer de contrôler tes envies, et si tu regardais d’abord si tes repas répondent à ta faim&nbsp;?</div>
+    <figure class="apercu" aria-label="Exemple de ligne du temps">
+      <span class="exemple">Exemple</span>
+      <h2>Ma ligne du temps</h2>
+      <div id="apercu-ligne"></div>
     </figure>
   </section>
 
@@ -215,6 +253,7 @@ body.en-cours .wa-flottant { display: none; }
 
   <section id="resultat" class="resultat" hidden></section>
 </main>
+
 
 <footer>
   <span>Envie qu’on regarde ça ensemble&nbsp;? <a href="https://www.annecharlotte.be/bilan/">Prendre RDV en visio</a></span>
@@ -229,7 +268,7 @@ body.en-cours .wa-flottant { display: none; }
 <script>
 (function () {
   'use strict';
-  var CLE = 'acj-pilule-v2';
+  var CLE = 'acj-pilule-v3';
   var NB = ' ';
   // Partage anonyme : seulement si la case est cochée, une fois par appareil.
   var BILAN = 'https://bgenoxwpwhqvsqdupnub.supabase.co/functions/v1/bilan';
@@ -303,223 +342,6 @@ body.en-cours .wa-flottant { display: none; }
       .slice(0, 7);
   }
 
-  // ── Les 6 thèmes : une question chacun ─────────────────────────
-  var DIMS = [
-    { id: 'faim', nom: 'Ta faim', q: 'Ta faim', aide: 'entre les repas, en fin de journée', moi: 'Ma faim' },
-    { id: 'envies', nom: 'Tes envies', q: 'Tes envies', aide: 'de sucré, de salé, de grignoter', moi: 'Mes envies' },
-    { id: 'emotions', nom: 'Tes émotions', q: 'Manger quand ça ne va pas', aide: 'stress, réconfort, perte de contrôle', moi: 'Manger quand ça ne va pas' },
-    { id: 'restriction', nom: 'Ta peur de grossir', q: 'La peur de grossir', aide: 'réduire tes portions, culpabiliser après avoir mangé', moi: 'Ma peur de grossir' },
-    { id: 'contexte', nom: 'Ton quotidien', q: 'Ta fatigue, ton stress', aide: 'et tes repas décalés ou sautés', moi: 'Ma fatigue, mon stress' },
-    { id: 'confort', nom: 'Ton ventre', q: 'Ton ventre', aide: 'ballonnée, gonflée, pas confortable', moi: 'Mon ventre' }
-  ];
-  var ECHELLE = [[-2, '−−', 'Beaucoup moins'], [-1, '−', 'Un peu moins'], [0, '=', 'Pareil'], [1, '+', 'Un peu plus'], [2, '++', 'Beaucoup plus']];
-  var NB_ETAPES = 3;
-
-  // ── La piste (une par thème) ───────────────────────────────────
-  function piste(id) {
-    var s = stats(id), peur = stats('restriction').v >= 1;
-    switch (id) {
-      case 'faim':
-        if (s.v < 0) return { titre: 'Ta faim a changé', comprendre: 'Ce que tu manges aujourd’hui, ça te suffit encore pour tenir ?',
-          test: 'Ta faim a plutôt diminué. Et si tu regardais, cette semaine, si tu manges encore assez pour tenir jusqu’au repas suivant ? Un repas qui tient, une collation si le creux arrive.',
-          habitude: 'Manger assez pour tenir jusqu’au repas suivant' };
-        return { titre: 'Ta faim a changé', comprendre: 'Ce que tu manges aujourd’hui, ça répond encore à ta faim ?',
-          test: (peur ? 'Ton corps demande plus, et ta tête dit moins. ' : '') + 'Et si, pendant 7 jours, tu laissais tes portions suivre ta faim ? Un repas qui tient vraiment, une collation quand ton ventre la demande. Et le soir, tu regardes si ta faim de fin de journée change.',
-          habitude: 'Laisser mes portions suivre ma faim' };
-      case 'envies':
-        return { titre: 'Tes envies ont changé', comprendre: 'Tes envies, elles arrivent dans quels moments ?',
-          test: (peur ? 'Avant d’essayer de contrôler tes envies, et si tu regardais d’abord si tes repas répondent à ta faim ? ' : '') + 'Quand une envie arrive, tu regardes juste depuis quand tu n’as pas mangé, ta faim et ta fatigue. Pas besoin de résister à l’envie : tu peux la manger, et observer quand même.',
-          habitude: 'Quand une envie arrive : l’heure de mon dernier repas, ma faim, ma fatigue' };
-      case 'emotions':
-        return { titre: 'Tes émotions passent plus par l’assiette', comprendre: 'Ta façon de manger change avec ce que tu traverses ?',
-          test: 'Et si, quelques jours, tu prenais 10 secondes avant de manger pour mettre un mot sur ce que tu ressens ? Manger pour se réconforter, ce n’est pas un problème en soi. On ne cherche pas à le supprimer, on cherche à le comprendre.',
-          habitude: '10 secondes avant de manger : un mot sur ce que je ressens' };
-      case 'restriction':
-        return { titre: 'Tu as peur de prendre du poids', comprendre: 'Ce que tu fais pour ne pas grossir, ça rend les choses plus difficiles ?',
-          test: 'Cette semaine, tu regardes juste si tu réduis tes portions, si tu évites certains aliments ou si tu repousses un repas par peur de grossir. Et si la première piste, c’était de retrouver des repas qui nourrissent vraiment, plutôt que d’ajouter une restriction de plus ?',
-          habitude: 'Des repas qui nourrissent, à des heures régulières' };
-      case 'contexte':
-        return { titre: 'Ton quotidien pèse aussi', comprendre: 'À part ta pilule, qu’est-ce qui a pu changer ta façon de manger ?',
-          test: 'Ton sommeil, ton stress, ton travail, tes repas sautés : une partie de ce que tu ressens pourrait venir de là, pas seulement de ta pilule. Et si tu en gardais un seul, celui sur lequel tu as envie d’agir cette semaine ?',
-          habitude: 'Avancer sur un seul point de mon quotidien' };
-      default:
-        return { titre: 'Ton ventre est moins confortable', comprendre: 'Ce que tu sens dans ton ventre, c’est forcément du poids en plus ?',
-          test: 'Et si tu notais à quels moments tu te sens gonflée : à quelle heure, après quel repas, à quel moment de ta plaquette ? Un ventre qui gonfle le soir et dégonfle le matin, ce n’est pas du gras. Si ça dure ou que ça te gêne vraiment, parles-en à ton médecin.',
-          habitude: 'Noter quand je me sens gonflée' };
-    }
-  }
-
-  // ── L'état, gardé sur l'appareil ───────────────────────────────
-  function vide() { return { etape: -1, fini: false, pilule: null, duree: null, dims: {}, priorite: null, partage: false }; }
-  var etat = vide();
-  function charger() {
-    try { var t = localStorage.getItem(CLE); if (t) { var o = JSON.parse(t); if (o && typeof o === 'object') etat = Object.assign(vide(), o); } } catch (e) {}
-  }
-  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
-  function dejaPartage() { try { return !!localStorage.getItem(CLE_PARTAGE); } catch (e) { return false; } }
-
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fr(s) { return String(s).replace(/ ([?!:;])/g, NB + '$1'); }
-
-  function radios(nom, options, valeur, classe) {
-    return '<div class="' + classe + '">' + options.map(function (o, i) {
-      var id = nom + '-' + i, coche = valeur !== null && valeur !== undefined && String(valeur) === String(o[0]) ? ' checked' : '';
-      return '<input type="radio" id="' + id + '" name="' + nom + '" value="' + esc(o[0]) + '"' + coche + '><label for="' + id + '">' + o[1] + '</label>';
-    }).join('') + '</div>';
-  }
-  function question(nom, intitule, corps, aide, classe) {
-    return '<fieldset class="question' + (classe ? ' ' + classe : '') + '" data-q="' + nom + '"><legend>' + esc(fr(intitule)) + (aide ? '<span class="aide">' + esc(fr(aide)) + '</span>' : '') + '</legend>' + corps + '</fieldset>';
-  }
-  function echelle(nom, valeur) {
-    var opts = ECHELLE.map(function (o) { return [o[0], '<span class="signe" aria-hidden="true">' + o[1] + '</span><span class="sr">' + o[2] + '</span>']; });
-    return radios(nom, opts, valeur, 'echelle') + '<div class="ancres" aria-hidden="true"><span>Beaucoup moins</span><span>Pareil</span><span>Beaucoup plus</span></div>';
-  }
-
-  // ── Étape 1 : la pilule, cherchée par son nom ──────────────────
-  function htmlPiluleChoisie() {
-    if (etat.pilule === 'inconnue') return '<div class="choisie"><div><b>Je ne sais pas</b><span>Ce n’est pas grave, on continue sans.</span></div><button type="button" class="lien" id="changer-pilule">Changer</button></div>';
-    var p = PAR_ID[etat.pilule];
-    return '<div class="choisie"><div><b>' + esc(p.nom) + '</b><span>' + typePilule(p) + ' · ' + esc(molecules(p)) + '</span></div><button type="button" class="lien" id="changer-pilule">Changer</button></div>';
-  }
-  function htmlRecherche() {
-    return '<label class="sr" for="pilule-q">Le nom de ta pilule</label><input class="recherche" id="pilule-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. Yasmin, Cerazette, Leeloo…" aria-describedby="pilule-aide">' +
-      '<ul class="suggestions" id="suggestions" aria-live="polite"></ul><p class="rien-trouve" id="rien-trouve" hidden>Pas trouvée. Vérifie l’orthographe, ou continue sans.</p>' +
-      '<p class="inconnue"><button type="button" class="lien" id="pilule-inconnue">Je ne sais pas, ou je ne la trouve pas</button></p>';
-  }
-  function brancherPilule() {
-    var zone = $('#pilule-zone');
-    function dessiner() {
-      var choisie = etat.pilule && (etat.pilule === 'inconnue' || PAR_ID[etat.pilule]);
-      zone.innerHTML = choisie ? htmlPiluleChoisie() : htmlRecherche();
-      if (choisie) {
-        $('#changer-pilule').addEventListener('click', function () { etat.pilule = null; sauver(); dessiner(); $('#pilule-q').focus(); });
-        return;
-      }
-      var champ = $('#pilule-q'), liste = $('#suggestions'), rien = $('#rien-trouve');
-      champ.addEventListener('input', function () {
-        var r = chercher(champ.value);
-        liste.innerHTML = r.map(function (p) { return '<li><button type="button" data-id="' + p.id + '"><b>' + esc(p.nom) + '</b><span>' + typePilule(p) + ' · ' + esc(molecules(p)) + '</span></button></li>'; }).join('');
-        rien.hidden = !(norm(champ.value).length >= 3 && !r.length);
-      });
-      champ.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = liste.querySelector('button'); if (b) b.click(); } });
-      liste.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) choisir(b.dataset.id); });
-      $('#pilule-inconnue').addEventListener('click', function () { choisir('inconnue'); });
-    }
-    function choisir(id) { etat.pilule = id; sauver(); dessiner(); var fs = zone.closest('.question'); if (fs) fs.classList.remove('manque'); }
-    dessiner();
-  }
-
-  // ── Les étapes ─────────────────────────────────────────────────
-  function htmlEtape(n) {
-    var h = '';
-    if (n === 0) {
-      h += '<h2 tabindex="-1">D’abord, ta pilule</h2><p class="consigne">Son nom est écrit sur la boîte ou sur la plaquette.</p>';
-      h += '<fieldset class="question" data-q="pilule"><legend>Comment s’appelle ta pilule&nbsp;?</legend><div id="pilule-zone"></div></fieldset>';
-      h += question('duree', 'Tu la prends depuis…', radios('duree', [['moins3', 'Moins de 3 mois'], ['3a6', '3 à 6 mois'], ['6a12', '6 à 12 mois'], ['plus1an', 'Plus d’un an']], etat.duree, 'choix'));
-    } else if (n === 1) {
-      h += '<h2 tabindex="-1">Depuis ta pilule, qu’est-ce qui a changé&nbsp;?</h2><p class="consigne">On compare à avant ta pilule actuelle, comme tu t’en souviens. Il n’y a pas de bonne réponse&nbsp;: chacune la vit à sa façon.</p>';
-      DIMS.forEach(function (d) { h += question(d.id, d.q, echelle(d.id, etat.dims[d.id]), d.aide); });
-    } else {
-      h += '<h2 tabindex="-1">Et aujourd’hui&nbsp;?</h2><p class="consigne">Une seule réponse. C’est par là qu’on commencera.</p>';
-      h += question('priorite', 'Qu’est-ce qui te pèse le plus ?', radios('priorite', DIMS.map(function (d) { return [d.id, d.moi]; }).concat([['rien', 'Rien de tout ça, je suis curieuse']]), etat.priorite, 'choix'), 'Pas forcément ce qui a le plus bougé.');
-      if (!dejaPartage()) h += '<fieldset class="question partage" data-q="partage"><legend>Tu veux m’aider à choisir mes prochaines vidéos&nbsp;?</legend><div class="choix"><input type="checkbox" id="partage" name="partage" value="oui"' + (etat.partage ? ' checked' : '') + '><label for="partage">Oui, je partage mes réponses, de façon anonyme</label></div><p class="aide" style="margin:10px 0 0">Seulement le nom de ta pilule et tes cases cochées. Sans ton nom, sans ton e-mail, sans ton carnet. Je vois juste des moyennes, pour savoir ce qui vous préoccupe le plus.</p></fieldset>';
-    }
-    h += '<p class="alerte-manque" id="manque" role="alert" hidden></p>';
-    h += '<div class="nav"><button type="button" class="btn btn-doux" id="retour">← Retour</button><button type="submit" class="btn btn-plein">' + (n === NB_ETAPES - 1 ? 'Voir mon bilan →' : 'Suivant →') + '</button></div>';
-    return h;
-  }
-  var NOMS_ETAPES = ['Ta pilule', 'Ce qui a changé', 'Aujourd’hui'];
-
-  function lire(n) {
-    var f = $('#etape');
-    function val(nom) { var x = f.querySelector('input[name="' + nom + '"]:checked'); return x ? x.value : null; }
-    if (n === 0) etat.duree = val('duree');
-    else if (n === 1) DIMS.forEach(function (d) { var v = val(d.id); etat.dims[d.id] = v === null ? null : Number(v); });
-    else { etat.priorite = val('priorite'); etat.partage = val('partage') === 'oui'; }
-    sauver();
-  }
-  function manquants(n) {
-    var m = [];
-    if (n === 0) { if (!etat.pilule) m.push('pilule'); if (!etat.duree) m.push('duree'); }
-    else if (n === 1) DIMS.forEach(function (d) { if (typeof etat.dims[d.id] !== 'number') m.push(d.id); });
-    else if (!etat.priorite) m.push('priorite');
-    return m;
-  }
-
-  function montrer(ecran) {
-    $('#accueil').hidden = ecran !== 'accueil';
-    $('#questionnaire').hidden = ecran !== 'questionnaire';
-    $('#resultat').hidden = ecran !== 'resultat';
-    document.body.classList.toggle('en-cours', ecran === 'questionnaire');
-  }
-  function allerEtape(n, pousser) {
-    etat.etape = n; sauver();
-    montrer('questionnaire');
-    var f = $('#etape');
-    f.innerHTML = htmlEtape(n);
-    if (n === 0) brancherPilule();
-    $('#prog-texte').innerHTML = 'Étape <b>' + (n + 1) + '</b> sur ' + NB_ETAPES;
-    $('#prog-nom').textContent = NOMS_ETAPES[n];
-    $('#prog-jauge').style.width = Math.round((n + 1) / NB_ETAPES * 100) + '%';
-    $('#retour').addEventListener('click', function () {
-      lire(n);
-      if (n === 0) { montrer('accueil'); majAccueil(); history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, 0); }
-      else allerEtape(n - 1, 'remplacer');
-    });
-    window.scrollTo(0, 0);
-    var t = f.querySelector('h2'); if (t) t.focus({ preventScroll: true });
-    if (pousser === 'remplacer') history.replaceState({ e: n }, '', '#bilan');
-    else if (pousser) history.pushState({ e: n }, '', '#bilan');
-  }
-  $('#etape').addEventListener('change', function (e) { var fs = e.target.closest('.question'); if (fs) fs.classList.remove('manque'); });
-  $('#etape').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var n = etat.etape; lire(n);
-    var m = manquants(n);
-    if (m.length) {
-      m.forEach(function (k) { var fs = $('#etape').querySelector('[data-q="' + k + '"]'); if (fs) fs.classList.add('manque'); });
-      var a = $('#manque');
-      a.textContent = (m.length === 1 ? 'Il manque une réponse' : 'Il manque ' + m.length + ' réponses') + ' (encadrée' + (m.length > 1 ? 's' : '') + ' en rose).';
-      a.hidden = false;
-      var premier = $('#etape').querySelector('.manque'); if (premier) premier.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    if (n < NB_ETAPES - 1) allerEtape(n + 1, true);
-    else { etat.fini = true; etat.etape = NB_ETAPES; sauver(); partager(); afficherResultat(true); }
-  });
-  window.addEventListener('popstate', function (e) {
-    var s = e.state;
-    if (s && typeof s.e === 'number') allerEtape(s.e, false);
-    else if (s && s.r) afficherResultat(false);
-    else { montrer('accueil'); majAccueil(); }
-  });
-
-  // ── Partage anonyme ────────────────────────────────────────────
-  function partager() {
-    if (!etat.partage || dejaPartage()) return;
-    var p = PAR_ID[etat.pilule];
-    var corps = JSON.stringify({
-      outil: 'pilule', via: arrivee.via, source: arrivee.source,
-      reponses: { v: 2, pilule: p ? p.id : 'inconnue', type: p ? typeCode(p) : 'nsp', progestatif: p ? p.pro : null,
-        duree: etat.duree, dims: etat.dims, priorite: etat.priorite }
-    });
-    var parti = false;
-    try { parti = navigator.sendBeacon(BILAN, new Blob([corps], { type: 'text/plain' })); } catch (e) {}
-    if (!parti) { try { fetch(BILAN, { method: 'POST', body: corps, keepalive: true, headers: { 'content-type': 'text/plain' } }); } catch (e) {} }
-    try { localStorage.setItem(CLE_PARTAGE, new Date().toISOString().slice(0, 10)); } catch (e) {}
-  }
-
-  // ── Calculs ────────────────────────────────────────────────────
-  function stats(id) { var v = etat.dims[id]; v = typeof v === 'number' ? v : 0; return { v: v, amp: Math.abs(v), pese: etat.priorite === id }; }
-  function niveau(s) { return s.amp === 0 ? 'pareil' : (s.amp === 2 ? 'beaucoup ' : 'un peu ') + (s.v > 0 ? 'plus' : 'moins'); }
-  function prioritaire() {
-    if (etat.priorite && etat.priorite !== 'rien') return etat.priorite;
-    var best = DIMS[0].id, bestV = -1;
-    DIMS.forEach(function (d) { var a = stats(d.id).amp; if (a > bestV) { best = d.id; bestV = a; } });
-    return best;
-  }
-
   // ── Le radar : une pointe par thème, plus elle s'éloigne, plus ça a bougé ──
   function radarSVG(points, etiquette) {
     var cx = 200, cy = 153, R = 108, n = points.length;
@@ -543,42 +365,340 @@ body.en-cours .wa-flottant { display: none; }
     return s + '</svg>';
   }
 
+  // ── La ligne du temps : ce qui s'est passé entre le début de la pilule et aujourd'hui ──
+  var DEPUIS = [['moins1', 'Moins d’un an'], ['1a2', '1 à 2 ans'], ['3a5', '3 à 5 ans'], ['plus5', 'Plus de 5 ans'], ['nsp', 'Je ne sais plus']];
+  var IL_Y_A = { moins1: 'Il y a moins d’un an', '1a2': 'Il y a 1 à 2 ans', '3a5': 'Il y a 3 à 5 ans', plus5: 'Il y a plus de 5 ans', nsp: 'Au départ' };
+  var QUAND = [['debut', 'Au début'], ['milieu', 'Au milieu'], ['recent', 'Récemment']];
+  var EVENEMENTS = [
+    ['travail', 'Études ou nouveau travail'], ['demenagement', 'Déménagement'], ['couple', 'En couple ou séparation'],
+    ['bebe', 'Grossesse ou bébé'], ['sommeil', 'Sommeil chamboulé'], ['stress', 'Gros stress'],
+    ['moins-sport', 'Moins de sport'], ['plus-sport', 'Plus de sport'], ['regime', 'Un régime'],
+    ['repas', 'Repas sautés ou décalés'], ['epreuve', 'Une épreuve ou un deuil'], ['sante', 'Douleurs ou souci de santé'],
+    ['tabac', 'Arrêt du tabac'], ['traitement', 'Un autre traitement']
+  ];
+  var NOM_EVT = {}; EVENEMENTS.forEach(function (e) { NOM_EVT[e[0]] = e[1]; });
+  // Aujourd'hui : six choses qu'elle remarque. « nom » sert à la toile.
+  var DIMS = [
+    { id: 'faim', nom: 'Ta faim', moi: 'Plus faim' },
+    { id: 'envies', nom: 'Tes envies', moi: 'Plus d’envies' },
+    { id: 'emotions', nom: 'Tes émotions', moi: 'Je mange quand ça ne va pas' },
+    { id: 'restriction', nom: 'Ta peur de grossir', moi: 'Peur de grossir' },
+    { id: 'contexte', nom: 'Ton quotidien', moi: 'Fatiguée, à plat' },
+    { id: 'confort', nom: 'Ton ventre', moi: 'Ventre gonflé' }
+  ];
+  var FORCE = ['', 'un peu', 'beaucoup'];
+  var NB_ETAPES = 3;
+
+  // ── La piste ───────────────────────────────────────────────────
+  function piste(id) {
+    var peur = niveauDe('restriction') >= 1;
+    switch (id) {
+      case 'faim':
+        return { titre: 'Ta faim a changé', comprendre: 'Ce que tu manges aujourd’hui, ça répond encore à ta faim ?',
+          test: (peur ? 'Ton corps demande plus, et ta tête dit moins. ' : '') + 'Et si, pendant 7 jours, tu laissais tes portions suivre ta faim ? Un repas qui tient vraiment, une collation quand ton ventre la demande. Et le soir, tu regardes si ta faim de fin de journée change.',
+          habitude: 'Laisser mes portions suivre ma faim' };
+      case 'envies':
+        return { titre: 'Tes envies ont changé', comprendre: 'Tes envies, elles arrivent dans quels moments ?',
+          test: (peur ? 'Avant d’essayer de contrôler tes envies, et si tu regardais d’abord si tes repas répondent à ta faim ? ' : '') + 'Quand une envie arrive, tu regardes juste depuis quand tu n’as pas mangé, ta faim et ta fatigue. Pas besoin de résister à l’envie : tu peux la manger, et observer quand même.',
+          habitude: 'Quand une envie arrive : l’heure de mon dernier repas, ma faim, ma fatigue' };
+      case 'emotions':
+        return { titre: 'Tes émotions passent plus par l’assiette', comprendre: 'Ta façon de manger change avec ce que tu traverses ?',
+          test: 'Et si, quelques jours, tu prenais 10 secondes avant de manger pour mettre un mot sur ce que tu ressens ? Manger pour se réconforter, ce n’est pas un problème en soi. On ne cherche pas à le supprimer, on cherche à le comprendre.',
+          habitude: '10 secondes avant de manger : un mot sur ce que je ressens' };
+      case 'restriction':
+        return { titre: 'Tu as peur de prendre du poids', comprendre: 'Ce que tu fais pour ne pas grossir, ça rend les choses plus difficiles ?',
+          test: 'Cette semaine, tu regardes juste si tu réduis tes portions, si tu évites certains aliments ou si tu repousses un repas par peur de grossir. Et si la première piste, c’était de retrouver des repas qui nourrissent vraiment, plutôt que d’ajouter une restriction de plus ?',
+          habitude: 'Des repas qui nourrissent, à des heures régulières' };
+      case 'contexte':
+        var ev = listeEvts();
+        return { titre: 'Ta vie autour pèse aussi', comprendre: 'À part ta pilule, qu’est-ce qui a pu changer ta façon de manger ?',
+          test: (ev.length ? 'Sur ta ligne, il y a ' + phrase(ev) + '. ' : 'Ton sommeil, ton stress, ton travail, tes repas sautés : ') + 'Une partie de ce que tu ressens pourrait venir de là, pas seulement de ta pilule. Et si tu en gardais un seul, celui sur lequel tu as envie d’agir cette semaine ?',
+          habitude: 'Avancer sur un seul point de mon quotidien' };
+      default:
+        return { titre: 'Ton ventre est moins confortable', comprendre: 'Ce que tu sens dans ton ventre, c’est forcément du poids en plus ?',
+          test: 'Et si tu notais à quels moments tu te sens gonflée : à quelle heure, après quel repas, à quel moment de ta plaquette ? Un ventre qui gonfle le soir et dégonfle le matin, ce n’est pas du gras. Si ça dure ou que ça te gêne vraiment, parles-en à ton médecin.',
+          habitude: 'Noter quand je me sens gonflée' };
+    }
+  }
+  function fichierTest(id) { return 'test-7-jours-' + id + '-anne-charlotte.pdf'; }
+
+  // ── L'état, gardé sur l'appareil ───────────────────────────────
+  function vide() { return { etape: -1, fini: false, pilule: null, depuis: null, evts: {}, remarques: {}, priorite: null, partage: false }; }
+  var etat = vide();
+  function charger() {
+    try { var t = localStorage.getItem(CLE); if (t) { var o = JSON.parse(t); if (o && typeof o === 'object') etat = Object.assign(vide(), o); } } catch (e) {}
+  }
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+  function dejaPartage() { try { return !!localStorage.getItem(CLE_PARTAGE); } catch (e) { return false; } }
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fr(s) { return String(s).replace(/ ([?!:;])/g, NB + '$1'); }
+  function niveauDe(id) { return etat.remarques[id] || 0; }
+  function listeEvts() { return EVENEMENTS.filter(function (e) { return etat.evts.hasOwnProperty(e[0]); }).map(function (e) { return e[1].toLowerCase(); }); }
+  function phrase(l) { return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]; }
+  function radios(nom, options, valeur, classe) {
+    return '<div class="' + classe + '">' + options.map(function (o, i) {
+      var id = nom + '-' + i, coche = valeur !== null && valeur !== undefined && String(valeur) === String(o[0]) ? ' checked' : '';
+      return '<input type="radio" id="' + id + '" name="' + nom + '" value="' + esc(o[0]) + '"' + coche + '><label for="' + id + '">' + o[1] + '</label>';
+    }).join('') + '</div>';
+  }
+  function question(nom, intitule, corps, aide, classe) {
+    return '<fieldset class="question' + (classe ? ' ' + classe : '') + '" data-q="' + nom + '"><legend>' + esc(fr(intitule)) + (aide ? '<span class="aide">' + esc(fr(aide)) + '</span>' : '') + '</legend>' + corps + '</fieldset>';
+  }
+
+  // ── Dessiner la ligne du temps ─────────────────────────────────
+  // d = { pilule, depuis, evts: {id: quand}, remarques: {id: 1|2} }
+  function ligneHTML(d, enCours) {
+    var p = PAR_ID[d.pilule], h = '<ol class="ligne">';
+    h += '<li class="borne"><span class="quand">' + esc(IL_Y_A[d.depuis] || 'Au départ') + '</span><span class="quoi">Tu commences ta pilule' + (p ? ' <small>(' + esc(p.nom) + ')</small>' : '') + '</span></li>';
+    var places = { debut: [], milieu: [], recent: [] };
+    EVENEMENTS.forEach(function (e) { if (d.evts.hasOwnProperty(e[0])) places[d.evts[e[0]] || 'milieu'].push(e[1]); });
+    var rien = true;
+    QUAND.forEach(function (q) {
+      if (!places[q[0]].length) return;
+      rien = false;
+      h += '<li><span class="quand">' + q[1] + '</span><span class="puces-ligne">' + places[q[0]].map(function (n) { return '<span class="puce-ligne">' + esc(n) + '</span>'; }).join('') + '</span></li>';
+    });
+    if (rien) h += '<li><span class="quand">Entre les deux</span><span class="vide">' + (enCours ? 'Ce qui s’est passé dans ta vie viendra ici.' : 'Rien de particulier.') + '</span></li>';
+    var auj = DIMS.filter(function (x) { return d.remarques[x.id]; });
+    h += '<li class="borne"><span class="quand">Aujourd’hui</span>' + (auj.length
+      ? '<span class="puces-ligne">' + auj.map(function (x) { return '<span class="puce-ligne auj">' + esc(x.moi) + ' <span class="force" aria-label="' + FORCE[d.remarques[x.id]] + '">' + (d.remarques[x.id] === 2 ? '●●' : '●○') + '</span></span>'; }).join('') + '</span>'
+      : '<span class="vide">' + (enCours ? 'Ce que tu remarques viendra ici.' : 'Rien de particulier.') + '</span>') + '</li>';
+    return h + '</ol>';
+  }
+  function majApercu() { var a = $('#apercu-ligne-etape'); if (a) a.innerHTML = ligneHTML(etat, true); }
+
+  // ── Étape 1 : la pilule, cherchée par son nom ──────────────────
+  function htmlPiluleChoisie() {
+    if (etat.pilule === 'inconnue') return '<div class="choisie"><div><b>Je ne sais pas</b><span>Ce n’est pas grave, on continue sans.</span></div><button type="button" class="lien" id="changer-pilule">Changer</button></div>';
+    var p = PAR_ID[etat.pilule];
+    return '<div class="choisie"><div><b>' + esc(p.nom) + '</b><span>' + typePilule(p) + ' · ' + esc(molecules(p)) + '</span></div><button type="button" class="lien" id="changer-pilule">Changer</button></div>';
+  }
+  function htmlRecherche() {
+    return '<label class="sr" for="pilule-q">Le nom de ta pilule</label><input class="recherche" id="pilule-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. Yasmin, Cerazette, Leeloo…">' +
+      '<ul class="suggestions" id="suggestions" aria-live="polite"></ul><p class="rien-trouve" id="rien-trouve" hidden>Pas trouvée. Vérifie l’orthographe, ou continue sans.</p>' +
+      '<p class="inconnue"><button type="button" class="lien" id="pilule-inconnue">Je ne sais pas, ou je ne la trouve pas</button></p>';
+  }
+  function brancherPilule() {
+    var zone = $('#pilule-zone');
+    function dessiner() {
+      var choisie = etat.pilule && (etat.pilule === 'inconnue' || PAR_ID[etat.pilule]);
+      zone.innerHTML = choisie ? htmlPiluleChoisie() : htmlRecherche();
+      if (choisie) { $('#changer-pilule').addEventListener('click', function () { etat.pilule = null; sauver(); dessiner(); $('#pilule-q').focus(); }); return; }
+      var champ = $('#pilule-q'), liste = $('#suggestions'), rien = $('#rien-trouve');
+      champ.addEventListener('input', function () {
+        var r = chercher(champ.value);
+        liste.innerHTML = r.map(function (p) { return '<li><button type="button" data-id="' + p.id + '"><b>' + esc(p.nom) + '</b><span>' + typePilule(p) + ' · ' + esc(molecules(p)) + '</span></button></li>'; }).join('');
+        rien.hidden = !(norm(champ.value).length >= 3 && !r.length);
+      });
+      champ.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = liste.querySelector('button'); if (b) b.click(); } });
+      liste.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) choisir(b.dataset.id); });
+      $('#pilule-inconnue').addEventListener('click', function () { choisir('inconnue'); });
+    }
+    function choisir(id) { etat.pilule = id; sauver(); dessiner(); var fs = zone.closest('.question'); if (fs) fs.classList.remove('manque'); }
+    dessiner();
+  }
+
+  // ── Étape 2 : ce qui s'est passé, et quand ─────────────────────
+  function htmlPlacer() {
+    return EVENEMENTS.filter(function (e) { return etat.evts.hasOwnProperty(e[0]); }).map(function (e) {
+      return '<div class="placer-ligne"><b>' + esc(e[1]) + '</b>' + radios('quand-' + e[0], QUAND, etat.evts[e[0]], 'quand-choix') + '</div>';
+    }).join('');
+  }
+  function brancherEvenements() {
+    var f = $('#etape'), placer = $('#placer');
+    f.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'evt') {
+        if (t.checked) etat.evts[t.value] = null; else delete etat.evts[t.value];
+        placer.innerHTML = htmlPlacer();
+      } else if (/^quand-/.test(t.name)) etat.evts[t.name.slice(6)] = t.value;
+      sauver(); majApercu();
+    });
+  }
+
+  // ── Étape 3 : aujourd'hui (un peu, beaucoup) et par où commencer ──
+  function htmlRemarque(x) {
+    var n = etat.remarques[x.id] || 0;
+    return '<button type="button" class="remarque" data-id="' + x.id + '" data-n="' + n + '" aria-pressed="' + (n > 0) + '">' + esc(x.moi) +
+      '<span class="niveau"><span class="points" aria-hidden="true">' + (n === 2 ? '●●' : n === 1 ? '●○' : '○○') + '</span> ' + (n ? FORCE[n] : '') + '</span></button>';
+  }
+  function htmlPriorite() {
+    var choisies = DIMS.filter(function (x) { return etat.remarques[x.id]; });
+    if (choisies.length < 2) return '';
+    if (etat.priorite && !etat.remarques[etat.priorite]) etat.priorite = null;
+    return question('priorite', 'Si on commençait par une seule chose ?', radios('priorite', choisies.map(function (x) { return [x.id, x.moi]; }), etat.priorite, 'choix'), 'Pas forcément la plus forte. Celle qui compte le plus pour toi.');
+  }
+  function brancherRemarques() {
+    $('#remarques').addEventListener('click', function (e) {
+      var b = e.target.closest('.remarque'); if (!b) return;
+      var id = b.dataset.id, n = ((etat.remarques[id] || 0) + 1) % 3;
+      if (n) etat.remarques[id] = n; else delete etat.remarques[id];
+      b.outerHTML = htmlRemarque(DIMS.filter(function (x) { return x.id === id; })[0]);
+      $('#priorite-zone').innerHTML = htmlPriorite();
+      sauver(); majApercu();
+      var nb = $('#remarques .remarque[data-id="' + id + '"]'); if (nb) nb.focus();
+    });
+    $('#etape').addEventListener('change', function (e) { if (e.target.name === 'priorite') { etat.priorite = e.target.value; sauver(); } });
+  }
+
+  // ── Les étapes ─────────────────────────────────────────────────
+  function htmlEtape(n) {
+    var h = '';
+    if (n === 0) {
+      h += '<h2 tabindex="-1">D’abord, ta pilule</h2><p class="consigne">Son nom est écrit sur la boîte ou sur la plaquette.</p>';
+      h += '<fieldset class="question" data-q="pilule"><legend>Comment s’appelle ta pilule&nbsp;?</legend><div id="pilule-zone"></div></fieldset>';
+      h += question('depuis', 'Tu l’as commencée il y a…', radios('depuis', DEPUIS, etat.depuis, 'choix'));
+    } else if (n === 1) {
+      h += '<div class="apercu-ligne"><p class="titre-apercu">Ta ligne du temps</p><div id="apercu-ligne-etape"></div></div>';
+      h += '<h2 tabindex="-1">Entre les deux, qu’est-ce qui s’est passé&nbsp;?</h2><p class="consigne">Touche tout ce qui te parle, même si ça te semble sans rapport avec ton assiette. Puis place-le sur ta ligne.</p>';
+      h += '<fieldset class="question" data-q="evts"><legend class="sr">Ce qui s’est passé</legend><div class="evenements">' + EVENEMENTS.map(function (e, i) {
+        return '<input type="checkbox" id="evt-' + i + '" name="evt" value="' + e[0] + '"' + (etat.evts.hasOwnProperty(e[0]) ? ' checked' : '') + '><label for="evt-' + i + '">' + esc(e[1]) + '</label>';
+      }).join('') + '</div><div class="placer" id="placer">' + htmlPlacer() + '</div></fieldset>';
+    } else {
+      h += '<div class="apercu-ligne"><p class="titre-apercu">Ta ligne du temps</p><div id="apercu-ligne-etape"></div></div>';
+      h += '<h2 tabindex="-1">Et aujourd’hui, qu’est-ce que tu remarques&nbsp;?</h2><p class="astuce">Touche une fois&nbsp;: un peu. Deux fois&nbsp;: beaucoup. Trois fois&nbsp;: on enlève.</p>';
+      h += '<div class="remarques" id="remarques">' + DIMS.map(htmlRemarque).join('') + '</div>';
+      h += '<div id="priorite-zone" style="margin-top:14px">' + htmlPriorite() + '</div>';
+      if (!dejaPartage()) h += '<fieldset class="question partage" data-q="partage"><legend>Tu veux m’aider à choisir mes prochaines vidéos&nbsp;?</legend><div class="choix"><input type="checkbox" id="partage" name="partage" value="oui"' + (etat.partage ? ' checked' : '') + '><label for="partage">Oui, je partage ma ligne du temps, de façon anonyme</label></div><p class="aide" style="margin:10px 0 0">Le nom de ta pilule et ce que tu as touché. Sans ton nom, sans ton e-mail. Je vois juste des totaux, pour savoir ce qui vous arrive le plus.</p></fieldset>';
+    }
+    h += '<p class="alerte-manque" id="manque" role="alert" hidden></p>';
+    h += '<div class="nav"><button type="button" class="btn btn-doux" id="retour">← Retour</button><button type="submit" class="btn btn-plein">' + (n === NB_ETAPES - 1 ? 'Voir ma ligne →' : 'Suivant →') + '</button></div>';
+    return h;
+  }
+  var NOMS_ETAPES = ['Ta pilule', 'Entre les deux', 'Aujourd’hui'];
+
+  function lire(n) {
+    var f = $('#etape');
+    function val(nom) { var x = f.querySelector('input[name="' + nom + '"]:checked'); return x ? x.value : null; }
+    if (n === 0) etat.depuis = val('depuis');
+    if (n === 2) { var p = val('priorite'); if (p) etat.priorite = p; etat.partage = val('partage') === 'oui'; }
+    sauver();
+  }
+  function manquants(n) {
+    var m = [];
+    if (n === 0) { if (!etat.pilule) m.push('pilule'); if (!etat.depuis) m.push('depuis'); }
+    return m;
+  }
+
+  function montrer(ecran) {
+    $('#accueil').hidden = ecran !== 'accueil';
+    $('#questionnaire').hidden = ecran !== 'questionnaire';
+    $('#resultat').hidden = ecran !== 'resultat';
+    document.body.classList.toggle('en-cours', ecran === 'questionnaire');
+  }
+  function allerEtape(n, pousser) {
+    etat.etape = n; sauver();
+    montrer('questionnaire');
+    var vieux = $('#etape'), f = vieux.cloneNode(false);
+    vieux.parentNode.replaceChild(f, vieux); // un formulaire neuf : pas d'écouteurs qui s'empilent
+    f.innerHTML = htmlEtape(n);
+    brancherFormulaire(f);
+    if (n === 0) brancherPilule();
+    if (n === 1) brancherEvenements();
+    if (n === 2) brancherRemarques();
+    majApercu();
+    $('#prog-texte').innerHTML = 'Étape <b>' + (n + 1) + '</b> sur ' + NB_ETAPES;
+    $('#prog-nom').textContent = NOMS_ETAPES[n];
+    $('#prog-jauge').style.width = Math.round((n + 1) / NB_ETAPES * 100) + '%';
+    $('#retour').addEventListener('click', function () {
+      lire(n);
+      if (n === 0) { montrer('accueil'); majAccueil(); history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, 0); }
+      else allerEtape(n - 1, 'remplacer');
+    });
+    window.scrollTo(0, 0);
+    var t = f.querySelector('h2'); if (t) t.focus({ preventScroll: true });
+    if (pousser === 'remplacer') history.replaceState({ e: n }, '', '#ligne');
+    else if (pousser) history.pushState({ e: n }, '', '#ligne');
+  }
+  function brancherFormulaire(f) {
+    f.addEventListener('change', function (e) { var fs = e.target.closest('.question'); if (fs) fs.classList.remove('manque'); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = etat.etape; lire(n);
+      var m = manquants(n);
+      if (m.length) {
+        m.forEach(function (k) { var fs = f.querySelector('[data-q="' + k + '"]'); if (fs) fs.classList.add('manque'); });
+        var a = $('#manque');
+        a.textContent = (m.length === 1 ? 'Il manque une réponse' : 'Il manque ' + m.length + ' réponses') + ' (encadrée' + (m.length > 1 ? 's' : '') + ' en rose).';
+        a.hidden = false;
+        var premier = f.querySelector('.manque'); if (premier) premier.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (n < NB_ETAPES - 1) allerEtape(n + 1, true);
+      else { etat.fini = true; etat.etape = NB_ETAPES; sauver(); partager(); afficherResultat(true); }
+    });
+  }
+  window.addEventListener('popstate', function (e) {
+    var s = e.state;
+    if (s && typeof s.e === 'number') allerEtape(s.e, false);
+    else if (s && s.r) afficherResultat(false);
+    else { montrer('accueil'); majAccueil(); }
+  });
+
+  // ── Partage anonyme ────────────────────────────────────────────
+  function partager() {
+    if (!etat.partage || dejaPartage()) return;
+    var p = PAR_ID[etat.pilule];
+    var corps = JSON.stringify({
+      outil: 'pilule', via: arrivee.via, source: arrivee.source,
+      reponses: { v: 3, pilule: p ? p.id : 'inconnue', type: p ? typeCode(p) : 'nsp', progestatif: p ? p.pro : null,
+        depuis: etat.depuis, evts: etat.evts, remarques: etat.remarques, priorite: prioritaire() }
+    });
+    var parti = false;
+    try { parti = navigator.sendBeacon(BILAN, new Blob([corps], { type: 'text/plain' })); } catch (e) {}
+    if (!parti) { try { fetch(BILAN, { method: 'POST', body: corps, keepalive: true, headers: { 'content-type': 'text/plain' } }); } catch (e) {} }
+    try { localStorage.setItem(CLE_PARTAGE, new Date().toISOString().slice(0, 10)); } catch (e) {}
+  }
+
+  // ── Par où on commence ─────────────────────────────────────────
+  function prioritaire() {
+    if (etat.priorite && etat.remarques[etat.priorite]) return etat.priorite;
+    var best = null, bestN = 0;
+    DIMS.forEach(function (x) { var n = etat.remarques[x.id] || 0; if (n > bestN) { best = x.id; bestN = n; } });
+    if (best) return best;
+    return Object.keys(etat.evts).length ? 'contexte' : 'faim';
+  }
+
   // ── Le résultat ────────────────────────────────────────────────
   function afficherResultat(pousser) {
     montrer('resultat');
-    var calme = DIMS.every(function (d) { return stats(d.id).amp === 0; });
-    var pese = etat.priorite && etat.priorite !== 'rien';
-    var radar = radarSVG(DIMS.map(function (d) { var s = stats(d.id); return { nom: d.nom, amp: s.amp, pese: s.pese, detail: niveau(s) }; }),
-      'Ta carte : ' + DIMS.map(function (d) { return d.nom + ' ' + niveau(stats(d.id)); }).join(', '));
-    var p = PAR_ID[etat.pilule], prio = prioritaire(), ps = piste(prio), nomPrio = DIMS.filter(function (d) { return d.id === prio; })[0].nom;
+    var ev = listeEvts(), nbRemarques = Object.keys(etat.remarques).length;
+    var prio = prioritaire(), ps = piste(prio);
 
-    var h = '<span class="badge">Ton bilan</span><h2 tabindex="-1">' + (calme ? 'Peu de choses ont bougé. Et c’est déjà une info.' : 'Voilà ce qui a bougé chez toi.') + '</h2>';
-    h += '<div class="bloc">' + (p ? '<p class="ta-pilule">Ta pilule&nbsp;: <b>' + esc(p.nom) + '</b> · ' + typePilule(p).toLowerCase() + ' (' + esc(molecules(p)) + ')</p>' : '') + radar;
-    h += '<p class="legende"><span>Plus le point s’éloigne du centre, plus ça a bougé pour toi.</span>' + (pese ? '<span><span class="pastille"></span>ce qui te pèse le plus</span>' : '') + '</p></div>';
+    var h = '<span class="badge">Ta ligne du temps</span><h2 tabindex="-1">Voilà ta ligne du temps.</h2>';
+    h += '<div class="bloc">' + ligneHTML(etat, false);
+    if (nbRemarques >= 2) {
+      h += '<p class="titre-apercu" style="margin:18px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)">Ta toile d’aujourd’hui</p>' +
+        radarSVG(DIMS.map(function (x) { var n = etat.remarques[x.id] || 0; return { nom: x.nom, amp: n, pese: x.id === prio, detail: n ? FORCE[n] : 'pas remarqué' }; }),
+          'Ta toile : ' + DIMS.map(function (x) { return x.nom + ' ' + (FORCE[etat.remarques[x.id] || 0] || 'non'); }).join(', ')) +
+        '<p class="legende"><span>Plus le point s’éloigne du centre, plus tu le remarques.</span><span><span class="pastille"></span>par où on commence</span></p>';
+    }
+    h += '</div>';
 
-    h += '<div class="bloc rassurer"><h3>Chacune vit sa pilule à sa façon</h3>' +
-      '<p>Deux femmes sous la même pilule ne vivent pas la même chose. Certaines ont plus faim, d’autres ne remarquent rien, d’autres se sentent mieux qu’avant. Les études parlent de moyennes, mais une moyenne n’est pas une personne.</p>' +
-      '<p class="fort">Ce que tu ressens est réel. Et ce n’est pas un manque de volonté.</p></div>';
+    h += '<div class="bloc rassurer">';
+    if (ev.length) h += '<h3>Ta pilule n’est pas toute seule sur ta ligne</h3><p>Entre son début et aujourd’hui, il s’est passé ' + (ev.length > 1 ? ev.length + ' choses' : 'quelque chose') + ' dans ta vie&nbsp;: ' + esc(phrase(ev)) + '. Chacune peut jouer sur ta faim, tes envies ou ta fatigue. Alors ce n’est pas «' + NB + 'la pilule ou moi' + NB + '»&nbsp;: c’est tout ça ensemble.</p>';
+    else h += '<h3>Chacune vit sa pilule à sa façon</h3>';
+    h += '<p>Deux femmes sous la même pilule ne vivent pas la même chose. Les études parlent de moyennes, mais une moyenne n’est pas une personne.</p><p class="fort">Ce que tu ressens est réel. Et ce n’est pas un manque de volonté.</p></div>';
 
-    h += '<div class="bloc piste"><div class="piste-tete"><small>Par où on commence · ' + esc(nomPrio) + '</small><h3>' + esc(fr(ps.titre)) + '</h3></div><div class="piste-corps">' +
+    h += '<div class="bloc piste"><div class="piste-tete"><small>Par où on commence</small><h3>' + esc(fr(ps.titre)) + '</h3></div><div class="piste-corps">' +
       '<span class="label">Ce qu’on cherche à comprendre</span><p class="comprendre">' + esc(fr(ps.comprendre)) + '</p>' +
-      '<span class="label">Le test</span><p>' + esc(fr(ps.test)) + '</p></div></div>';
+      '<span class="label">Le test de 7 jours</span><p>' + esc(fr(ps.test)) + '</p>' +
+      '<span class="label">Ton habitude de la semaine</span><p><b>' + esc(fr(ps.habitude)) + '</b>. Tu la coches chaque jour sur ta feuille, sans calories ni pesée.</p>' +
+      '<a class="bouton" href="' + fichierTest(prio) + '"><b>Télécharger mon test</b><span>PDF gratuit · 1 page</span></a></div></div>';
 
-    h += '<div class="bloc test" id="test"><h3>Ton test de 7 jours</h3><p>Ton habitude de la semaine&nbsp;: <b>' + esc(fr(ps.habitude)) + '</b>.</p>' +
-      '<p>Tout est sur une feuille&nbsp;: tu la gardes sur ton téléphone ou tu l’imprimes, et tu coches chaque jour. Pas de calories, pas de pesée.</p>' +
-      '<a class="bouton" href="' + fichierTest(prio) + '"><b>Télécharger mon test</b><span>PDF gratuit · 1 page</span></a></div>';
+    h += '<div class="maintenant"><h3>Et après ces 7 jours&nbsp;?</h3><p>Bientôt, un parcours à ton rythme&nbsp;: des petites étapes comme celle-ci, une à la fois, pour comprendre ce qui joue sur ta faim et tes envies, et ce qui t’aide vraiment.</p><a class="bouton-rose" href="https://www.annecharlotte.be/formations/et-toi/">Être prévenue</a><small>Ton gynéco s’occupe de ta contraception. Moi, de ce qu’il y a dans ton assiette. Les deux vont ensemble.</small></div>';
 
     var garder = [];
-    if (stats('emotions').v >= 1 || stats('restriction').v >= 2) garder.push('Si tu as souvent l’impression de perdre le contrôle en mangeant, ou si la nourriture prend beaucoup de place dans ta tête, tu n’as pas à gérer ça seule. Parles-en à ton médecin, ou à une diététicienne formée aux troubles alimentaires.');
-    garder.push('Ce bilan ne dit pas si ta pilule est en cause, et ce n’est pas une raison de l’arrêter ou d’en changer toute seule. Si tu te poses la question, c’est avec ton gynéco ou ton médecin qu’on en parle.');
+    if (niveauDe('emotions') >= 2 || niveauDe('restriction') >= 2) garder.push('Si tu as souvent l’impression de perdre le contrôle en mangeant, ou si la nourriture prend beaucoup de place dans ta tête, tu n’as pas à gérer ça seule. Parles-en à ton médecin.');
+    garder.push('Ta ligne du temps ne dit pas si ta pilule est en cause, et ce n’est pas une raison de l’arrêter ou d’en changer toute seule. Si tu te poses la question, c’est avec ton gynéco ou ton médecin qu’on en parle.');
     h += '<div class="bloc garder"><h3>À garder en tête</h3><ul>' + garder.map(function (t) { return '<li>' + esc(fr(t)) + '</li>'; }).join('') + '</ul></div>';
-
-    h += '<div class="maintenant"><h3>Et maintenant&nbsp;?</h3><p>Envie qu’on regarde ça ensemble&nbsp;? On part de ta vraie vie, avec ta contraception, pas contre elle.</p><a class="bouton-rose" href="https://www.annecharlotte.be/bilan/">Prendre RDV en visio</a><small>Ton gynéco s’occupe de ta contraception. Moi, de ce qu’il y a dans ton assiette. Les deux vont ensemble.</small></div>';
-    h += '<p class="recommencer"><button type="button" class="lien" id="refaire">Refaire le bilan</button></p>';
+    h += '<p class="recommencer"><button type="button" class="lien" id="refaire">Refaire ma ligne du temps</button></p>';
 
     var sec = $('#resultat'); sec.innerHTML = h;
     $('#refaire').addEventListener('click', function () {
-      if (!confirm('Refaire le bilan ? Tes réponses repartent de zéro.')) return;
+      if (!confirm('Refaire ta ligne du temps ? Tes réponses repartent de zéro.')) return;
       etat = vide(); sauver(); allerEtape(0, true);
     });
     window.scrollTo(0, 0);
@@ -586,22 +706,17 @@ body.en-cours .wa-flottant { display: none; }
     if (pousser) history.pushState({ r: 1 }, '', '#resultat');
   }
 
-  // ── Le PDF du test : un par piste, l'habitude déjà écrite dessus ──
-  function fichierTest(id) {
-    return 'test-7-jours-' + id + (id === 'faim' && stats('faim').v < 0 ? '-moins' : '') + '-anne-charlotte.pdf';
-  }
-
   // ── Démarrage ──────────────────────────────────────────────────
   function majAccueil() {
     var r = $('#reprendre'), b = $('#commencer');
     if (etat.fini) {
-      b.querySelector('b').textContent = 'Revoir mon bilan';
+      b.querySelector('b').textContent = 'Revoir ma ligne du temps';
       b.querySelector('span').textContent = 'et mon test de 7 jours';
     } else if (etat.etape >= 0 && etat.etape < NB_ETAPES) {
-      b.querySelector('b').textContent = 'Reprendre mon bilan';
+      b.querySelector('b').textContent = 'Reprendre ma ligne du temps';
       b.querySelector('span').textContent = 'Étape ' + (etat.etape + 1) + ' sur ' + NB_ETAPES;
     } else {
-      b.querySelector('b').textContent = 'Commencer mon bilan';
+      b.querySelector('b').textContent = 'Faire ma ligne du temps';
       b.querySelector('span').textContent = '2 minutes · gratuit · sans inscription';
       r.hidden = true; r.innerHTML = '';
       return;
@@ -618,11 +733,10 @@ body.en-cours .wa-flottant { display: none; }
     else allerEtape(etat.etape >= 0 && etat.etape < NB_ETAPES ? etat.etape : 0, true);
   });
 
-  // L'exemple de l'accueil : une carte fictive.
-  var ex = { faim: 1, envies: 2, emotions: 1, restriction: 1.5, contexte: 0.6, confort: 0.4 };
-  $('#apercu-radar').innerHTML = radarSVG(DIMS.map(function (d) { return { nom: d.nom, amp: ex[d.id], pese: d.id === 'envies' }; }), 'Exemple de carte : les envies et la peur de grossir ont le plus bougé');
+  // L'exemple de l'accueil : une ligne fictive.
+  $('#apercu-ligne').innerHTML = ligneHTML({ pilule: 'yasmin', depuis: '3a5', evts: { travail: 'debut', demenagement: 'milieu', sommeil: 'milieu', stress: 'recent' }, remarques: { envies: 2, contexte: 1 } }, false);
 
-  try { localStorage.removeItem('acj-pilule-v1'); } catch (e) {} // l'ancienne version, plus longue
+  try { localStorage.removeItem('acj-pilule-v1'); localStorage.removeItem('acj-pilule-v2'); } catch (e) {} // les anciennes versions
   charger();
   history.replaceState(null, '', location.pathname + location.search);
   majAccueil();
