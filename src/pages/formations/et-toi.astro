@@ -5,7 +5,8 @@
 // Cible : les femmes qui gèrent tout et s'oublient au passage (pas seulement la périménopause).
 // Tant que le bilan n'est pas prêt : boutons « Je fais mon bilan » grisés, « Bientôt disponible », et la
 // liste d'attente (#prevenir, lien depuis /bingo/suite/). Prix : 59 € (puis 79 €) ou 119 € avec un appel ;
-// à deux, 99 € et 199 € (choix Seule / À deux en bas de page).
+// 01/12/2026 (ACJ) : plus de prix à deux. Chacune son bilan et son accès au même prix ; une amie s'invite
+// par un lien après l'inscription, et leurs deux WhatsApp sont reliés (défi à deux, petits oui).
 // Le jour de l'ouverture : remplacer les <span aria-disabled> par des liens vers le bilan.
 // 01/12/2026 : textes repris avec ses mots des vidéos YouTube (photos « juste pour voir », « on n'enlève rien,
 // on ajoute », « même assiette, pas la même vie », « si t'as faim, tu manges »), profils alignés sur le bilan
@@ -528,9 +529,10 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 </div>
 <div style="flex: 999 1 460px; min-width: 0;">
 <h2>À deux, c'est plus facile</h2>
-<p>Embarque ta copine, ta sœur ou ta mère. Au départ, vous choisissez un défi : 7 petits-déj qui tiennent, un repas assise par jour, ou 30 végétaux dans la semaine. Vos photos le vérifient.</p>
+<p>Embarque ta copine, ta sœur ou ta mère. Après ton inscription, tu reçois un lien à lui envoyer : elle fait son bilan, prend son accès au même prix, et vos deux WhatsApp sont reliés.</p>
+<p>Au départ, vous choisissez un défi : 7 petits-déj qui tiennent, un repas assise par jour, ou 30 végétaux dans la semaine. Vos photos le vérifient.</p>
 <p>Quand l'une coche, l'autre reçoit un petit mot sur WhatsApp. Le dimanche, vous voyez votre semaine côte à côte, et à la fin, une recette à partager pour un souper ensemble.</p>
-<p>Avec la formule appel, on se voit à trois après votre première semaine : vos questions, vos petites victoires, et de quoi vous booster pour la suite.</p>
+<p>Si l'une de vous a pris la formule avec appel, on se voit à trois après votre première semaine : vos questions, vos petites victoires, et de quoi vous booster pour la suite.</p>
 <p><strong>Vous ne partagez que vos petits oui : jamais une photo, jamais une réponse.</strong></p>
 </div>
 </div>
@@ -558,17 +560,11 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 <h2>Seule, ou avec un coup de pouce ?</h2>
 <p style="color: #52625B;">Ton bilan est gratuit. Tu choisis ta formule après ton premier aperçu.</p>
 </div>
-<div role="group" aria-label="Pour qui" style="display: flex; justify-content: center; margin: 26px 0 30px;">
-<div style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3D8C7;">
-<button type="button" class="et-qui" data-qui="seule" aria-pressed="true" style="min-height: 46px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer; font-family: 'Figtree', sans-serif; font-size: 16px; font-weight: 700; background: #16352C; color: #FAF5EE;">Seule</button>
-<button type="button" class="et-qui" data-qui="deux" aria-pressed="false" style="min-height: 46px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer; font-family: 'Figtree', sans-serif; font-size: 16px; font-weight: 700; background: transparent; color: #16352C;">À deux</button>
-</div>
-</div>
-<div style="max-width: 920px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E3D8C7; border-radius: 26px; padding: 14px; box-sizing: border-box;">
+<div style="max-width: 920px; margin: 28px auto 0; background: #FFFFFF; border: 1px solid #E3D8C7; border-radius: 26px; padding: 14px; box-sizing: border-box;">
 <div style="display: flex; flex-wrap: wrap; gap: 14px;">
 <div style="flex: 1 1 300px; min-width: 0; border-radius: 18px; background: #FAF5EE; padding: 28px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;">
 <span style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.2; color: #16352C;">En autonomie</span>
-<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 52px; line-height: 1; color: #16352C;"><span data-seule="59 €" data-deux="99 €">59 €</span></span><span style="font-size: 15px; color: #52625B;"><span data-seule="prix de lancement, puis 79 €" data-deux="pour vous deux, prix de lancement">prix de lancement, puis 79 €</span></span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 52px; line-height: 1; color: #16352C;">59 €</span><span style="font-size: 15px; color: #52625B;">prix de lancement, puis 79 €</span></div>
 <ul style="list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px;">
 <li style="margin: 0; display: flex; gap: 12px; align-items: flex-start;"><svg style="flex: none; margin-top: 5px;" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#B98D45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong>Ton bilan, et ta carte « Je suis une femme qui… »</strong> : tu sais d'où tu pars, et par quoi on commence.</span></li>
 <li style="margin: 0; display: flex; gap: 12px; align-items: flex-start;"><svg style="flex: none; margin-top: 5px;" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#B98D45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong>Chaque matin sur WhatsApp, ton idée repas</strong> : une décision de moins à prendre dans ta journée.</span></li>
@@ -580,11 +576,11 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 </div>
 <div style="flex: 1 1 300px; min-width: 0; border-radius: 18px; background: #16352C; color: #FAF5EE; padding: 28px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;">
 <span style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.2; color: #F0C3CB;">Avec un appel</span>
-<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 52px; line-height: 1; color: #FAF5EE;"><span data-seule="119 €" data-deux="199 €">119 €</span></span><span style="font-size: 15px; color: #DCD5C6;"><span data-seule="une fois" data-deux="pour vous deux">une fois</span></span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 52px; line-height: 1; color: #FAF5EE;">119 €</span><span style="font-size: 15px; color: #DCD5C6;">une fois</span></div>
 <span style="font-weight: 700; color: #FAF5EE; margin-top: 4px;">Tout ce qu'il y a en autonomie, et :</span>
 <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
-<li style="margin: 0; display: flex; gap: 12px; align-items: flex-start;"><svg style="flex: none; margin-top: 5px;" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F0C3CB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><span data-seule="Un appel en visio avec moi, après ta première semaine" data-deux="Un appel à trois en visio, après votre première semaine">Un appel en visio avec moi, après ta première semaine</span></span></li>
-<li style="margin: 0; display: flex; gap: 12px; align-items: flex-start;"><svg style="flex: none; margin-top: 5px;" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F0C3CB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><span data-seule="Toutes tes questions, et on ajuste ensemble ce qui coince" data-deux="Vos questions, vos petites victoires, et de quoi vous booster ensemble">Toutes tes questions, et on ajuste ensemble ce qui coince</span></span></li>
+<li style="margin: 0; display: flex; gap: 12px; align-items: flex-start;"><svg style="flex: none; margin-top: 5px;" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F0C3CB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Un appel en visio avec moi, après ta première semaine</span></li>
+<li style="margin: 0; display: flex; gap: 12px; align-items: flex-start;"><svg style="flex: none; margin-top: 5px;" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F0C3CB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Toutes tes questions, et on ajuste ensemble ce qui coince</span></li>
 </ul>
 </div>
 </div>
@@ -605,7 +601,7 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 <details><summary>Ça me prend combien de temps par jour ?</summary><div class="reponse"><p>Une minute le matin, une photo par repas, un bouton le soir. Si t'oublies une photo, tu me dis en vocal ce que t'as mangé.</p></div></details>
 <details><summary>Il faut se peser ?</summary><div class="reponse"><p>Non. Pas de balance, pas de calories. On regarde ton énergie, tes matins, ton ventre, et ce qui bouge dans tes assiettes.</p></div></details>
 <details><summary>Je peux relier Apple Santé ?</summary><div class="reponse"><p>Oui, si tu veux : ton sommeil, tes pas et ton cycle. Sur Android, c'est Santé Connect. Sans ça, tout marche aussi.</p></div></details>
-<details><summary>C'est quoi, l'appel après une semaine ?</summary><div class="reponse"><p>Avec la formule appel, tu réserves un rendez-vous en visio avec moi après ta première semaine. Tu poses toutes tes questions, et on ajuste ensemble ce qui coince. À deux, on se voit à trois, et ça booste.</p></div></details>
+<details><summary>C'est quoi, l'appel après une semaine ?</summary><div class="reponse"><p>Avec la formule appel, tu réserves un rendez-vous en visio avec moi après ta première semaine. Tu poses toutes tes questions, et on ajuste ensemble ce qui coince. Si tu avances avec une amie, elle peut se joindre à l'appel : on se voit à trois, et ça booste.</p></div></details>
 <details><summary>Qui me répond ?</summary><div class="reponse"><p>Floris, mon assistante IA, formée à ma méthode. Elle regarde tes photos et te propose ton habitude de la semaine. Les cartes, les vidéos et les vocaux, c'est moi qui les ai faits.</p></div></details>
 <details><summary>Et mes données ?</summary><div class="reponse"><p>Tes photos et tes réponses sont gardées en Europe, et tu peux tout effacer quand tu veux. Ta copine ne voit que tes petits oui.</p></div></details>
 <details><summary>Et si j'ai une endométriose, un SII ou un SOPK ?</summary><div class="reponse"><p>Ton bilan te le dira. Dans ce cas, le plus juste, c'est qu'on se voie en consultation.</p></div></details>
@@ -624,23 +620,6 @@ const wave = [6, 10, 14, 8, 16, 12, 18, 9, 13, 7, 15, 11, 6, 12, 8, 14, 10, 6].m
 </section>
 </div>
 </Base>
-
-<script>
-  // Seule / À deux : change les prix et les lignes de l'offre.
-  const boutons = document.querySelectorAll<HTMLButtonElement>('.et-qui');
-  boutons.forEach((b) => b.addEventListener('click', () => {
-    const deux = b.dataset.qui === 'deux';
-    boutons.forEach((x) => {
-      const actif = x === b;
-      x.setAttribute('aria-pressed', String(actif));
-      x.style.background = actif ? '#16352C' : 'transparent';
-      x.style.color = actif ? '#FAF5EE' : '#16352C';
-    });
-    document.querySelectorAll<HTMLElement>('[data-seule]').forEach((el) => {
-      el.textContent = (deux ? el.dataset.deux : el.dataset.seule) ?? '';
-    });
-  }));
-</script>
 
 <style>
   :global(.etoi-reseaux) { color: #52625B; --reseaux-survol: var(--sapin); }
