@@ -1,9 +1,11 @@
 ---
-// Mon parcours : le copy du site actuel, repris et aéré, avec un vrai H1.
+// Mon parcours. 01/12/2026 : titre et récit réécrits avec ses mots (vidéos
+// YouTube), et la vidéo « repas ennuyeux » juste après le récit.
 import Base from '../layouts/Base.astro';
 import Deroule from '../components/Deroule.astro';
 import Nutriciens from '../components/Nutriciens.astro';
 import CtaFinal from '../components/CtaFinal.astro';
+import VideoSujet from '../components/VideoSujet.astro';
 import { u } from '../data/site';
 ---
 
@@ -14,10 +16,10 @@ import { u } from '../data/site';
 >
   <section class="hero-parcours fond-sapin">
     <div class="contenu">
-      <h1>Écouter, comprendre, accompagner</h1>
+      <h1>Je ne commence jamais une consultation par un menu</h1>
       <p class="hero-sous">
-        Diététicienne agréée, plus de 1 500 patient·es accompagné·es et
-        250 diététicien·nes formées. Et une passion qui a commencé… loin des
+        Diététicienne depuis 11 ans, plus de 1&nbsp;500 patient·es accompagné·es et
+        250&nbsp;diététicien·nes formées. Et une passion qui a commencé… loin des
         légumes.
       </p>
     </div>
@@ -40,28 +42,42 @@ import { u } from '../data/site';
           scientifique que j’ai eu le déclic, en comprenant réellement comment
           fonctionne le corps humain.
         </p>
+        {/* 01/12/2026 (ACJ : « parle avec mes mots ») : la suite du récit
+            reprend ses phrases de la vidéo « La psychologie derrière les repas
+            ennuyeux ». Avant : « éducation nutritionnelle positive, durable et
+            simple », « sourire communicateur ». */}
         <p>
-          Depuis, je me forme continuellement afin de rester à jour et
-          d’apporter le meilleur des accompagnements à mes patient·es. Je veux
-          que chacune et chacun retrouve <strong>de la sérénité et du plaisir</strong>
-          face à son alimentation quotidienne.
+          Des menus au gramme près, j’en écrivais aussi à la sortie de mes
+          études. 43&nbsp;g de flocons d’avoine, 152&nbsp;g de fromage blanc.
+          Jusqu’à ce que je me rende compte qu’ils ne tenaient absolument pas
+          dans la vie de mes patientes.
         </p>
         <p>
-          Plus que jamais, l’alimentation de tous les jours est galvaudée par
-          une multitude de régimes, plans et autres restrictions. À mon sens, il
-          s’agit plutôt d’ouverture d’esprit, de découvertes, de saveurs et de
-          plaisir.
+          Parce qu’un menu, il n’a pas prévu le mercredi où tu rentres crevée,
+          le resto du vendredi soir, ou le matin où tu as envie d’une tartine
+          choco plutôt que d’un porridge. Alors tu craques, et tu te dis que
+          c’est ta volonté. Ce n’est pas une question de volonté. Si ça ne tient
+          pas avec ta vie à toi, <strong>c’est le menu qu’il faut revoir, pas
+          toi</strong>.
         </p>
         <p>
-          Par l’écoute active de l’humain, par les goûts et par une pratique à
-          jour basée sur les recommandations scientifiques précises, je vise une
-          éducation nutritionnelle <strong>positive, durable et simple</strong>,
-          pour un vrai impact santé au quotidien. Tout ça avec le sourire
-          communicateur, du franc-parler et de la bienveillance.
+          Aujourd’hui, je pars de ce que tu manges déjà. On n’enlève rien, on
+          ajoute. Ta tartine choco, tu l’aimes&nbsp;? Alors on la garde, et on
+          essaie d’ajouter un fruit à côté. Une seule petite chose à la fois,
+          celle que tu te sens capable de tenir, et on regarde pendant une
+          semaine comment tu te sens.
+        </p>
+        <p>
+          Parce que manger, c’est la vie. C’est du plaisir, du partage, des
+          discussions qui s’éternisent autour d’une table. <strong>Rendre ça
+          ennuyeux, c’est se gâcher trois repas par jour.</strong>
         </p>
       </div>
     </div>
   </section>
+
+  {/* 01/12/2026 : sa vision en vidéo, la carte ouvre YouTube. */}
+  <VideoSujet chemin="/parcours/" />
 
   <section aria-labelledby="titre-formations" class="fond-ecru2">
     <div class="contenu" data-reveal>

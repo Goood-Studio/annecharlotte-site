@@ -1,0 +1,86 @@
+---
+// /videos/ (01/12/2026) : toutes les vidéos de la chaîne Manger libre, mises
+// à jour à chaque build depuis YouTube (scripts/sync-youtube.mjs).
+// Chaque carte ouvre YouTube : l'objectif est la vue et l'abonnement sur la
+// chaîne. Un seul bouton en haut : s'abonner.
+import Base from '../layouts/Base.astro';
+import VideoCarte from '../components/VideoCarte.astro';
+import InstagramBande from '../components/InstagramBande.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { CHAINE, videosLongues, shorts } from '../data/videos';
+---
+
+<Base
+  titre="Mes vidéos YouTube, Manger libre | Anne-Charlotte Diététicienne"
+  description="Manger Libre, la chaîne YouTube d’Anne-Charlotte, diététicienne : explorer tout ce qui influence notre façon de manger (corps, cerveau, histoire, entourage, société) pour mieux comprendre notre alimentation et retrouver la liberté de manger."
+  chemin="/videos/"
+>
+  <section class="hero-videos fond-sapin">
+    <div class="contenu">
+      <p class="videos-surtitre">Ma chaîne YouTube</p>
+      <h1>{CHAINE.nom}</h1>
+      {/* L'idée de la chaîne, dans ses mots (ACJ, 01/12/2026). */}
+      <p class="hero-sous">
+        Nous mangeons tous les jours. Pourtant, nous savons finalement assez
+        peu de choses sur ce qui influence notre façon de manger.
+      </p>
+      <p class="hero-sous">
+        Notre corps, notre cerveau, notre histoire, notre entourage, la
+        société dans laquelle nous vivons…
+      </p>
+      <p class="hero-sous hero-idee">
+        Manger Libre, c’est explorer toutes ces influences pour mieux
+        comprendre notre alimentation et retrouver la liberté de manger.
+      </p>
+      <a class="btn btn-rose" href={CHAINE.abonner} target="_blank" rel="noopener" data-fast-goal="clic_abonnement_youtube">
+        S’abonner à la chaîne <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  {videosLongues.length > 0 && (
+    <section aria-labelledby="titre-longues">
+      <div class="contenu" data-reveal>
+        <h2 id="titre-longues">Les vidéos</h2>
+        <div class="grille-longues">
+          {videosLongues.map((v) => <VideoCarte video={v} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {shorts.length > 0 && (
+    <section class="fond-ecru2" aria-labelledby="titre-shorts">
+      <div class="contenu" data-reveal>
+        <h2 id="titre-shorts">En moins d’une minute</h2>
+        <div class="grille-shorts">
+          {shorts.map((v) => <VideoCarte video={v} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <InstagramBande />
+  <CtaFinal />
+</Base>
+
+<style>
+  .hero-videos { padding: 56px 0; }
+  .videos-surtitre {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--dore) !important;
+  }
+  .hero-videos h1 { margin-top: 0; }
+  .hero-sous { font-size: 18.5px; max-width: 56ch; margin: 0 0 12px; }
+  .hero-idee { color: var(--ecru) !important; font-weight: 600; margin-bottom: 26px; }
+  .grille-longues { display: grid; gap: 28px; margin-top: 22px; }
+  @media (min-width: 760px) { .grille-longues { grid-template-columns: 1fr 1fr; } }
+  .grille-shorts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; margin-top: 22px; }
+  @media (min-width: 760px) { .grille-shorts { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1000px) { .grille-shorts { grid-template-columns: repeat(5, 1fr); } }
+  .fond-ecru2 { background: var(--ecru-2); }
+</style>

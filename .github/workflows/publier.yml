@@ -40,6 +40,12 @@ jobs:
 
       # AC_PROD=1 à la bascule DNS (phase 3) : domaine final et base racine.
       # Tant que le domaine pointe vers Framer, on publie la recette github.io.
+      # 01/12/2026 : les vidéos de la chaîne Manger libre (titres, miniatures).
+      # Pas de secret. Si YouTube ne répond pas, youtube.json du dépôt sert.
+      - name: Synchroniser les vidéos YouTube
+        continue-on-error: true
+        run: npm run sync:youtube
+
       - name: Construire le site (détecteur inclus)
         env:
           AC_PROD: ${{ vars.AC_PROD || '' }}

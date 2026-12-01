@@ -12,6 +12,7 @@
 import Base from '../layouts/Base.astro';
 import Avis from '../components/Avis.astro';
 import CarnetsTelephone from '../components/CarnetsTelephone.astro';
+import VideoSujet from '../components/VideoSujet.astro';
 import { OFFRES } from '../data/contenu';
 import { SITE } from '../data/site';
 
@@ -227,6 +228,11 @@ const freins = [
       </ul>
     </div>
   </section>
+
+  {/* 01/12/2026 : le short « Je ne commence jamais une consultation par un menu »
+      répond à la peur « elle va me donner un menu ». La carte ouvre YouTube
+      dans un nouvel onglet, la page reste ouverte. */}
+  <VideoSujet chemin="/accompagnement/" />
 
   <section class="fond-sapin">
     <div class="contenu centre">

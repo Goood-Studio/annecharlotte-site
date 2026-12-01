@@ -1,0 +1,93 @@
+---
+// Accueil (01/12/2026) : remplace « Viens comme tu es » (4 valeurs) par ce
+// que ses vidéos montrent en vrai. Les 2 dernières vidéos longues + les 4
+// derniers shorts, mis à jour à chaque build depuis YouTube.
+// Un seul bouton : toutes les vidéos, sur la chaîne.
+import VideoCarte from './VideoCarte.astro';
+import { CHAINE, videosLongues, shorts } from '../data/videos';
+
+const longues = videosLongues.slice(0, 2);
+const courts = shorts.slice(0, 4);
+---
+
+{longues.length > 0 && (
+  <section class="fond-sapin videos-accueil" aria-labelledby="titre-videos">
+    <div class="contenu" data-reveal>
+      <p class="videos-surtitre">Ma chaîne YouTube · {CHAINE.nom}</p>
+      {/* L'idée de la chaîne, dans ses mots (ACJ, 01/12/2026). Même texte sur /videos/. */}
+      <h2 id="titre-videos">Nous mangeons tous les jours.</h2>
+      <p class="section-chapo">
+        Pourtant, nous savons finalement assez peu de choses sur ce qui
+        influence notre façon de manger. Notre corps, notre cerveau, notre
+        histoire, notre entourage, la société dans laquelle nous vivons…
+      </p>
+      <p class="section-chapo videos-idee">
+        Manger Libre, c’est explorer toutes ces influences pour mieux
+        comprendre notre alimentation et retrouver la liberté de manger.
+      </p>
+
+      <div class="videos-longues">
+        {longues.map((v) => <VideoCarte video={v} />)}
+      </div>
+
+      {courts.length > 0 && (
+        <>
+          <p class="videos-sous-titre">En moins d’une minute</p>
+          <div class="videos-shorts">
+            {courts.map((v) => <VideoCarte video={v} />)}
+          </div>
+        </>
+      )}
+
+      <div class="videos-action">
+        <a class="btn btn-rose" href={CHAINE.videos} target="_blank" rel="noopener" data-fast-goal="clic_chaine_youtube">
+          Toutes mes vidéos sur YouTube <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .videos-surtitre {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--dore) !important;
+  }
+  .videos-accueil h2 { margin-top: 0; }
+  .videos-idee { color: var(--ecru) !important; font-weight: 600; margin-top: 10px; }
+  .videos-longues {
+    display: grid;
+    gap: 26px;
+    margin-top: 26px;
+  }
+  @media (min-width: 760px) { .videos-longues { grid-template-columns: 1fr 1fr; } }
+
+  .videos-sous-titre {
+    margin: 34px 0 12px;
+    font-weight: 800;
+    color: var(--ecru) !important;
+  }
+  /* Téléphone : les shorts défilent de côté (on voit qu'il y en a d'autres). */
+  .videos-shorts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 42%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    margin-right: -16px;
+    padding-right: 16px;
+    scrollbar-width: none;
+  }
+  .videos-shorts::-webkit-scrollbar { display: none; }
+  .videos-shorts > :global(*) { scroll-snap-align: start; }
+  @media (min-width: 760px) {
+    .videos-shorts { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin-right: 0; padding-right: 0; }
+  }
+  .videos-action { margin-top: 30px; }
+</style>

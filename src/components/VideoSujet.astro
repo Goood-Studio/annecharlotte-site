@@ -1,0 +1,40 @@
+---
+// « En vidéo » (01/12/2026) : LA vidéo YouTube du sujet de la page, choisie
+// dans src/data/videos.ts (VIDEO_PAR_PAGE). La carte entière ouvre YouTube :
+// pas de bouton en plus. Rien ne s'affiche si la page n'a pas de vidéo.
+import VideoCarte from './VideoCarte.astro';
+import { VIDEO_PAR_PAGE, video } from '../data/videos';
+
+interface Props {
+  chemin: string;
+  /** Fond de la section (les pages alternent écru / écru foncé). */
+  fond?: 'ecru' | 'ecru2';
+}
+const { chemin, fond = 'ecru' } = Astro.props;
+const choix = VIDEO_PAR_PAGE[chemin];
+const v = choix ? video(choix.id) : undefined;
+---
+
+{v && (
+  <section class:list={['video-sujet', { 'video-sujet--ecru2': fond === 'ecru2' }]} aria-label="En vidéo sur YouTube">
+    <div class="contenu" data-reveal>
+      <p class="video-sujet-surtitre">En vidéo</p>
+      <VideoCarte video={v} disposition="ligne" intro={choix.intro} />
+    </div>
+  </section>
+)}
+
+<style>
+  .video-sujet--ecru2 { background: var(--ecru-2); }
+  /* Sur le même fond que la section d'avant (parcours, accompagnement) :
+     on colle au texte au-dessus, sans double espace. */
+  .video-sujet:not(.video-sujet--ecru2) { padding-top: 0; }
+  .video-sujet-surtitre {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--dore);
+  }
+</style>

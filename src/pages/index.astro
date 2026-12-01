@@ -10,6 +10,8 @@ import CtaFinal from '../components/CtaFinal.astro';
 import ChatFaq from '../components/ChatFaq.astro';
 import Avis from '../components/Avis.astro';
 import VisioRassure from '../components/VisioRassure.astro';
+import VideosAccueil from '../components/VideosAccueil.astro';
+import InstagramBande from '../components/InstagramBande.astro';
 import { prochaineDispo } from '../data/dispos';
 import articlesData from '../data/articles.json';
 import { SITE, u } from '../data/site';
@@ -64,7 +66,7 @@ const [dispoVisio, dispoMalonne] = await Promise.all([
         <p class="hero-chapo" data-anim="chapo">
           Ici Anne-Charlotte, <strong>diététicienne spécialisée en troubles
           digestifs et santé féminine</strong>. Plus de
-          <em>1 500 patient·es</em> accompagné·es et <em>250 diététicien·nes</em>
+          <em>1&nbsp;500 patient·es</em> accompagné·es et <em>250&nbsp;diététicien·nes</em>
           formées, toujours à ton rythme et avec le sourire.
         </p>
 
@@ -167,32 +169,15 @@ const [dispoVisio, dispoMalonne] = await Promise.all([
 
   <DeuxChemins />
 
-  <!-- L'approche : un manifeste, pas quatre mini-cartes -->
-  <section class="fond-sapin approche">
-    <div class="contenu" data-reveal>
-      <h2>Viens comme tu es</h2>
-      <dl class="valeurs">
-        <div class="valeur">
-          <dt>Positivité</dt>
-          <dd>Bonne humeur, sourire, écoute active et professionnalisme.</dd>
-        </div>
-        <div class="valeur">
-          <dt>Ouverture</dt>
-          <dd>Chacun·e a un vécu unique et mérite d’être écouté·e, sans jugement.</dd>
-        </div>
-        <div class="valeur">
-          <dt>Scientifique</dt>
-          <dd>Une pratique basée sur les preuves. Plus de 3 h par semaine à me former.</dd>
-        </div>
-        <div class="valeur">
-          <dt>Impact</dt>
-          <dd>Prendre soin de soi, c’est déjà rendre le monde un peu meilleur.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
+  {/* 01/12/2026 (ACJ) : « Viens comme tu es » (4 valeurs) remplacé par ses
+      vidéos YouTube. Chaque carte ouvre YouTube : l'objectif est la vue sur la
+      chaîne, et chaque vidéo renvoie déjà vers le site. */}
+  <VideosAccueil />
 
   <Avis />
+
+  {/* 01/12/2026 (ACJ) : Instagram, une bande, un bouton. */}
+  <InstagramBande />
 
   {/* 18/11/2026 (ACJ) : « Près de chez toi » retiré de l'accueil, « ça prend trop de place ».
       Les liens vers les pages villes restent dans le pied de page de toutes les pages. */}
@@ -301,29 +286,4 @@ const [dispoVisio, dispoMalonne] = await Promise.all([
     transition: transform .15s cubic-bezier(.2, .8, .25, 1);
   }
   .rang-lien:hover .rang-fleche { transform: translateY(-50%) translateX(6px); }
-
-  /* Manifeste valeurs */
-  .valeurs {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin: 8px 0 0;
-  }
-  .valeur {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2px 32px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--sapin-3);
-  }
-  .valeur:last-child { border-bottom: 0; }
-  @media (min-width: 760px) {
-    .valeur { grid-template-columns: 240px 1fr; align-items: baseline; }
-  }
-  .valeurs dt {
-    font-family: var(--police-titre);
-    font-size: 22px;
-    color: var(--rose);
-  }
-  .valeurs dd { margin: 0; color: #DCD5C6; }
 </style>

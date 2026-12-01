@@ -1,0 +1,97 @@
+{
+  "_commentaire": "Généré par scripts/sync-youtube.mjs depuis le flux de la chaîne Manger libre. Ne pas éditer à la main : les choix de vidéos par page sont dans src/data/videos.ts.",
+  "chaine": "https://www.youtube.com/@mangerlibre",
+  "majLe": "2026-12-01",
+  "videos": [
+    {
+      "id": "8z8C9OrafSo",
+      "titre": "Le vrai problème n’est pas dans ton assiette",
+      "publie": "2026-11-30",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/8z8C9OrafSo",
+      "duree": 43,
+      "miniature": "/img/youtube/8z8C9OrafSo.jpg"
+    },
+    {
+      "id": "YlKfuXsgA3c",
+      "titre": "Je ne commence jamais une consultation par un menu",
+      "publie": "2026-11-29",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/YlKfuXsgA3c",
+      "duree": 34,
+      "miniature": "/img/youtube/YlKfuXsgA3c.jpg"
+    },
+    {
+      "id": "qHWH4zfi7Ms",
+      "titre": "Manger ton aliment interdit tous les matins ? Je le propose en consultation",
+      "publie": "2026-11-28",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/qHWH4zfi7Ms",
+      "duree": 57,
+      "miniature": "/img/youtube/qHWH4zfi7Ms.jpg"
+    },
+    {
+      "id": "3MRHSgwPr9w",
+      "titre": "Ce que 200 études disent de l’après-régime",
+      "publie": "2026-11-27",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/3MRHSgwPr9w",
+      "duree": 33,
+      "miniature": "/img/youtube/3MRHSgwPr9w.jpg"
+    },
+    {
+      "id": "fM7TwyqTuBM",
+      "titre": "Tu as l’impression de trop manger ? Pose-toi d’abord cette question",
+      "publie": "2026-11-26",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/fM7TwyqTuBM",
+      "duree": 42,
+      "miniature": "/img/youtube/fM7TwyqTuBM.jpg"
+    },
+    {
+      "id": "C4m4bUMGwGE",
+      "titre": "Pourquoi tu prends du poids alors que tu manges comme avant",
+      "publie": "2026-11-26",
+      "short": false,
+      "url": "https://www.youtube.com/watch?v=C4m4bUMGwGE",
+      "duree": 644,
+      "miniature": "/img/youtube/C4m4bUMGwGE.jpg"
+    },
+    {
+      "id": "GFBMlOA9bGA",
+      "titre": "Pourquoi un seul écart te donne l’impression d’avoir tout gâché",
+      "publie": "2026-11-25",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/GFBMlOA9bGA",
+      "duree": 53,
+      "miniature": "/img/youtube/GFBMlOA9bGA.jpg"
+    },
+    {
+      "id": "Q9IU4sP3Aew",
+      "titre": "Ton plan marcherait… si tu vivais dans une grotte",
+      "publie": "2026-11-24",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/Q9IU4sP3Aew",
+      "duree": 47,
+      "miniature": "/img/youtube/Q9IU4sP3Aew.jpg"
+    },
+    {
+      "id": "9DaBy6eqc3g",
+      "titre": "Pourquoi ton intestin fonctionne comme un zoo 🦁🐼",
+      "publie": "2026-11-22",
+      "short": true,
+      "url": "https://www.youtube.com/shorts/9DaBy6eqc3g",
+      "duree": 63,
+      "miniature": "/img/youtube/9DaBy6eqc3g.jpg"
+    },
+    {
+      "id": "-5pd6xxpw6o",
+      "titre": "La psychologie derrière les repas ennuyeux (et pourquoi ça marche JAMAIS)",
+      "publie": "2026-11-19",
+      "short": false,
+      "url": "https://www.youtube.com/watch?v=-5pd6xxpw6o",
+      "duree": 791,
+      "miniature": "/img/youtube/-5pd6xxpw6o.jpg"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import FaqDiet from '../components/FaqDiet.astro';
 import Nutriciens from '../components/Nutriciens.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import ALireSurLeSujet from '../components/ALireSurLeSujet.astro';
+import VideoSujet from './VideoSujet.astro';
 import { SITE } from '../data/site';
 import { faqJsonLd } from '../data/jsonld';
 import { FAQ_DIET, SERVICES } from '../data/contenu';
@@ -127,6 +128,9 @@ const jsonLd = [faqJsonLd([{ q: questionCle, r: reponseCle }, ...faqPilier, ...F
       </div>
     </section>
   )}
+
+  <!-- 01/12/2026 : la vidéo YouTube du sujet (src/data/videos.ts), elle ouvre YouTube -->
+  <VideoSujet chemin={chemin} fond="ecru2" />
 
   <!-- 09/11/2026 : les articles (et leurs guides) du pilier -->
   {pilierCms && <ALireSurLeSujet pilier={pilierCms} />}

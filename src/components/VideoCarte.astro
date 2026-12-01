@@ -1,0 +1,150 @@
+---
+// Une vidéo YouTube en carte : miniature + titre, et la carte entière ouvre
+// la vidéo SUR YOUTUBE (nouvel onglet ; l'app YouTube sur téléphone).
+// Pas de lecteur intégré : l'objectif est la vue sur la chaîne (01/12/2026).
+// Rien n'est chargé depuis Google : la miniature est copiée dans
+// public/img/youtube/ par scripts/sync-youtube.mjs.
+// data-fast-goal : chaque clic vers YouTube est compté comme objectif dans
+// DataFast (sans cookie), pour voir si le site envoie des vues à la chaîne.
+import { u } from '../data/site';
+import { dureeLisible, type Video } from '../data/videos';
+
+interface Props {
+  video: Video;
+  /** « ligne » : miniature à gauche, texte à droite (pages thèmes). */
+  disposition?: 'carte' | 'ligne';
+  /** Une phrase sous le titre (disposition « ligne »). */
+  intro?: string;
+  niveau?: 'h3' | 'h2';
+}
+const { video, disposition = 'carte', intro, niveau = 'h3' } = Astro.props;
+const Titre = niveau;
+const duree = dureeLisible(video);
+---
+
+<a
+  class:list={['vcarte', `vcarte--${video.short ? 'short' : 'longue'}`, `vcarte--${disposition}`]}
+  href={video.url}
+  target="_blank"
+  rel="noopener"
+  data-fast-goal={video.short ? "clic_short_youtube" : "clic_video_youtube"}
+  aria-label={`Regarder « ${video.titre} » sur YouTube (nouvel onglet)`}
+>
+  <span class="vcarte-image">
+    <img
+      src={u(video.miniature!)}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      width={video.short ? 360 : 720}
+      height={video.short ? 640 : 405}
+    />
+    <span class="vcarte-lecture" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg>
+    </span>
+    {duree && <span class="vcarte-duree">{duree}</span>}
+  </span>
+  <span class="vcarte-texte">
+    <span class="vcarte-meta">{video.short ? 'Short' : 'Vidéo'} · YouTube <span aria-hidden="true">↗</span></span>
+    <Titre class="vcarte-titre">{video.titre}</Titre>
+    {intro && <span class="vcarte-intro">{intro}</span>}
+  </span>
+</a>
+
+<style>
+  .vcarte {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+  .vcarte-image {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--rayon);
+    background: var(--sapin-2);
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .45);
+  }
+  .vcarte-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+  }
+  .vcarte--longue .vcarte-image { aspect-ratio: 16 / 9; }
+  .vcarte--short .vcarte-image { aspect-ratio: 9 / 16; }
+  /* Le bouton lecture dans le coin : il ne cache pas la miniature (souvent
+     son visage au centre). */
+  .vcarte-lecture {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    padding-left: 3px;
+    background: rgba(250, 245, 238, .92);
+    color: var(--sapin);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+    transition: transform .2s ease, background .2s ease;
+  }
+  .vcarte--short .vcarte-lecture { width: 36px; height: 36px; left: 8px; bottom: 8px; }
+  .vcarte-duree {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(20, 20, 15, .78);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .vcarte-texte { display: flex; flex-direction: column; gap: 4px; }
+  .vcarte-meta {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--dore);
+  }
+  .vcarte-titre {
+    margin: 0;
+    font-family: var(--police-texte);
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: inherit;
+  }
+  .vcarte--short .vcarte-titre { font-size: 15px; }
+  .vcarte-intro { font-size: 16px; line-height: 1.5; color: var(--encre-2); }
+
+  .vcarte:hover .vcarte-image img { transform: scale(1.03); }
+  .vcarte:hover .vcarte-lecture { transform: scale(1.08); background: var(--rose); }
+  .vcarte:hover .vcarte-titre { text-decoration: underline; text-underline-offset: 3px; }
+  .vcarte:focus-visible { outline: 3px solid var(--rose-fort); outline-offset: 4px; border-radius: var(--rayon); }
+
+  /* Un short seul sur une page : petite miniature verticale à côté du texte,
+     même sur téléphone (en pleine largeur, il prendrait tout l'écran). */
+  .vcarte--ligne.vcarte--short { flex-direction: row; align-items: center; gap: 16px; }
+  .vcarte--ligne.vcarte--short .vcarte-image { flex: 0 0 120px; }
+
+  /* Pages thèmes : miniature à gauche, texte à droite à partir de la tablette. */
+  @media (min-width: 720px) {
+    .vcarte--ligne { flex-direction: row; align-items: center; gap: 26px; }
+    .vcarte--ligne.vcarte--longue .vcarte-image { flex: 0 0 46%; }
+    .vcarte--ligne.vcarte--short .vcarte-image { flex: 0 0 180px; }
+    .vcarte--ligne .vcarte-titre { font-family: var(--police-titre); font-weight: 400; font-size: 23px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vcarte-image img, .vcarte-lecture { transition: none; }
+    .vcarte:hover .vcarte-image img { transform: none; }
+  }
+</style>
