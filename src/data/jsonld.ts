@@ -38,8 +38,25 @@ export function cabinetJsonLd(cabinet: (typeof SITE.cabinets)[number], site: str
   };
 }
 
+// Le cabinet qu'une page ville annonce à Google : celui que ses textes (CMS
+// Notion) citent en premier. Aucun cité = Malonne, le cabinet principal.
+// 01/12/2026 : la page Namur et les quartiers de Namur annonçaient Malonne alors
+// que leurs textes et la fiche Google principale disent rue Martine Bourtonbourt.
+export function cabinetPourVille(textes: string) {
+  const malonne = SITE.cabinets[0];
+  const namur = SITE.cabinets.find((c) => c.ville === 'Namur') ?? malonne;
+  const iNamur = textes.indexOf('Bourtonbourt');
+  const iMalonne = textes.indexOf('Lessire');
+  if (iNamur === -1) return malonne;
+  return iMalonne === -1 || iNamur < iMalonne ? namur : malonne;
+}
+
 // Une page ville : le cabinet + la zone desservie.
-export function villeJsonLd(ville: string, site: string) {
+export function villeJsonLd(
+  ville: string,
+  site: string,
+  cabinet: (typeof SITE.cabinets)[number] = SITE.cabinets[0],
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalBusiness',
@@ -51,9 +68,9 @@ export function villeJsonLd(ville: string, site: string) {
     areaServed: { '@type': 'City', name: ville },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE.cabinets[0].rue,
-      postalCode: SITE.cabinets[0].codePostal,
-      addressLocality: SITE.cabinets[0].ville,
+      streetAddress: cabinet.rue,
+      postalCode: cabinet.codePostal,
+      addressLocality: cabinet.ville,
       addressCountry: 'BE',
     },
     founder: { '@id': site + '#anne-charlotte' },

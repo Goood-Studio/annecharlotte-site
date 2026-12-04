@@ -11,7 +11,7 @@ import Nutriciens from '../components/Nutriciens.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import villesData from '../data/villes.json';
 import { SITE, u } from '../data/site';
-import { faqJsonLd, villeJsonLd } from '../data/jsonld';
+import { cabinetPourVille, faqJsonLd, villeJsonLd } from '../data/jsonld';
 import { FAQ_DIET, SERVICES } from '../data/contenu';
 
 export function getStaticPaths() {
@@ -31,8 +31,14 @@ const siteUrl =
   import.meta.env.BASE_URL.replace(/\/$/, '') +
   '/' + ville.slug + '/';
 
+const textesVille = [
+  ville.introLocale,
+  ville.acces,
+  ...ville.faqLocale.map((f) => f.q + ' ' + f.r),
+].join(' ');
+
 const jsonLd = [
-  villeJsonLd(ville.ville, siteUrl),
+  villeJsonLd(ville.ville, siteUrl, cabinetPourVille(textesVille)),
   faqJsonLd([...ville.faqLocale, ...FAQ_DIET]),
 ];
 
