@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes sources · Manger Libre</title>
+<meta name="description" content="Toutes les études citées dans les vidéos YouTube Manger Libre d’Anne-Charlotte, diététicienne, expliquées simplement : qui, combien, combien de temps, ce qu’elles montrent et ce qu’elles ne disent pas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mes sources, expliquées · Manger Libre">
+<meta property="og:description" content="Les études de mes vidéos, racontées simplement : ce qu’elles montrent, et ce qu’elles ne disent pas.">
+<meta property="og:url" content="https://www.annecharlotte.be/sources/">
+<link rel="canonical" href="https://www.annecharlotte.be/sources/">
+<link rel="icon" href="https://www.annecharlotte.be/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Mes sources, expliquées · Manger Libre", "url": "https://www.annecharlotte.be/sources/", "inLanguage": "fr-BE", "description": "Les études citées dans les vidéos Manger Libre, expliquées simplement.", "author": {"@type": "Person", "name": "Anne-Charlotte Jalhay", "jobTitle": "Diététicienne agréée", "url": "https://www.annecharlotte.be/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE: une diététicienne qui ouvre son carnet d'enquête, tutoiement, chaleureux, jamais professoral
+   IDEA: le carnet d'enquête : chaque étude est une fiche de pièce à conviction
+   PICTURE: l'échelle de la preuve en marches, puis les fiches avec leurs points ●●○
+   COLOUR and TYPE: crème, vert forêt, rose de sa charte ; Archivo pour les titres, Poppins pour le texte
+   LAYOUT: une colonne, une section repliable par vidéo, ancres #fetes #pilule #poids #plans */
+:root{color-scheme:light;
+--bg:light-dark(#f7f4ed,#151c17);--card:light-dark(#ffffff,#1e2a22);--ink:light-dark(#24382b,#eef0e8);
+--soft:light-dark(#5d6b5f,#aab5ab);--forest:light-dark(#2e4a38,#9cc3a6);--deep:#24382b;--rose:light-dark(#f2d3cd,#4a2e2a);
+--rose2:light-dark(#e5b3aa,#c98d82);--line:light-dark(#e3ddd0,#2f3d33);--olive:light-dark(#8a8455,#c4bd86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,'Helvetica Neue',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,summary b{font-family:Archivo,'Helvetica Neue',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+a{color:var(--forest);text-underline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:var(--deep);color:#fff;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px)}
+header h1{font-size:clamp(34px,6vw,52px);margin:0 0 14px}
+header p{max-width:62ch;margin:0 0 10px;color:#e6ece6}
+.kick{display:inline-block;background:var(--rose2);color:var(--deep);border-radius:999px;padding:3px 14px;font-weight:600;font-size:14px;margin-bottom:16px}
+nav.scroll{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{color:#fff;border:1.5px solid #ffffff66;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+section.method{padding:clamp(28px,4vw,52px) 0}
+h2{font-size:clamp(26px,4vw,34px);margin:0 0 12px}
+.q5{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 26px}
+.q5 div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q5 b{display:block;font-family:Archivo,sans-serif;font-size:18px}
+.q5 span{font-size:14px;color:var(--soft)}
+.ladder{display:grid;gap:8px;margin:14px 0 8px}
+.step{border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-inline:auto;width:100%}
+.step .d{font-size:20px;letter-spacing:2px;color:var(--forest);white-space:nowrap}
+.step b{font-family:Archivo,sans-serif}
+.step small{grid-column:2;color:var(--soft);font-size:14px}
+.s3{max-width:62%;background:var(--forest);color:var(--bg)}.s3 .d,.s3 small{color:var(--bg)}
+.s2{max-width:80%;background:var(--rose)}.s1{max-width:100%;background:var(--card);border:1px solid var(--line)}
+.s0{max-width:100%;background:transparent;border:1.5px dashed var(--olive)}
+.note{font-size:14px;color:var(--soft)}
+.lien{background:var(--rose);border-radius:16px;padding:16px 18px;margin-top:22px}
+details.video{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:0 0 16px;overflow:hidden}
+details.video>summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;min-height:44px}
+details.video>summary::-webkit-details-marker{display:none}
+summary b{font-size:clamp(20px,3vw,26px)}
+summary .meta{grid-column:1;color:var(--soft);font-size:14px}
+summary .plus{grid-row:1/span 2;grid-column:2;width:40px;height:40px;border-radius:50%;background:var(--forest);color:var(--bg);display:grid;place-items:center;font-size:24px;transition:transform .25s}
+details[open]>summary .plus{transform:rotate(45deg)}
+summary:focus-visible{outline:3px solid var(--rose2);outline-offset:-3px}
+.body{padding:0 22px 24px}
+.pitch{border-left:4px solid var(--rose2);padding:4px 0 4px 14px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--forest);color:var(--bg);border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:600}
+.btn.off{background:var(--line);color:var(--soft)}
+h3{font-size:20px;margin:26px 0 10px}
+.study{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px;background:var(--bg)}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;justify-content:space-between}
+.ref{font-family:Archivo,sans-serif;font-weight:800;font-size:18px}
+.lvl{font-size:14px;white-space:nowrap;color:var(--forest);font-weight:600}
+.lvl i{font-style:normal;letter-spacing:2px;font-size:17px}
+.type{display:inline-block;font-size:13px;background:var(--rose);border-radius:999px;padding:2px 10px;margin:6px 0}
+.one{font-weight:600;margin:6px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.facts div{background:var(--card);border-radius:12px;padding:8px 10px;font-size:14px}
+.facts span{display:block;color:var(--soft);font-size:13px}
+.story{margin:8px 0}
+.yesno{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+.yesno div{border-radius:12px;padding:10px 12px;font-size:15px}
+.yes{background:light-dark(#e6efe8,#22382a)}.no{background:var(--rose)}
+.yesno b{display:block;font-size:13px;margin-bottom:2px}
+.src{font-size:13px;color:var(--soft);margin:6px 0 0}
+.quiz{background:var(--deep);color:#fff;border-radius:18px;padding:18px;margin-top:18px}
+.quiz h3{margin:0 0 4px;color:#fff}
+.quiz p{margin:0 0 10px;color:#dfe6df;font-size:15px}
+.qi{border-top:1px solid #ffffff2a;padding:12px 0}
+.qi q{display:block;font-weight:600;quotes:"« " " »"}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{font:inherit;font-size:15px;min-height:44px;border-radius:999px;border:1.5px solid #ffffff80;background:transparent;color:#fff;padding:6px 16px;cursor:pointer}
+.choices button:focus-visible{outline:3px solid var(--rose2)}
+.choices button.ok{background:#9cc3a6;color:#24382b;border-color:#9cc3a6}
+.choices button.ko{background:#e5b3aa;color:#24382b;border-color:#e5b3aa}
+.why{margin-top:8px;font-size:15px;color:#eef3ee}
+footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
+@media(max-width:600px){.facts{grid-template-columns:1fr 1fr}.yesno{grid-template-columns:1fr}.s3,.s2{max-width:100%}}
+@media(prefers-reduced-motion:reduce){summary .plus{transition:none}}
+
+/* repris de /bingo : logo, pied de page, WhatsApp */
+@font-face { font-family: 'Young Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://www.annecharlotte.be/fonts/youngserif-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('https://www.annecharlotte.be/fonts/figtree-latin.woff2') format('woff2'); }
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; color: #16352C; text-decoration: none; }
+.logo svg { flex: none; display: block; }
+.logo-texte { font-family: 'Young Serif', Georgia, serif; font-size: 20px; line-height: 1.05; display: flex; flex-direction: column; white-space: nowrap; }
+.logo-sous { font-family: Figtree, Poppins, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #B98D45; }
+.pseudo { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+@media (max-width: 479px) { .pseudo { display: none; } }
+.barre{background:#f7f4ed;padding:14px max(5vw,16px)}.barre .haut{max-width:860px;margin:0 auto}
+footer { max-width: 960px; margin: 0 auto; padding: 22px 16px 100px; border-top: 1px solid #e3ddd0; font-size: 13px; color: var(--soft); display: grid; gap: 6px; }
+.wa-flottant { position: fixed; right: 14px; bottom: 22px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; background: #1DA851; color: #fff; border-radius: 999px; padding: 12px 16px; min-height: 54px; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 6px 18px rgba(22, 53, 44, .3); }
+.wa-flottant:hover { background: #1EBE5A; color: #fff; }
+.wa-texte { display: none; }
+@media (min-width: 860px) { .wa-flottant { right: 22px; } .wa-texte { display: inline; } }
+@media print { .wa-flottant { display: none; } }
+footer a { color: var(--forest); font-weight: 600; }
+footer .reseaux{display:flex;flex-wrap:wrap;margin-left:-11px}footer .reseaux a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:var(--soft);opacity:.85;text-decoration:none;font-weight:400}footer .reseaux a:hover{opacity:1;color:#16352C}footer .reseaux svg{display:block}
+footer{max-width:860px}
+</style>
+</head>
+<body>
+<div class="barre">
+  <div class="haut">
+    <a class="logo" href="https://www.annecharlotte.be/" aria-label="Anne-Charlotte, diététicienne, accueil">
+      <svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true" focusable="false"><ellipse cx="39" cy="26" rx="7.5" ry="12" fill="#16352C" transform="rotate(-32 39 26)"/><ellipse cx="58" cy="22" rx="6.5" ry="11" fill="#B98D45" transform="rotate(18 58 22)"/><circle cx="48" cy="64" r="30" fill="#DE9CAA"/><circle cx="52" cy="60" r="27" fill="#F0C3CB"/><ellipse cx="43" cy="50" rx="9" ry="7" fill="#FAF5EE" opacity="0.55" transform="rotate(-30 43 50)"/></svg>
+      <span class="logo-texte">Anne-Charlotte<span class="logo-sous">Diététicienne</span></span>
+    </a>
+    <span class="pseudo">@annecharlotte.diet</span>
+  </div>
+</div>
+<header>
+ <div class="wrap">
+  <span class="kick">Manger Libre · le carnet d'enquête</span>
+  <h1>Mes sources, expliquées</h1>
+  <p>Dans mes vidéos, je ne te donne pas mon avis : je te montre ce que disent les études. Ici, tu retrouves chaque étude que j'utilise, racontée simplement : qui a été étudié, combien de personnes, pendant combien de temps, ce que l'étude montre… et surtout ce qu'elle ne dit pas.</p>
+  <p>Ouvre la vidéo qui t'intéresse, et teste-toi avec le petit jeu en bas de chaque section.</p>
+  <nav class="scroll" aria-label="Vidéos">
+   <a href="#fetes">Les remarques à table</a><a href="#pilule">La pilule</a><a href="#poids">Le poids qui monte</a><a href="#plans">Les repas ennuyeux</a><a href="#lire">Comment je lis une étude</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <div id="videos" style="padding-top:clamp(24px,4vw,44px)"></div>
+
+ <section class="method" id="lire">
+  <h2>Comment je lis une étude</h2>
+  <p>Je m'inspire de la façon dont le chercheur en nutrition Kevin Seyssel apprend à lire une étude : on ne s'arrête jamais à la conclusion, on regarde comment on y est arrivé. Avant de croire une étude, je lui pose toujours ces cinq questions.</p>
+  <div class="q5">
+   <div><b>Qui ?</b><span>Des femmes de 45 ans, des étudiants, des souris ? Ce qui est vrai pour eux ne l'est pas forcément pour toi.</span></div>
+   <div><b>Combien ?</b><span>16 personnes ou 7 000, ce n'est pas la même confiance.</span></div>
+   <div><b>Combien de temps ?</b><span>Un repas en labo ou quinze ans de suivi.</span></div>
+   <div><b>Comment ?</b><span>On a testé quelque chose, ou on a juste observé ?</span></div>
+   <div><b>Et ça ne dit pas quoi ?</b><span>La question la plus importante, et la plus oubliée.</span></div>
+  </div>
+  <h3>L'échelle de la preuve</h3>
+  <p>Toutes les études ne pèsent pas pareil. Sur chaque fiche, les petits points te disent à quelle marche se trouve l'étude.</p>
+  <div class="ladder" role="list">
+   <div class="step s3" role="listitem"><span class="d">●●●</span><b>Beaucoup d'études qui vont dans le même sens</b><small>Revues systématiques et méta-analyses : on rassemble des dizaines d'études et on regarde si elles convergent.</small></div>
+   <div class="step s2" role="listitem"><span class="d">●●○</span><b>Une étude solide, ou quelques-unes</b><small>Un essai où l'on compare deux groupes, ou un grand suivi de milliers de personnes pendant des années.</small></div>
+   <div class="step s1" role="listitem"><span class="d">●○○</span><b>Une piste</b><small>Une petite expérience isolée, une observation, un cadre pour réfléchir. Intéressant, mais à confirmer.</small></div>
+   <div class="step s0" role="listitem"><span class="d">○○○</span><b>Ma pratique</b><small>Ce que je vois en consultation. Je te le dis quand c'est ça, et je ne le fais jamais passer pour une étude.</small></div>
+  </div>
+  <p class="note">Une étude en haut de l'échelle peut être mal faite, et une petite expérience peut être très parlante. Les points sont mon appréciation, pas une note officielle.</p>
+  <div class="lien"><b>Un lien, ce n'est pas une preuve.</b> En été, on vend plus de glaces et il y a plus de coups de soleil. Les glaces ne donnent pas de coups de soleil : c'est le soleil qui explique les deux. Quand une étude observe un lien, je te le dis avec ces mots-là : « c'est lié », jamais « ça cause ».</div>
+ </section>
+</main>
+
+
+<script>
+{
+const pm = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
+const ps = t => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(t);
+const VIDEOS = [
+{id:'fetes', titre:'Pourquoi tout le monde commente ton assiette à table ?', meta:'Vidéo des fêtes · sortie le 20 décembre 2026', url:'',
+ pitch:"Pourquoi ta grand-mère insiste pour te resservir, pourquoi on mange plus avec ceux qu'on aime, ce que ton assiette dit de toi aux yeux des autres, et ce que deviennent ces petites phrases quand on les entend pendant des années.",
+ etudes:[
+ {ref:'Fischler, 2011', titre:'Commensality, society and culture', revue:'Social Science Information', lien:'https://journals.sagepub.com/doi/10.1177/0539018411413963', type:'Sociologie', n:1,
+  one:"Partager un repas, ça sert aussi à créer du lien.", qui:'Des cultures du monde entier', combien:'Synthèse de travaux', duree:'—',
+  story:"Le sociologue Claude Fischler rassemble ce qu'on sait sur les repas partagés : dans beaucoup de cultures, nourrir quelqu'un et manger ensemble, c'est une façon de dire « tu fais partie des nôtres ».",
+  dit:"Le repas partagé construit les liens, les identités et les règles d'un groupe.", pas:"Que nourrir quelqu'un soit toujours une preuve d'amour. C'est un cadre pour comprendre, pas une expérience."},
+ {ref:'Cruwys et al., 2015', titre:'Social modeling of eating', revue:'Appetite', lien:ps('Cruwys Social modeling of eating review 2015 Appetite'), type:'Revue systématique', n:3,
+  one:"On mange comme les gens avec qui on mange.", qui:'Enfants et adultes', combien:'69 expériences', duree:'Le temps d’un repas',
+  story:"Les chercheuses ont rassemblé 69 expériences où l'on place quelqu'un à côté d'une personne qui mange beaucoup ou peu. Dans 64 d'entre elles (93 %), on copie : on mange plus quand l'autre mange plus.",
+  dit:"L'influence des autres sur ce qu'on mange est retrouvée presque partout, surtout quand on veut se sentir proche de l'autre.", pas:"Que cette influence soit plus forte que ta faim, ou qu'elle soit toujours inconsciente. Et 93 % d'études qui trouvent un effet, ça ne dit pas que l'effet est grand."},
+ {ref:'Ruddock et al., 2019', titre:'A systematic review and meta-analysis of the social facilitation of eating', revue:'American Journal of Clinical Nutrition', lien:pm('31435639'), type:'Méta-analyse', n:3,
+  one:"Entre amis, on mange plus que seul.", qui:'Adultes', combien:'42 études', duree:'Le temps d’un repas',
+  story:"On compare ce que les gens mangent seuls, avec des amis ou avec des inconnus. Avec des amis, on mange nettement plus. Avec des inconnus, pas de différence démontrée.",
+  dit:"Manger plus quand on est bien entouré, c'est normal et c'est bien documenté.", pas:"Ce qui se passe en famille : les études portent sur des amis. Et manger plus ce jour-là ne dit rien de ton poids sur l'année."},
+ {ref:'Galloway et al., 2006', titre:'« Finish your soup »', revue:'Appetite', lien:ps('Galloway Finish your soup counterproductive effects pressuring children'), type:'Expérience contrôlée', n:2,
+  one:"Forcer un enfant à finir son assiette peut lui faire aimer l'aliment… moins.", qui:'Des enfants', combien:'27 enfants', duree:'11 semaines',
+  story:"Chaque enfant reçoit une soupe, une fois avec un adulte qui insiste pour qu'il la finisse, une fois sans pression. Avec pression : 157 remarques négatives sur la soupe. Sans pression : 30. Chaque enfant est comparé à lui-même.",
+  dit:"La pression produit plus de réactions négatives envers l'aliment, sans faire manger plus sur le moment.", pas:"Que « finis ton assiette » cause des troubles à l'âge adulte. Petite étude, deux soupes, pas de suivi à long terme."},
+ {ref:'Stein et Nemeroff, 1995', titre:'Moral overtones of food', revue:'Personality and Social Psychology Bulletin', lien:'https://journals.sagepub.com/doi/10.1177/0146167295215006', type:'Expérience de psychologie', n:1,
+  one:"On juge les gens sur ce qu'ils mangent.", qui:'Des étudiants américains', combien:'Une expérience', duree:'Un questionnaire',
+  story:"On montre des portraits de personnes fictives, identiques en tout… sauf leur assiette. Celles qui mangent « mal » sont jugées moins disciplinées, plus paresseuses, moins en forme.",
+  dit:"L'assiette peut devenir un marqueur moral : « bonne » ou « mauvaise » personne.", pas:"Ce qui se passe à une vraie table, ni que celle qui mange se sente coupable. Portraits fictifs, étude ancienne, un seul pays."},
+ {ref:'Herman et Mack, 1975', titre:'Restrained and unrestrained eating', revue:'Journal of Personality', lien:pm('1206453'), type:'Expérience de labo', n:1,
+  one:"« Foutu pour foutu, autant craquer tout » : on l'a vu en labo.", qui:'Des étudiants', combien:'Une expérience', duree:'Une séance',
+  story:"On donne 0, 1 ou 2 milkshakes, puis de la glace « à goûter », à volonté. Ceux qui ne surveillent pas leur ligne mangent moins de glace après le milkshake. Ceux qui la surveillent… en mangent plus.",
+  dit:"Quand on se restreint, un « écart » peut faire lâcher tout le reste.", pas:"Que ça arrive à tout le monde, à chaque fois. C'est une expérience classique, mais petite et discutée."},
+ {ref:'Puhl et al., 2017', titre:'Experiences of weight teasing in adolescence', revue:'Preventive Medicine', lien:pm('28450124'), type:'Grand suivi (cohorte)', n:2,
+  one:"Les moqueries sur le poids laissent des traces quinze ans plus tard.", qui:'Des jeunes américains', combien:'1 830 personnes', duree:'15 ans',
+  story:"On suit des ados jusqu'à leurs 30 ans. Chez les femmes moquées sur leur poids, par la famille ou les copains, on retrouve plus souvent, quinze ans plus tard, le fait de manger pour faire face à ses émotions et un poids plus élevé.",
+  dit:"Un lien solide et durable entre moqueries sur le poids et rapport à la nourriture.", pas:"Que les moqueries en soient la cause (c'est un lien). Et ce sont des moqueries sur le poids, pas des remarques sur l'assiette."},
+ {ref:'Vartanian et al., 2015', titre:'Modeling of food intake: a meta-analytic review', revue:'Social Influence', lien:'https://www.tandfonline.com/doi/full/10.1080/15534510.2015.1008037', type:'Méta-analyse · pour aller plus loin', n:3,
+  one:"L'effet « je mange comme l'autre » est mesuré, et il est réel.", qui:'Adultes et enfants', combien:'Des dizaines d’études', duree:'Le temps d’un repas',
+  story:"Là où Cruwys compte les études qui trouvent un effet, Vartanian mesure sa taille : quand la personne à côté mange plus, on mange plus aussi.",
+  dit:"Ça confirme Cruwys avec un chiffre.", pas:"Que cet effet dure au-delà du repas étudié."}
+ ],
+ quiz:[
+  {q:"Avec des amis, on mange plus que seul.", r:'Bien montré', why:"Deux revues de dizaines d'études (Ruddock, Cruwys) vont dans ce sens. Et c'est normal."},
+  {q:"Les remarques sur l'assiette donnent des troubles alimentaires.", r:'Pas démontré', why:"Puhl a étudié les moqueries sur le poids, et trouve un lien, pas une cause. On ne peut pas l'affirmer."},
+  {q:"Insister pour qu'un enfant finisse sa soupe peut le braquer contre la soupe.", r:'À confirmer', why:"C'est ce que montre Galloway, mais sur 27 enfants et deux soupes."}
+ ]},
+{id:'pilule', titre:"Pilule : ce qu'on ne te dit pas sur ce médicament", meta:'Publiée le 3 décembre 2026 · 7 min', url:'https://www.youtube.com/watch?v=bA4Uem03214',
+ pitch:"Pourquoi les études ne montrent pas de grosse prise de poids sous pilule combinée alors que tant de femmes la vivent, de quoi sont faits ces kilos (eau, muscle, graisse), et le lien entre pilule et alimentation émotionnelle.",
+ etudes:[
+ {ref:'Gallo et al., 2014', titre:'Combination contraceptives: effects on weight', revue:'Cochrane', lien:pm('24477630'), type:'Revue Cochrane', n:3,
+  one:"Pas de gros effet de la pilule sur le poids n'a été trouvé.", qui:'Femmes sous contraception combinée', combien:'49 essais', duree:'Variable',
+  story:"Cochrane, c'est la référence pour rassembler les essais. Sur 49 essais, seuls 4 comparent la pilule à un placebo. Conclusion : pas assez de données pour trancher, mais pas de gros effet visible.",
+  dit:"Si la pilule faisait prendre beaucoup de poids à tout le monde, on le verrait.", pas:"Que personne ne prend de poids : un effet chez certaines femmes reste possible. Et la peur de grossir pousse certaines à arrêter tôt."},
+ {ref:'Beksinska et al., 2021', titre:'Essai ECHO', revue:'EClinicalMedicine', lien:pm('33898953'), type:'Grand essai', n:2,
+  one:"Même sans hormones, le poids bouge avec le temps.", qui:'Femmes en Afrique australe', combien:'7 014 femmes', duree:'12 à 18 mois',
+  story:"On compare trois contraceptions. Dans le groupe stérilet en cuivre, qui ne contient aucune hormone, les femmes prennent aussi du poids : environ 1,5 kg.",
+  dit:"Prendre un peu de poids en un an arrive aussi sans hormones : la vie continue pendant ce temps-là.", pas:"Quoi que ce soit sur la pilule : elle n'était pas dans l'essai. On l'utilise seulement pour le groupe sans hormones."},
+ {ref:'Zimmerman et al., 2014', titre:'Combined oral contraceptives and testosterone', revue:'Human Reproduction Update', lien:pm('24082040'), type:'Méta-analyse', n:3,
+  one:"La pilule baisse la testostérone.", qui:'Femmes sous pilule', combien:'42 études', duree:'Variable',
+  story:"La pilule freine la fabrication de testostérone et augmente le « porte-clés » qui l'attache (la SHBG). Résultat : la testostérone libre baisse d'environ 61 %.",
+  dit:"L'effet hormonal est réel et bien mesuré.", pas:"Ce que ça change concrètement pour le corps : les auteurs disent eux-mêmes que c'est à éclaircir."},
+ {ref:'Nolan et al., 2024', titre:'Oral contraceptives and muscle', revue:'Sports Medicine', lien:pm('37755666'), type:'Méta-analyse', n:2,
+  one:"Pas de différence de muscle ni de force sous pilule.", qui:'Jeunes femmes', combien:'8 études, 325 femmes', duree:'Variable',
+  story:"On compare la masse musculaire et la force de femmes sous pilule et sans pilule. Pas de différence.",
+  dit:"La pilule ne semble pas faire fondre le muscle.", pas:"Grand-chose de définitif : peu d'études, petits groupes."},
+ {ref:'Tucker et al., 2025', titre:'Energy intake across the menstrual cycle', revue:'Nutrition Reviews', lien:pm('39008822'), type:'Revue', n:2,
+  one:"On mange un peu plus en deuxième partie de cycle.", qui:'Femmes sans pilule', combien:'330 femmes', duree:'Le cycle',
+  story:"En phase lutéale, les jours avant les règles, les apports montent d'environ 168 kcal par jour en moyenne.",
+  dit:"Tes envies suivent aussi ton cycle, ce n'est pas un manque de volonté.", pas:"Que ce soit pareil sous pilule, qui met le cycle naturel en pause."},
+ {ref:'Klump et al., 2026', titre:'Oral contraceptives and emotional eating', revue:'JAMA Network Open', lien:pm('42307946'), type:'Suivi au jour le jour', n:2,
+  one:"Une petite hausse de l'alimentation émotionnelle sous comprimés actifs.", qui:'Femmes de 22 ans en moyenne', combien:'422 femmes', duree:'49 jours',
+  story:"Chaque jour, les femmes notent leur envie de manger pour leurs émotions. Les jours de comprimés actifs, elle monte un peu, même à émotions égales.",
+  dit:"La pilule peut jouer un peu sur l'alimentation émotionnelle.", pas:"Que la pilule fasse manger plus ou grossir : ni le poids ni les quantités n'ont été mesurés. Et l'effet est petit."}
+ ],
+ quiz:[
+  {q:"La pilule combinée fait prendre beaucoup de poids.", r:'Pas démontré', why:"49 essais réunis par Cochrane ne voient pas de gros effet."},
+  {q:"La pilule baisse la testostérone.", r:'Bien montré', why:"42 études réunies : environ −61 % de testostérone libre."},
+  {q:"La pilule rend accro au sucre.", r:'Pas démontré', why:"Klump 2026 voit une petite hausse de l'alimentation émotionnelle, sans mesurer ce qui est mangé."}
+ ]},
+{id:'poids', titre:'Pourquoi tu prends du poids alors que tu manges comme avant', meta:'Publiée le 26 novembre 2026 · 10 min', url:'https://www.youtube.com/watch?v=C4m4bUMGwGE',
+ pitch:"Les trois choses qui ont changé autour de toi sans que tu t'en rendes compte : tes hormones, ta journée, ta façon de manger. Et pourquoi manger moins n'est pas la première chose à faire.",
+ etudes:[
+ {ref:'Juppi et al., 2022', titre:'Fat distribution through the menopause', revue:'Aging Cell', lien:pm('35509177'), type:'Suivi (cohorte)', n:2,
+  one:"Au fil de la ménopause, la graisse va plutôt au ventre.", qui:'Femmes de 47 à 55 ans', combien:'Plusieurs centaines', duree:'Jusqu’à 4 ans',
+  story:"On mesure la graisse au scanner, avant, pendant et après la ménopause. La graisse du ventre augmente le plus (jusqu'à +14 %). Une meilleure alimentation et plus de mouvement vont avec moins de graisse.",
+  dit:"Ton corps change de répartition, ce n'est pas que dans ta tête.", pas:"Que l'alimentation et l'activité protègent à coup sûr : c'est un lien observé."},
+ {ref:'Lovejoy et al., 2008', titre:'Increased visceral fat and decreased energy expenditure during the menopausal transition', revue:'International Journal of Obesity', lien:pm('18332882'), type:'Suivi (cohorte)', n:2,
+  one:"Ta journée bouge moins avant même la ménopause.", qui:'Femmes en préménopause', combien:'156 femmes', duree:'4 ans',
+  story:"On suit les femmes chaque année. L'activité baisse environ 2 ans avant la ménopause, et la dépense pendant le sommeil baisse un peu plus chez celles qui deviennent ménopausées.",
+  dit:"Ta dépense change, même si ton assiette ne change pas.", pas:"Que ça explique à soi seul les kilos : c'est un morceau du puzzle."},
+ {ref:'Pontzer et al., 2021', titre:'Daily energy expenditure through the human life course', revue:'Science', lien:pm('34385400'), type:'Grande étude', n:2,
+  one:"Le métabolisme ne s'effondre pas à 40 ans.", qui:'De 8 jours à 95 ans', combien:'Plus de 6 400 personnes', duree:'Mesures ponctuelles',
+  story:"On mesure la dépense de milliers de personnes de tous âges. À masse maigre égale, elle reste stable de 20 à 60 ans, puis baisse doucement.",
+  dit:"« C'est mon métabolisme » n'est probablement pas la bonne piste à 45 ans.", pas:"Que rien ne change : le muscle et l'activité, eux, bougent."},
+ {ref:'Gough et al., 2026', titre:'Mise à jour de la méta-analyse sur manger distraite', revue:'American Journal of Clinical Nutrition', lien:pm('41999952'), type:'Méta-analyse', n:3,
+  one:"Manger devant un écran fait surtout manger plus… au repas suivant.", qui:'Adultes', combien:'50 études', duree:'Un ou deux repas',
+  story:"Pendant le repas distrait, l'effet est faible (sauf devant la télé). C'est au repas suivant qu'on mange plus, comme si le repas d'avant n'avait pas « compté ».",
+  dit:"L'attention pendant le repas joue sur la suite.", pas:"Que la mémoire du repas en soit l'explication : c'est une hypothèse. Et les effets sont petits."},
+ {ref:'Robinson et al., 2014', titre:'Eating rate and food intake', revue:'American Journal of Clinical Nutrition', lien:pm('24847856'), type:'Méta-analyse', n:3,
+  one:"Manger plus lentement fait manger un peu moins.", qui:'Adultes', combien:'22 études', duree:'Un repas',
+  story:"On compare des repas mangés vite et lentement. Plus lentement, on mange moins, sans avoir plus faim à la fin.",
+  dit:"Ralentir aide le corps à sentir qu'il a assez.", pas:"Que les « 20 minutes » soient une règle : c'est un arrondi."},
+ {ref:'Sumithran et al., 2011', titre:'Long-term persistence of hormonal adaptations to weight loss', revue:'New England Journal of Medicine', lien:pm('22029981'), type:'Essai', n:2,
+  one:"Après un régime, la faim reste plus forte pendant au moins un an.", qui:'Adultes en surpoids', combien:'50 personnes', duree:'1 an',
+  story:"Après 10 semaines de régime très bas en calories, on mesure les hormones de la faim. Un an plus tard, elles poussent encore à manger, et la faim ressentie est plus haute.",
+  dit:"Se priver installe une faim qui tire dans l'autre sens.", pas:"Ce qui se passe avec une restriction plus douce."}
+ ],
+ quiz:[
+  {q:"À 40 ans, le métabolisme s'effondre.", r:'Pas démontré', why:"Pontzer 2021 : à masse maigre égale, il reste stable de 20 à 60 ans."},
+  {q:"Au fil de la ménopause, la graisse va plus au ventre.", r:'Bien montré', why:"Juppi 2022 le mesure au scanner, sur plusieurs années."},
+  {q:"Manger devant un écran fait manger plus au repas suivant.", r:'À confirmer', why:"Plusieurs méta-analyses le trouvent, mais l'effet est petit."}
+ ]},
+{id:'plans', titre:'La psychologie derrière les repas ennuyeux (et pourquoi ça marche JAMAIS)', meta:'Publiée le 19 novembre 2026 · 13 min', url:'https://www.youtube.com/watch?v=-5pd6xxpw6o',
+ pitch:"Pourquoi un plan alimentaire marche si bien au début, pourquoi il devient si dur à tenir, le piège du « foutu pour foutu », et pourquoi varier fait du bien à ton ventre comme à ta tête.",
+ etudes:[
+ {ref:'Epstein et al., 2011', titre:'Long-term habituation to food', revue:'American Journal of Clinical Nutrition', lien:ps('Epstein long-term habituation to food obese nonobese women'), type:'Expérience', n:1,
+  one:"Le même plat tous les jours, et l'envie baisse.", qui:'Des femmes', combien:'32 femmes', duree:'5 séances',
+  story:"Les femmes reçoivent soit le même plat à chaque séance, soit des plats différents. Avec le même plat, elles en mangent de moins en moins : le cerveau s'habitue.",
+  dit:"La monotonie fait manger moins, au début.", pas:"Que ce soit tenable, ni bon pour toi sur des mois. Petite étude, un seul plat."},
+ {ref:'Rolls et al., 1981', titre:'Sensory specific satiety in man', revue:'Physiology & Behavior', lien:ps('Rolls sensory specific satiety in man 1981'), type:'Expérience classique', n:2,
+  one:"Le « ventre à dessert » existe.", qui:'Des adultes', combien:'Petits groupes', duree:'Un repas',
+  story:"Un aliment mangé jusqu'à satiété devient moins agréable, mais un autre aliment garde tout son attrait. C'est le rassasiement sensoriel spécifique, retrouvé depuis dans beaucoup d'études.",
+  dit:"On se lasse d'une saveur, pas de manger.", pas:"Que la variété fasse forcément trop manger : ça dépend de ce qui est varié."},
+ {ref:'Dansinger et al., 2005', titre:'Atkins, Ornish, Weight Watchers, and Zone diets', revue:'JAMA', lien:ps('Dansinger comparison Atkins Ornish Weight Watchers Zone diets 2005'), type:'Essai randomisé', n:2,
+  one:"Le régime importe moins que le fait de pouvoir le tenir.", qui:'Adultes en surpoids', combien:'160 personnes', duree:'1 an',
+  story:"Quatre régimes célèbres, tirés au sort. Après un an, la perte de poids est semblable, et ce qui fait la différence, c'est combien de temps on arrive à suivre.",
+  dit:"Un plan qu'on ne peut pas vivre ne marche pas, quel qu'il soit.", pas:"Que tous les régimes se valent pour la santé."},
+ {ref:'Mann et al., 2007', titre:'Medicare’s search for effective obesity treatments', revue:'American Psychologist', lien:ps('Mann Medicare search effective obesity treatments diets are not the answer'), type:'Revue', n:2,
+  one:"Sur le long terme, la plupart des gens reprennent le poids perdu.", qui:'Personnes suivies après un régime', combien:'Plusieurs études longues', duree:'2 à 5 ans',
+  story:"Les chercheuses relisent les études qui ont suivi les gens longtemps après un régime : la majorité reprend une grande partie du poids, parfois plus.",
+  dit:"La reprise n'est pas un échec personnel, c'est la règle.", pas:"Que personne ne maintient : cette revue a été discutée, et certaines personnes y arrivent."},
+ {ref:'McDonald et al., 2018', titre:'American Gut Project', revue:'mSystems', lien:ps('McDonald American Gut open platform citizen science microbiome 2018'), type:'Observation (science participative)', n:1,
+  one:"30 végétaux par semaine, un microbiote plus varié.", qui:'Volontaires', combien:'Plus de 10 000', duree:'Un prélèvement',
+  story:"Des milliers de personnes envoient un échantillon de selles et racontent ce qu'elles mangent. Celles qui mangent plus de 30 végétaux différents par semaine ont un microbiote plus diversifié que celles qui en mangent 10 ou moins.",
+  dit:"Varier les végétaux va avec un microbiote plus varié.", pas:"Que 30 soit un chiffre magique, ni que ça cause une meilleure santé : c'est un lien. Chez moi, c'est un jeu, pas un compteur."},
+ {ref:'Valles-Colomer et al., 2019', titre:'Flemish Gut Flora Project', revue:'Nature Microbiology', lien:ps('Valles-Colomer neuroactive potential human gut microbiota quality of life depression'), type:'Observation', n:1,
+  one:"Deux bactéries plus rares chez les personnes déprimées.", qui:'Adultes belges', combien:'Plus de 1 000', duree:'Un prélèvement',
+  story:"À Leuven, on compare le microbiote et la santé mentale. Deux bactéries sont moins présentes chez les personnes qui souffrent de dépression.",
+  dit:"Un lien entre microbiote et humeur, chez nous en Belgique.", pas:"Dans quel sens ça va : la dépression change aussi la façon de manger."},
+ {ref:'Jacka et al., 2017 (SMILES)', titre:'A randomised controlled trial of dietary improvement for adults with major depression', revue:'BMC Medicine', lien:ps('Jacka SMILES trial dietary improvement major depression 2017'), type:'Essai randomisé', n:2,
+  one:"Mieux manger a aidé des personnes déprimées.", qui:'Adultes déprimés', combien:'67 personnes', duree:'12 semaines',
+  story:"Un groupe passe à une alimentation de type méditerranéen avec une diététicienne, l'autre reçoit un soutien social. Rémission : 32 % contre 8 %.",
+  dit:"L'assiette peut faire partie du soin.", pas:"Que ça remplace un traitement. Petit essai, et les participants savaient dans quel groupe ils étaient."},
+ {ref:'Firth et al., 2019', titre:'The effects of dietary improvement on symptoms of depression and anxiety', revue:'Psychosomatic Medicine', lien:ps('Firth effects of dietary improvement symptoms depression anxiety meta-analysis 2019'), type:'Méta-analyse', n:3,
+  one:"Améliorer l'alimentation réduit un peu les symptômes de dépression.", qui:'Adultes', combien:'16 essais', duree:'Variable',
+  story:"On rassemble tous les essais où l'on améliore l'alimentation. En moyenne, les symptômes de dépression baissent.",
+  dit:"Les études vont dans le même sens.", pas:"Que ton assiette va te rendre heureuse. L'effet est modeste."},
+ {ref:'L’aliment interdit tous les matins', titre:'Exercice inspiré de Jean-Philippe Zermati, « Maigrir sans régime »', revue:'', lien:'', type:'Ma pratique', n:0,
+  one:"L'aliment interdit, mangé chaque matin, devient banal.", qui:'Mes patientes', combien:'—', duree:'Quelques semaines',
+  story:"Je propose de manger chaque matin l'aliment qu'on s'interdit, le chocolat par exemple. Au fil des jours, beaucoup en mangent de moins en moins.",
+  dit:"Ça s'appuie sur l'habituation (Epstein) et le rassasiement sensoriel (Rolls).", pas:"Que l'exercice lui-même ait été testé dans une étude : il ne l'a jamais été tel quel."}
+ ],
+ quiz:[
+  {q:"Manger toujours le même plat fait baisser l'envie.", r:'Bien montré', why:"C'est l'habituation (Epstein) et le rassasiement sensoriel (Rolls), retrouvés souvent."},
+  {q:"Il faut manger 30 végétaux par semaine pour être en bonne santé.", r:'Pas démontré', why:"L'American Gut Project montre un lien avec un microbiote plus varié, pas une règle de santé."},
+  {q:"Mieux manger peut aider le moral.", r:'À confirmer', why:"Une méta-analyse et un essai vont dans ce sens, avec des effets modestes."}
+ ]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dots = n => n ? '●'.repeat(n) + '○'.repeat(3 - n) : '○○○';
+const LV = ['Ma pratique','Une piste','Une étude solide','Beaucoup d’études'];
+const study = e => `<article class="study">
+ <div class="top"><span class="ref">${esc(e.ref)}</span><span class="lvl" title="${LV[e.n]}"><i aria-hidden="true">${dots(e.n)}</i> ${LV[e.n]}</span></div>
+ <span class="type">${esc(e.type)}</span>
+ <p class="one">${esc(e.one)}</p>
+ <div class="facts"><div><span>Qui ?</span>${esc(e.qui)}</div><div><span>Combien ?</span>${esc(e.combien)}</div><div><span>Combien de temps ?</span>${esc(e.duree)}</div></div>
+ <p class="story">${esc(e.story)}</p>
+ <div class="yesno"><div class="yes"><b>Ce qu'elle montre</b>${esc(e.dit)}</div><div class="no"><b>Ce qu'elle ne dit pas</b>${esc(e.pas)}</div></div>
+ ${e.lien ? `<p class="src">${esc(e.titre)}${e.revue ? ' · ' + esc(e.revue) : ''} · <a href="${esc(e.lien)}" target="_blank" rel="noopener">Lire l'étude</a></p>` : `<p class="src">${esc(e.titre)}</p>`}
+</article>`;
+const quiz = v => `<div class="quiz"><h3>Le petit jeu : qu'en disent les études ?</h3><p>Pour chaque phrase, choisis : <b>Bien montré</b> (beaucoup d'études vont dans ce sens), <b>À confirmer</b> (quelques études, une piste) ou <b>Pas démontré</b> (les études ne disent pas ça).</p>
+ ${v.quiz.map((q, i) => `<div class="qi" data-r="${esc(q.r)}"><q>${esc(q.q)}</q>
+ <div class="choices">${['Bien montré','À confirmer','Pas démontré'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('')}</div>
+ <p class="why" hidden></p></div>`).join('')}</div>`;
+document.getElementById('videos').innerHTML = VIDEOS.map(v => `<details class="video" id="${v.id}">
+ <summary><b>${esc(v.titre)}</b><span class="meta">${esc(v.meta)} · ${v.etudes.length} sources</span><span class="plus" aria-hidden="true">+</span></summary>
+ <div class="body">
+  <p class="pitch">${esc(v.pitch)}</p>
+  ${v.url ? `<a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">Voir la vidéo</a>` : `<span class="btn off">La vidéo arrive bientôt</span>`}
+  <h3>Les études, une par une</h3>
+  ${v.etudes.map(study).join('')}
+  ${quiz(v)}
+ </div></details>`).join('');
+const WHY = {};
+VIDEOS.forEach(v => v.quiz.forEach(q => { WHY[q.q] = q.why; }));
+document.querySelectorAll('.qi').forEach(box => {
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const good = box.dataset.r;
+    box.querySelectorAll('button').forEach(x => { x.classList.remove('ok','ko'); if (x.dataset.c === good) x.classList.add('ok'); });
+    if (b.dataset.c !== good) b.classList.add('ko');
+    const p = box.querySelector('.why'); p.hidden = false;
+    p.textContent = (b.dataset.c === good ? 'Bien vu ! ' : 'Pas tout à fait : c’est « ' + good + ' ». ') + WHY[box.querySelector('q').textContent];
+  });
+});
+const openHash = () => {
+  const id = location.hash.slice(1); const d = id && document.getElementById(id);
+  if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({block:'start'}); }
+};
+document.querySelectorAll('details.video').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) { try { history.replaceState(null, '', '#' + d.id); } catch (e) {} }
+}));
+window.addEventListener('hashchange', openHash);
+openHash();
+}
+</script>
+<footer>
+  <span>Cette page est là pour informer, elle ne remplace pas une consultation. Mise à jour le 7 décembre 2026.</span>
+  <span>Envie qu’on regarde ton assiette à toi&nbsp;? <a href="https://www.annecharlotte.be/bilan/">Prendre RDV en visio</a></span>
+  <span>Anne-Charlotte Jalhay, diététicienne agréée · <a href="https://www.annecharlotte.be/">annecharlotte.be</a></span>
+  <span class="reseaux" role="list" aria-label="Anne-Charlotte sur les réseaux"><a role="listitem" href="https://www.instagram.com/annecharlotte.diet/" target="_blank" rel="noopener" aria-label="Anne-Charlotte sur Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a role="listitem" href="https://www.facebook.com/ACdietetique" target="_blank" rel="noopener" aria-label="Anne-Charlotte sur Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a role="listitem" href="https://www.linkedin.com/in/annecharlottejalhay/" target="_blank" rel="noopener" aria-label="Anne-Charlotte sur LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a role="listitem" href="https://www.youtube.com/@mangerlibre" target="_blank" rel="noopener" aria-label="Anne-Charlotte sur YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></span>
+  <span><a href="/technique/politique-confidentialite/#cookies" data-cookies-gerer>Gérer les cookies</a></span>
+</footer>
+<a class="wa-flottant" href="https://wa.me/32472629195?text=Bonjour%2C%20je%20suis%20sur%20votre%20site%20et%20j%E2%80%99ai%20une%20question%20%3A%20" aria-label="Poser une question sur WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M16 2.9C8.8 2.9 3 8.7 3 15.9c0 2.3.6 4.5 1.8 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.8 13-13S23.2 2.9 16 2.9zm0 23.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.9 4.8-10.7 10.7-10.7s10.7 4.8 10.7 10.7-4.8 10.7-10.7 10.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span class="wa-texte">Une question ?</span></a>
+<script src="/js/liens-suivi.js" defer></script>
+<script src="/js/consentement.js" defer></script>
+</body>
+</html>
