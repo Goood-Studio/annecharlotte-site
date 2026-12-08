@@ -135,6 +135,8 @@ const endpoint = import.meta.env.PUBLIC_BILAN_ENDPOINT || SITE.bilanEndpoint;
         <!-- 6. Le rendez-vous -->
         <fieldset class="etape" data-etape="rdv" hidden>
           <legend class="h2">Choisis ton rendez-vous</legend>
+          <!-- Arrivée par une dispo cliquée sur l'accueil (?creneau=…), rempli par le script. -->
+          <p class="creneau-vise" hidden></p>
           {!malonne && <VisioRassure bouton={false} />}
           <p class="photos" hidden>
             <strong>Un petit service avant qu’on se voie :</strong> si tu es à l’aise, prends en photo ce
@@ -219,6 +221,8 @@ const endpoint = import.meta.env.PUBLIC_BILAN_ENDPOINT || SITE.bilanEndpoint;
   .chapo { font-size: 19px; }
   .discret { color: var(--encre-2); font-size: 16px; }
   .aide { font-weight: 400; color: var(--encre-2); font-size: 14.5px; }
+  .creneau-vise { background: var(--ecru-2); border-radius: var(--rayon); padding: 14px 16px; margin: 0; font-size: 16px; }
+  .creneau-vise strong { color: var(--sapin); }
   .alerte { background: var(--rose-2); border-radius: var(--rayon); padding: 16px 18px; }
 
   .progression { margin-bottom: 8px; }
@@ -336,6 +340,28 @@ const endpoint = import.meta.env.PUBLIC_BILAN_ENDPOINT || SITE.bilanEndpoint;
   const formule = new URLSearchParams(location.search).get('formule');
   const programme = formule === 'programme';
   if (!programme) q('[data-etape="programme"]').remove();
+
+  // Arrivée par une dispo cliquée sur l'accueil (?creneau=<ISO>, lue sur cal.com
+  // au build de la nuit). On n'envoie PAS l'heure à cal.com : il ouvrirait le
+  // formulaire même si le créneau a été pris entre-temps (testé le 08/12/2026).
+  // On ouvre l'agenda sur ce jour-là, avec les heures encore libres.
+  const FUSEAU = 'Europe/Brussels';
+  const creneau = (() => {
+    const brut = new URLSearchParams(location.search).get('creneau');
+    const d = brut ? new Date(brut) : null;
+    if (!d || isNaN(+d) || +d < Date.now() - 3600 * 1000) return null;
+    const jour = new Intl.DateTimeFormat('en-CA', { timeZone: FUSEAU, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    const libelle = new Intl.DateTimeFormat('fr-BE', { timeZone: FUSEAU, weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .format(d).replace(/ (?:à )?(\d{2}):(\d{2})$/, (_, h, m) => ` à ${Number(h)}h${m}`);
+    return { jour, mois: jour.slice(0, 7), libelle };
+  })();
+  // Les agendas en visio, ceux qui s'ouvrent sur le jour choisi.
+  const LIEUX_VISIO = ['pack', 'visio', 'deuxvisio'];
+  if (creneau) {
+    const p = q<HTMLElement>('.creneau-vise');
+    p.innerHTML = `Tu as repéré <strong>${esc(creneau.libelle)}</strong>. L’agenda s’ouvrira sur ce jour-là : il te restera à toucher l’heure.`;
+    p.hidden = false;
+  }
 
   // ---------- le miroir ----------
   const niveaux: Record<string, number> = {};
@@ -492,6 +518,10 @@ const endpoint = import.meta.env.PUBLIC_BILAN_ENDPOINT || SITE.bilanEndpoint;
   );
   function allerSurCal(bouton: HTMLButtonElement) {
     const lien = new URL(bouton.dataset.lien!);
+    if (creneau && LIEUX_VISIO.includes(bouton.dataset.lieu!)) {
+      lien.searchParams.set('month', creneau.mois);
+      lien.searchParams.set('date', creneau.jour);
+    }
     lien.searchParams.set('notes', `Réf. ${ref}`);
     lien.searchParams.set('metadata[ref]', ref);
     window.location.href = lien.toString();

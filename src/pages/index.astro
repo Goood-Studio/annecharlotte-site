@@ -12,7 +12,7 @@ import Avis from '../components/Avis.astro';
 import VisioRassure from '../components/VisioRassure.astro';
 import VideosAccueil from '../components/VideosAccueil.astro';
 import InstagramBande from '../components/InstagramBande.astro';
-import { prochaineDispo } from '../data/dispos';
+import { prochaineDispo, prochainesDispos } from '../data/dispos';
 import articlesData from '../data/articles.json';
 import { SITE, u } from '../data/site';
 import { cabinetJsonLd } from '../data/jsonld';
@@ -32,8 +32,11 @@ const siteUrl =
 const jsonLd = SITE.cabinets.map((c) => cabinetJsonLd(c, siteUrl));
 
 // Lues sur cal.com au build (voir src/data/dispos.ts). null = on n'affiche rien.
-const [dispoVisio, dispoMalonne] = await Promise.all([
-  prochaineDispo('premiers-pas-visio'),
+// 08/12/2026 (sa demande) : 3 dispos visio cliquables au lieu d'une seule, pour
+// qu'on trouve un moment qui arrange. Le clic mène au questionnaire (/bilan/),
+// qui ouvre ensuite cal.com sur ce jour-là (voir creneau dans bilan.astro).
+const [dispos, dispoMalonne] = await Promise.all([
+  prochainesDispos('premiers-pas-visio', 3),
   prochaineDispo('premiers-pas-malonne'),
 ]);
 ---
@@ -83,9 +86,26 @@ const [dispoVisio, dispoMalonne] = await Promise.all([
           <a class="btn btn-principal hero-bouton" href={SITE.rdvVisio} data-anim="bloc" data-masque-barre>
             Prendre RDV en visio <span aria-hidden="true">→</span>
           </a>
+          {dispos.length > 0 && (
+            <div class="hero-dispos" data-anim="bloc">
+              <p class="dispos-titre">Mes prochaines dispos</p>
+              <ul class="dispos">
+                {dispos.map((c) => {
+                  const [jour, heure] = c.libelle.split(' à ');
+                  return (
+                    <li>
+                      <a class="dispo" href={`${SITE.rdvVisio}?creneau=${encodeURIComponent(c.iso)}`}>
+                        <span class="dispo-jour">{jour}</span>
+                        <span class="dispo-heure">{heure}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           <p class="hero-rassure" data-anim="bloc">
-            {dispoVisio && <><strong>1re dispo {dispoVisio}</strong><br /></>}
-            De chez toi · 3 minutes de questions, puis tu choisis ton créneau.
+            De chez toi · 3 minutes de questions, puis tu {dispos.length > 0 ? 'confirmes' : 'choisis'} ton créneau.
           </p>
           {/* 17/11/2026 : « dès 80 € » trop « biz » (ACJ). À la place, un lien
               discret vers les 3 formules (consultation, consultation + suivi,
@@ -236,6 +256,19 @@ const [dispoVisio, dispoMalonne] = await Promise.all([
   .hero-bouton { align-self: stretch; min-height: 58px; font-size: 18px; padding: 15px 30px; }
   .hero-rassure { margin: 2px 4px 0; font-size: 15px; line-height: 1.5; color: var(--encre-2); }
   .hero-rassure strong { color: var(--sapin); }
+  .hero-dispos { margin: 6px 0 0; }
+  .dispos-titre { margin: 0 4px 8px; font-size: 15px; font-weight: 700; color: var(--sapin); }
+  .dispos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .dispo {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 58px; padding: 8px 6px; border: 2px solid var(--ligne); border-radius: 14px;
+    background: var(--blanc); color: var(--sapin); text-decoration: none; text-align: center;
+    transition: border-color .15s, transform .15s;
+  }
+  .dispo:hover, .dispo:focus-visible { border-color: var(--sapin); transform: translateY(-1px); }
+  .dispo-jour { font-size: 14px; color: var(--encre-2); white-space: nowrap; }
+  .dispo-heure { font-size: 18px; font-weight: 700; }
+  @media (min-width: 900px) { .dispos { max-width: 420px; } }
   @media (min-width: 900px) { .hero-bouton { align-self: flex-start; } }
   /* Sur téléphone, une photo plus petite : le titre remonte dans le premier écran. */
   @media (max-width: 899px) { .hero-photo { width: min(58vw, 230px); margin-bottom: 0; } }
