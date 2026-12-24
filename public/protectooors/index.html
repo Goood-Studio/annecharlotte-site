@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les Protectooors : la balance ne voit pas tout · Anne-Charlotte, diététicienne</title>
+<meta name="description" content="Un jeu gratuit de 5 minutes pour comprendre pourquoi ton poids ne bouge pas : 12 cartes de ta journée, 4 créatures qui protègent ton corps, et un petit test de 7 jours. Sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les Protectooors : la balance ne voit pas tout">
+<meta property="og:description" content="12 cartes de ta journée, 4 créatures qui protègent ton corps, un petit test de 7 jours. 5 minutes, gratuit. Par Anne-Charlotte, diététicienne agréée.">
+<meta property="og:image" content="https://www.annecharlotte.be/protectooors/og.jpg">
+<meta property="og:url" content="https://www.annecharlotte.be/protectooors/">
+<link rel="canonical" href="https://www.annecharlotte.be/protectooors/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://www.annecharlotte.be/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;1,800&family=Poppins:ital,wght@0,400;0,500;0,600;1,600&display=swap">
+<style>
+:root { --forest: #2e4a38; --ink: #24382b; --ink-soft: #5d6b60; --rose: #e5b3aa; --rose-soft: #f2d3cd; --rose-pale: #fbecea; --olive: #8a8455; --dore: #b98d45; --charcoal: #3a3833; --cream: #f7f4ed; --line: #ddd5c5; --white: #fff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--cream); color: var(--ink); font-family: Poppins, system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+@font-face { font-family: 'Young Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://www.annecharlotte.be/fonts/youngserif-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('https://www.annecharlotte.be/fonts/figtree-latin.woff2') format('woff2'); }
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; color: #16352C; text-decoration: none; }
+.logo-texte { font-family: 'Young Serif', Georgia, serif; font-size: 20px; line-height: 1.05; display: flex; flex-direction: column; white-space: nowrap; }
+.logo-sous { font-family: Figtree, Poppins, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #B98D45; }
+.pseudo { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+@media (max-width: 479px) { .pseudo { display: none; } }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { font-family: Archivo, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; color: var(--ink); margin: 0; }
+h1 { font-size: clamp(36px, 10vw, 54px); margin: 16px 0 14px; }
+h2 { font-size: clamp(24px, 6.4vw, 32px); margin: 0 0 10px; }
+h3 { font-size: 19px; }
+p { margin: 0 0 12px; }
+.badge { display: inline-block; background: var(--forest); color: #fff; border-radius: 99px; padding: 7px 16px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.surligne { display: inline-block; background: var(--rose); color: var(--ink); border-radius: 14px; padding: 8px 16px; font-family: Archivo, sans-serif; font-weight: 800; font-style: italic; font-size: 20px; line-height: 1.2; }
+.chapeau { font-size: 17px; margin: 18px 0 0; max-width: 34em; }
+.bouton { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; max-width: 440px; background: var(--forest); color: #fff; text-decoration: none; border: 0; border-radius: 18px; padding: 16px 22px; margin: 22px auto 0; text-align: center; cursor: pointer; font: inherit; }
+.bouton b { font-family: Archivo, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 19px; letter-spacing: .01em; }
+.bouton span { font-size: 13px; color: var(--rose-soft); }
+.bouton[disabled] { opacity: .4; cursor: not-allowed; }
+.bouton--clair { background: var(--white); color: var(--ink); border: 2px solid var(--forest); margin-top: 12px; }
+.bouton--clair span { color: var(--ink-soft); }
+.lien { background: none; border: 0; padding: 0; font: inherit; color: var(--forest); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.rassure { margin: 22px 0 0; font-size: 13.5px; color: var(--ink-soft); max-width: 36em; }
+.rassure b { color: var(--ink); font-weight: 600; }
+.aide { font-size: 14px; color: var(--ink-soft); }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--olive); margin-bottom: 8px; }
+.note { background: var(--rose-pale); border-radius: 16px; padding: 14px 16px; margin-top: 14px; font-size: 15px; }
+.note b { font-weight: 600; }
+.nav { display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px; }
+.etapes { display: flex; gap: 6px; margin: 22px 0 18px; }
+.etapes i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.etapes i.fait { background: var(--forest); }
+.f-cortisooo { --fam: #e5b3aa; --fam-t: #24382b; } .f-ecooo { --fam: #8a8455; --fam-t: #fff; } .f-ghrelooo { --fam: #b98d45; --fam-t: #fff; } .f-adipooo { --fam: #3a3833; --fam-t: #fff; } .f-milieu { --fam: #2e4a38; --fam-t: #fff; }
+.crea { display: block; object-fit: contain; }
+
+/* ---------- La carte à collectionner */
+.pk { position: relative; border-radius: 24px; padding: 10px; background: linear-gradient(150deg, color-mix(in srgb, var(--fam) 62%, #fff) 0%, var(--fam) 42%, color-mix(in srgb, var(--fam) 78%, #000) 100%); box-shadow: 0 20px 44px rgba(36, 56, 43, .3), inset 0 0 0 1.5px rgba(255, 255, 255, .55), inset 0 0 0 3px color-mix(in srgb, var(--fam) 70%, #000); }
+.pk__in { position: relative; border-radius: 15px; padding: 12px 12px 10px; overflow: hidden; background-color: var(--cream); background-image: repeating-linear-gradient(to right, #e9e3d6 0 1px, transparent 1px 22px), repeating-linear-gradient(to bottom, #e9e3d6 0 1px, transparent 1px 22px); }
+.pk::after { content: ''; position: absolute; inset: 0; border-radius: 24px; pointer-events: none; background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, .7) 47%, rgba(255, 255, 255, .2) 53%, transparent 66%); background-size: 260% 100%; background-position: 130% 0; animation: reflet 1.2s ease-out .2s 1 both; }
+@keyframes reflet { to { background-position: -50% 0; } }
+.pk__tete { display: flex; align-items: center; gap: 8px; }
+.pk__titre { flex: 1; font-family: Archivo, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 17px; line-height: 1.02; letter-spacing: -.01em; }
+.pk__heure { flex: none; white-space: nowrap; background: var(--fam); color: var(--fam-t); border-radius: 99px; padding: 3px 10px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 13px; }
+.pk__crea { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2.5px solid var(--fam); display: grid; place-items: center; }
+.pk__crea { overflow: hidden; } .pk__crea .crea { width: 34px; height: 34px; }
+.pk__art { margin-top: 10px; border-radius: 12px; border: 3px solid var(--fam); background: var(--cream); box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(36, 56, 43, .16); overflow: hidden; }
+.pk__art img { display: block; width: 100%; height: auto; max-height: 230px; object-fit: contain; }
+.pk__lieu { position: relative; width: fit-content; max-width: 92%; margin: -13px auto 10px; background: var(--fam); color: var(--fam-t); border-radius: 99px; padding: 3px 14px; font-size: 12px; font-weight: 600; font-style: italic; text-align: center; line-height: 1.3; box-shadow: 0 0 0 2px #fff; }
+.pk__pied { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 9.5px; font-weight: 600; letter-spacing: .04em; color: var(--ink-soft); }
+.pk--verte .pk__in { background-color: var(--forest); background-image: repeating-linear-gradient(to right, rgba(255,255,255,.05) 0 1px, transparent 1px 22px), repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 22px); color: #fff; }
+.pk--verte .pk__pied { color: var(--rose-soft); } .pk--verte .pk__art { box-shadow: 0 0 0 2px var(--forest), 0 6px 14px rgba(0, 0, 0, .25); }
+.pk--verte::after { animation: reflet 1.2s ease-out .2s 1 both, brille 5s ease-in-out 1.6s infinite; }
+@keyframes brille { 0%, 70%, 100% { background-position: 130% 0; } 85% { background-position: -50% 0; } }
+.pk--entre { animation: tourne .6s cubic-bezier(.3, .9, .3, 1) both; }
+@keyframes tourne { from { transform: perspective(1100px) rotateY(-92deg) scale(.92); } to { transform: perspective(1100px) rotateY(0) scale(1); } }
+.dit { font-style: italic; font-weight: 600; font-size: 17px; line-height: 1.3; }
+.reponses { display: grid; gap: 9px; }
+.rep { display: block; width: 100%; text-align: left; font: inherit; font-size: 16px; font-weight: 600; font-style: italic; line-height: 1.3; border-radius: 16px; padding: 12px 15px; cursor: pointer; border: 2px solid var(--line); background: var(--white); color: var(--ink); }
+.rep small { display: block; font-style: normal; font-weight: 700; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--olive); margin-bottom: 2px; }
+.rep--bouge { background: var(--forest); border-color: var(--forest); color: #fff; } .rep--bouge small { color: var(--rose); }
+.rep--non { background: transparent; border-style: dashed; font-style: normal; font-weight: 500; font-size: 14.5px; text-align: center; color: var(--ink-soft); padding: 9px 15px; }
+.rep.choisi { outline: 3px solid var(--rose); outline-offset: 2px; }
+.mot { background: var(--rose-soft); color: var(--ink); border-radius: 16px; padding: 12px 15px; font-size: 16px; line-height: 1.45; }
+.mot small { display: block; font-weight: 700; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3px; }
+.mot--blanc { background: var(--white); }
+.replique { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; margin-top: 9px; }
+.replique .crea { width: 64px; height: 54px; }
+.replique p { margin: 0; background: var(--white); color: var(--ink); border-radius: 16px 16px 16px 4px; padding: 9px 13px; font-size: 14.5px; line-height: 1.35; }
+.replique b { display: block; font-size: 12px; letter-spacing: .04em; color: var(--olive); }
+.pk .bouton { margin-top: 12px; padding: 13px 20px; }
+.pk--verte .bouton { background: var(--rose); color: var(--ink); } .pk--verte .bouton span { color: var(--ink); }
+
+/* ---------- L'accueil */
+.eventail { position: relative; height: 250px; margin: 30px auto 4px; max-width: 360px; }
+.eventail .pk { position: absolute; top: 0; left: 50%; width: 164px; margin-left: -82px; padding: 6px; border-radius: 16px; transform-origin: 50% 130%; }
+.eventail .pk:nth-child(1) { transform: rotate(-14deg); } .eventail .pk:nth-child(2) { transform: rotate(14deg); } .eventail .pk:nth-child(3) { transform: rotate(0) translateY(-10px); z-index: 2; }
+.eventail .pk__in { border-radius: 10px; padding: 7px 7px 6px; } .eventail .pk__titre { font-size: 11px; } .eventail .pk__heure { font-size: 9.5px; padding: 2px 6px; }
+.eventail .pk__art { margin-top: 6px; border-width: 2px; border-radius: 8px; } .eventail .pk__dit { font-size: 10.5px; font-style: italic; font-weight: 600; line-height: 1.25; margin: 6px 0 0; }
+.equipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 26px 0 0; text-align: center; font-size: 12.5px; line-height: 1.3; }
+.equipe .crea { width: 100%; height: 86px; }
+.equipe b { display: block; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px; }
+.retour { background: var(--white); border-radius: 22px; padding: 20px; margin-top: 24px; box-shadow: 0 10px 26px rgba(36, 56, 43, .12); }
+.retour .choix2 { display: grid; gap: 10px; margin-top: 14px; }
+.collection { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.collection i { width: 22px; height: 30px; border-radius: 5px; background: var(--cream); border: 1.5px solid var(--line); }
+.collection i.verte { background: var(--forest); border-color: var(--forest); }
+
+/* ---------- La carte du milieu et le verdict */
+.milieux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.milieu { font: inherit; text-align: center; cursor: pointer; background: var(--white); border: 2px solid var(--line); border-radius: 20px; padding: 10px 8px 14px; color: var(--ink); }
+.milieu .crea { width: 100%; height: 110px; }
+.milieu b { display: block; font-family: Archivo, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 17px; }
+.milieu span { font-size: 13px; color: var(--ink-soft); }
+.milieu.choisi { border-color: var(--forest); box-shadow: 0 0 0 3px var(--rose); }
+textarea, input[type=text] { width: 100%; font: inherit; color: var(--ink); background: var(--white); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+textarea { min-height: 84px; resize: vertical; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.puce { font: inherit; font-size: 13.5px; text-align: left; background: var(--rose-pale); border: 0; border-radius: 99px; padding: 7px 13px; cursor: pointer; color: var(--ink); }
+label.champ { display: block; font-weight: 600; margin: 16px 0 6px; }
+
+/* ---------- La table */
+.dortoir { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 14px; }
+.dodo { position: relative; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; color: var(--ink-soft); font-size: 12px; }
+.dodo .crea { width: 100%; height: 78px; opacity: .6; transition: opacity .3s, transform .3s; }
+.dodo b { display: block; font-family: Archivo, sans-serif; font-weight: 800; }
+.dodo:not(.eveil)::after { content: 'z z z'; position: absolute; top: 0; right: 8%; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--olive); animation: ronfle 2.4s ease-in-out infinite; }
+.dodo.eveil { color: var(--ink); } .dodo.eveil .crea { opacity: 1; transform: scale(1.12); }
+.dodo.saute .crea { animation: saute .7s ease-out; }
+@keyframes saute { 0% { transform: scale(.8) rotate(0); } 25% { transform: scale(1.35) rotate(-9deg); } 50% { transform: scale(1.25) rotate(8deg); } 75% { transform: scale(1.2) rotate(-5deg); } 100% { transform: scale(1.12) rotate(0); } }
+@keyframes ronfle { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+.bulle { background: var(--white); border-radius: 16px; padding: 10px 14px; margin: 10px 0 14px; font-size: 14.5px; line-height: 1.35; min-height: 44px; }
+.bulle--pese { background: var(--rose-soft); } .bulle--bouge { background: var(--forest); color: #fff; }
+.table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+@media (min-width: 620px) { .table { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+.tuile { position: relative; display: block; text-align: left; font: inherit; cursor: pointer; border: 0; border-radius: 15px; padding: 4px; color: var(--ink); background: linear-gradient(150deg, color-mix(in srgb, var(--fam) 62%, #fff), var(--fam) 45%, color-mix(in srgb, var(--fam) 78%, #000)); box-shadow: 0 4px 10px rgba(36, 56, 43, .16); transition: transform .18s; }
+.tuile:active { transform: scale(.95); }
+.tuile__in { display: flex; flex-direction: column; height: 100%; background: var(--cream); border-radius: 11px; padding: 5px 6px 7px; }
+.tuile img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 7px; border: 2px solid var(--fam); background: var(--cream); }
+.tuile__q { font-family: Archivo, sans-serif; font-weight: 800; font-size: 11px; letter-spacing: .03em; text-transform: uppercase; color: var(--olive); margin-top: 5px; }
+.tuile__t { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.tuile__e { position: absolute; top: -6px; right: -4px; z-index: 2; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 99px; padding: 3px 8px; background: var(--rose); color: var(--ink); box-shadow: 0 2px 6px rgba(36, 56, 43, .25); }
+.tuile--pese { transform: rotate(-2deg) translateY(-3px); box-shadow: 0 10px 20px rgba(36, 56, 43, .28); } .tuile--pese .tuile__in { background: var(--rose-pale); }
+.tuile--bouge { transform: rotate(2deg) translateY(-3px); box-shadow: 0 10px 20px rgba(36, 56, 43, .28); } .tuile--bouge .tuile__in { background: var(--forest); color: #fff; } .tuile--bouge .tuile__q { color: var(--rose); } .tuile--bouge .tuile__e { background: #fff; }
+.barre { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--cream); border-top: 1px solid var(--line); text-align: center; font-size: 13.5px; color: var(--ink-soft); }
+.barre .bouton { margin-top: 6px; padding: 12px 22px; }
+.loupe { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 14px; overflow: auto; }
+.loupe__fond { position: fixed; inset: 0; background: rgba(36, 56, 43, .62); }
+.loupe__carte { position: relative; width: min(100%, 400px); animation: leve .28s ease-out; transition: transform .12s ease-out; }
+.loupe__carte > .pk > .pk__in > .crea { width: 100%; height: 120px; margin-top: 8px; }
+@keyframes leve { from { transform: translateY(26px) scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+.parle { background: var(--white); border-radius: 16px 16px 16px 4px; padding: 10px 14px; margin: 8px 0 0; font-size: 15px; line-height: 1.4; }
+.parle--carte { background: var(--rose-soft); border-radius: 16px; } .parle b { display: block; }
+.plateau { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.mini { border-radius: 12px; padding: 8px 9px; font-size: 12.5px; font-weight: 600; line-height: 1.25; min-height: 58px; background: var(--white); border: 2px solid var(--line); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.mini::before { content: ''; width: 18px; height: 5px; border-radius: 3px; background: var(--fam); }
+.mini--bouge { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+/* ---------- Le retournement */
+.retourne { perspective: 1200px; max-width: 320px; margin: 6px auto 0; }
+.retourne__in { display: grid; transition: transform .8s cubic-bezier(.4, .1, .2, 1); transform-style: preserve-3d; }
+.retourne.dos .retourne__in { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center; }
+.face--dos { transform: rotateY(180deg); }
+.face .crea { width: 100%; height: 140px; margin: 6px 0 2px; }
+.face--dos .crea { background: var(--cream); border-radius: 12px; padding: 8px; }
+.face h3 { margin-top: 6px; }
+.cadran { display: inline-block; background: #fff; border: 2.5px solid var(--charcoal); border-radius: 10px; padding: 0 18px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; margin: 8px 0; }
+.grandes { display: grid; gap: 10px; margin-top: 12px; }
+.grande { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--ink); border: 0; border-radius: 18px; padding: 5px; background: linear-gradient(150deg, color-mix(in srgb, var(--fam) 62%, #fff), var(--fam) 45%, color-mix(in srgb, var(--fam) 78%, #000)); box-shadow: 0 6px 14px rgba(36, 56, 43, .18); }
+.grande__in { grid-column: 1 / -1; display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; background: var(--rose-pale); border-radius: 13px; padding: 8px 12px 8px 8px; }
+.grande img { width: 74px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 8px; border: 2px solid var(--fam); background: var(--cream); }
+.grande__t { display: block; font-family: Archivo, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 16px; line-height: 1.05; }
+.grande__d { display: block; font-style: italic; font-size: 13.5px; line-height: 1.3; color: var(--ink-soft); margin: 2px 0; }
+.grande__v { font-weight: 600; font-size: 13.5px; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Les petits tests */
+.pistes { display: grid; gap: 8px; margin-top: 10px; }
+.piste { display: flex; gap: 10px; align-items: flex-start; background: var(--cream); color: var(--ink); border-radius: 14px; padding: 11px 13px; cursor: pointer; font-size: 14.5px; line-height: 1.38; border: 2px solid transparent; }
+.piste:has(input:checked) { border-color: var(--rose); background: #fff; }
+.piste input[type=radio] { margin-top: 3px; accent-color: var(--forest); width: 18px; height: 18px; flex: none; }
+.piste b { display: block; font-family: Archivo, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: -.005em; margin-bottom: 1px; }
+.piste em { display: block; font-style: normal; font-size: 13px; color: var(--ink-soft); margin-top: 3px; } .piste em::before { content: 'J’observe : '; font-weight: 700; color: var(--olive); }
+.signes { display: grid; gap: 8px; margin-top: 12px; }
+.signe { display: flex; gap: 10px; align-items: flex-start; background: var(--white); border-radius: 14px; padding: 12px 14px; cursor: pointer; font-size: 15px; line-height: 1.35; }
+.signe input { margin-top: 3px; accent-color: var(--forest); width: 18px; height: 18px; flex: none; }
+.verdict { border-radius: 16px; padding: 12px 16px; background: var(--white); }
+.verdict small, .mission small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--olive); }
+.verdict--apres { background: var(--forest); color: #fff; } .verdict--apres small { color: var(--rose); }
+.souvenir { display: grid; gap: 10px; }
+.souvenir-img { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 18px 40px rgba(36, 56, 43, .3); }
+.mission { background: var(--white); border-radius: 16px; padding: 14px 16px; }
+.accompagne { background: var(--forest); color: #fff; border-radius: 22px; padding: 20px 18px; margin-top: 22px; text-align: center; }
+.accompagne h3 { color: #fff; font-size: 22px; } .accompagne p { margin: 8px 0 0; font-size: 15px; }
+.accompagne .bouton { background: var(--rose); color: var(--ink); margin-top: 14px; } .accompagne .bouton span { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .retourne__in { transition: none; } .pk::after, .pk--entre, .dodo.saute .crea, .dodo:not(.eveil)::after, .loupe__carte { animation: none; } }
+
+footer { max-width: 760px; margin: 0 auto; padding: 22px 16px 100px; border-top: 1px solid #e3ddd0; font-size: 13px; color: var(--ink-soft); display: grid; gap: 6px; }
+footer a { color: var(--forest); font-weight: 600; }
+.wa-flottant { position: fixed; right: 14px; bottom: 22px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; background: #1DA851; color: #fff; border-radius: 999px; padding: 12px 16px; min-height: 54px; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 6px 18px rgba(22, 53, 44, .3); }
+.wa-texte { display: none; }
+body.en-cours .wa-flottant { display: none; }
+@media (min-width: 860px) { .wa-flottant { right: 22px; } .wa-texte { display: inline; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Les Protectooors : la balance ne voit pas tout", "url": "https://www.annecharlotte.be/protectooors/", "inLanguage": "fr-BE", "description": "Un jeu gratuit de 5 minutes : 12 cartes de ta journée, 4 créatures qui protègent ton corps, et un petit test de 7 jours.", "image": "https://www.annecharlotte.be/protectooors/og.jpg", "author": {"@type": "Person", "name": "Anne-Charlotte Jalhay", "jobTitle": "Diététicienne agréée", "url": "https://www.annecharlotte.be/"}}</script>
+</head>
+<body>
+<main>
+  <div class="haut">
+    <a class="logo" href="https://www.annecharlotte.be/" aria-label="Anne-Charlotte, diététicienne, accueil">
+      <svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true" focusable="false"><ellipse cx="39" cy="26" rx="7.5" ry="12" fill="#16352C" transform="rotate(-32 39 26)"/><ellipse cx="58" cy="22" rx="6.5" ry="11" fill="#B98D45" transform="rotate(18 58 22)"/><circle cx="48" cy="64" r="30" fill="#DE9CAA"/><circle cx="52" cy="60" r="27" fill="#F0C3CB"/><ellipse cx="43" cy="50" rx="9" ry="7" fill="#FAF5EE" opacity="0.55" transform="rotate(-30 43 50)"/></svg>
+      <span class="logo-texte">Anne-Charlotte<span class="logo-sous">Diététicienne</span></span>
+    </a>
+    <span class="pseudo">Manger libre</span>
+  </div>
+
+  <section id="accueil">
+    <span class="badge" style="margin-top:26px">Le jeu Manger libre</span>
+    <h1>Les Protectooors</h1>
+    <span class="surligne">La balance ne voit pas tout.</span>
+    <p class="chapeau">Tu fais tout ce qu’on te dit, et ton poids ne bouge pas&nbsp;? Tu n’es pas nulle, et ton corps n’est pas en panne. Il est protégé par une petite équipe de créatures, parfois trop zélées. Viens les rencontrer.</p>
+    <div id="reprise"></div>
+    <div class="eventail" id="eventail" aria-hidden="true"></div>
+    <button type="button" class="bouton" id="commencer">
+      <b>Commencer ma partie</b>
+      <span>5 minutes · gratuit · sans inscription</span>
+    </button>
+    <div class="equipe" id="equipe"></div>
+    <p class="rassure"><b>Tes réponses restent sur ton appareil.</b> Rien n’est envoyé, à personne. Ce jeu est fait pour les adultes. Il t’aide à observer&nbsp;: il ne pose pas de diagnostic et ne promet pas de perte de poids.</p>
+  </section>
+
+  <section id="jeu" hidden></section>
+</main>
+
+<footer>
+  <span>Envie qu’on regarde ça ensemble&nbsp;? <a href="https://www.annecharlotte.be/bilan/">Prendre RDV en visio</a></span>
+  <span>Créé par Anne-Charlotte · Manger libre · <a href="https://www.annecharlotte.be/">annecharlotte.be</a></span>
+  <span><a href="/technique/politique-confidentialite/#cookies" data-cookies-gerer>Gérer les cookies</a></span>
+</footer>
+<a class="wa-flottant" href="https://wa.me/32472629195?text=Bonjour%2C%20je%20suis%20sur%20votre%20site%20et%20j%E2%80%99ai%20une%20question%20%3A%20" aria-label="Poser une question sur WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M16 2.9C8.8 2.9 3 8.7 3 15.9c0 2.3.6 4.5 1.8 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.8 13-13S23.2 2.9 16 2.9zm0 23.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.700-1.6-5.7 0-5.9 4.8-10.7 10.7-10.7s10.7 4.8 10.7 10.7-4.8 10.7-10.7 10.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span class="wa-texte">Une question ?</span></a>
+
+<script>
+(function () {
+  'use strict';
+  var CLE = 'acj-protectooors-v2';
+  var SIGNATURE = 'Créé par Anne-Charlotte · Manger libre';
+
+  // ---------- Les créatures : dessins aux crayons de couleur, deux humeurs chacune (réveillée / apaisée)
+  function creature(n, ok, adresse) {
+    var src = 'img/c-' + n + '-' + (ok ? 'calme' : 'eveil') + '.webp';
+    return adresse ? src : '<img class="crea crea--' + n + '" src="' + src + '" alt="" width="460" height="460">';
+  }
+
+  var FAM = {
+    cortisooo: { nom: 'Cortisooo', role: 'l’alarme', job: 'Je sonne dès que ta vie déborde. Je veux juste que tu tiennes le coup.', rassure: 'Du repos, des mots sur ce que tu ressens, et quelqu’un pour porter avec toi.' },
+    ecooo: { nom: 'Écooo', role: 'l’économe', job: 'J’éteins les lumières quand l’énergie manque, pour que tu ne tombes jamais en panne.', rassure: 'Du sommeil, assez à manger, et des muscles qui servent un peu chaque semaine.' },
+    ghrelooo: { nom: 'Ghrelooo', role: 'le crieur', job: 'Je t’annonce les repas pour que tu ne manques de rien. Si on ne me répond pas, je crie plus fort.', rassure: 'Des repas réguliers, qui tiennent au corps, avec des choses que tu aimes.' },
+    adipooo: { nom: 'Adipooo', role: 'la mémoire', job: 'Je garde des réserves, au cas où. Chaque régime ressemble pour moi à une famine.', rassure: 'De la stabilité. Et qu’on arrête de me déclarer la guerre tous les lundis.' }
+  };
+
+  // ---------- Les 12 cartes : un moment, deux phrases, un mot doux, ce qui se passe, 3 petits tests de 7 jours
+  var CARTES = [
+    { fam: 'ghrelooo', titre: 'Repas sautés', quand: '7 h 30', ou: 'Le matin pressé', pese: 'Un café, et on verra à midi.', bouge: 'Je prends le temps de manger quelque chose.',
+      doux: 'Tu cours depuis le réveil, et tu passes après tout le monde. Ce n’est pas de la négligence : c’est une journée trop pleine.',
+      pourquoi: 'Une faim qu’on repousse ne disparaît pas. Elle revient plus tard, plus forte et plus pressée, souvent au pire moment.',
+      replique: 'Tu n’as rien mangé ? Je vais crier, mais c’est pour toi.',
+      tests: [['Le goûter prévu', 'Prévois un goûter vers 16 h, par exemple un fruit et une poignée de noix.', 'ta faim en rentrant le soir'], ['Le repas de secours', 'Glisse un repas tout prêt au congélateur ou dans ton sac, pour les jours sans pause.', 'les jours où il t’a sauvée'], ['L’alarme « je mange »', 'Mets une alarme à l’heure où tu oublies de manger. Même 10 minutes comptent.', 'ton énergie de l’après-midi']] },
+    { fam: 'ecooo', titre: 'Bouger au quotidien', quand: '10 h', ou: 'Ta journée', pese: 'Je suis assise du matin au soir.', bouge: 'Je bouge un peu, et mon humeur suit.',
+      doux: 'Tu n’es pas paresseuse. Quand on est à plat, le corps économise ses gestes sans nous demander notre avis.',
+      pourquoi: 'Quand l’énergie manque, on bouge moins sans s’en rendre compte. Et moins on bouge, moins on a d’élan. Ce cercle se desserre par de tout petits pas.',
+      replique: 'Tu es à plat… Je coupe tout ce qui n’est pas urgent.',
+      tests: [['10 minutes dehors', 'Marche 10 minutes par jour, au moment qui t’arrange. Pas pour brûler quoi que ce soit : pour toi.', 'ton humeur juste après'], ['Le mouvement d’avant', 'Refais une fois un mouvement que tu aimais plus jeune : danser, nager, pédaler.', 'le plaisir, pas la performance'], ['Debout au téléphone', 'À chaque appel, lève-toi et marche un peu.', 'ton dos et ta tête en fin de journée']] },
+    { fam: 'ghrelooo', titre: 'Se priver', quand: 'Midi', ou: 'Ton assiette', pese: 'Je fais attention à tout. Et le soir, je craque.', bouge: 'Je mange ce que j’aime, sans le payer après.',
+      doux: 'Tu ne manques pas de volonté. Tu en as même énormément : tu tiens toute la journée. Ce qui lâche le soir, c’est la faim, pas toi.',
+      pourquoi: 'Plus on se prive, plus la faim et les envies grandissent. Le craquage n’est pas un échec : c’est la réponse normale d’un corps qu’on a trop serré.',
+      replique: 'Tu me prives ? Je vais insister. Je ne veux pas que tu manques.',
+      tests: [['L’aliment réhabilité', 'Choisis un aliment que tu t’interdis et mets-le dans un vrai repas, à table, cette semaine.', 'ce qui se passe quand il n’est plus interdit'], ['J’ajoute, je n’enlève rien', 'Ajoute une chose à ton repas de midi (féculent, protéine ou légume), sans rien retirer.', 'tes envies du soir'], ['Un midi qui cale', 'Mange un peu plus à midi, tous les jours de la semaine.', 'l’heure et la force de tes envies du soir']] },
+    { fam: 'ghrelooo', titre: 'Repas qui ne tiennent pas', quand: '13 h 30', ou: 'Une heure après le repas', pese: 'J’ai de nouveau faim.', bouge: 'Je tiens jusqu’au repas suivant.',
+      doux: 'Avoir faim une heure après, ce n’est pas être gourmande. C’est souvent que ton repas était trop léger pour toi.',
+      pourquoi: 'Les protéines, les fibres et le temps passé à table aident ton corps à recevoir le message « c’est bon, j’ai assez ».',
+      replique: 'Je n’ai presque rien senti passer. J’ai encore faim, moi.',
+      tests: [['La protéine du matin', 'Ajoute une protéine à ton petit-déjeuner : œuf, yaourt, fromage frais ou tofu.', 'ta faim à 10 h'], ['Les légumineuses', 'Glisse des lentilles ou des pois chiches dans un repas cette semaine, en petite portion si ton ventre est sensible.', 'combien de temps tu tiens'], ['Un repas sans écran', 'Prends un repas par jour à table, sans téléphone ni télé.', 'le moment où tu te sens rassasiée']] },
+    { fam: 'ecooo', titre: 'Mon sommeil', quand: '15 h', ou: 'Le coup de barre', pese: 'Je suis à plat.', bouge: 'J’ai encore de l’énergie.',
+      doux: 'Tu n’es pas molle. Tu es fatiguée, peut-être depuis longtemps. La fatigue n’est pas un défaut de caractère.',
+      pourquoi: 'Après une nuit trop courte, on mange souvent plus le lendemain. C’est ton corps qui cherche de l’énergie, pas toi qui flanches.',
+      replique: 'Petite nuit… Je cherche de l’énergie partout où je peux.',
+      tests: [['Le téléphone dort ailleurs', 'Charge ton téléphone hors de ta chambre.', 'l’heure où tu t’endors'], ['Le dernier café', 'Pas de café ni de thé après 14 h cette semaine.', 'ton endormissement'], ['20 minutes plus tôt', 'Couche-toi 20 minutes plus tôt, sans rien changer d’autre.', 'ton réveil']] },
+    { fam: 'cortisooo', titre: 'Stress et charge mentale', quand: '18 h', ou: 'Entre le boulot et la maison', pese: 'Je mange pour tenir.', bouge: 'Je m’accorde une pause avant d’être à bout.',
+      doux: 'Tu portes beaucoup. Manger pour tenir, c’est ce que tu as trouvé de plus rapide pour continuer. Ça dit ta charge, pas ta faiblesse.',
+      pourquoi: 'Sous pression, le cerveau réclame un réconfort immédiat. Manger en est un, et sur le moment ça marche vraiment. C’est pour ça que ça revient.',
+      replique: 'C’est trop pour une seule personne. Je sonne pour que tu tiennes.',
+      tests: [['5 minutes de souffle', 'Une fois par jour, respire lentement pendant 5 minutes : 5 secondes j’inspire, 5 secondes je souffle.', 'la tension dans tes épaules'], ['Une chose en moins', 'Retire une chose de ta semaine, ou confie-la à quelqu’un.', 'ce que ça change le soir'], ['Le sas', 'Prends 10 minutes rien que pour toi entre le travail et la maison : musique, marche ou silence.', 'ton arrivée à la maison']] },
+    { fam: 'cortisooo', titre: 'Émotions', quand: '21 h', ou: 'Enfin, plus personne ne te demande rien', pese: 'Le placard m’appelle.', bouge: 'Je sais ce dont j’ai besoin, et ce n’est pas toujours manger.',
+      doux: 'Ce moment-là, c’est souvent le seul de ta journée qui est à toi. Manger pour te consoler n’est pas une faute : c’est une façon de prendre soin de toi, la seule disponible à cette heure-là.',
+      pourquoi: 'Une émotion qui n’a pas trouvé de mots cherche une autre sortie. Manger apaise vite, mais pas longtemps.',
+      replique: 'Ça déborde là-dedans. Je te cherche du réconfort, vite.',
+      tests: [['Un mot avant le placard', 'Avant d’ouvrir le placard, nomme ce que tu ressens. Puis mange si tu en as envie.', 'le mot qui revient le plus'], ['Trois lignes', 'Écris 3 lignes le soir, avant ou après avoir mangé, sans te juger.', 'ce dont tu avais vraiment besoin'], ['La boîte à réconfort', 'Prépare une boîte avec ce qui te fait du bien : plaid, tisane, crème, playlist.', 'les soirs où elle a suffi']] },
+    { fam: 'ecooo', titre: 'Mes muscles', quand: 'Samedi', ou: 'Le retour des courses', pese: 'Les sacs me semblent plus lourds qu’avant.', bouge: 'Je monte l’escalier sans souffler.',
+      doux: 'Ton corps n’a pas « lâché ». Les régimes lui ont pris du muscle en même temps que le reste, et personne ne te l’avait dit.',
+      pourquoi: 'Quand on maigrit, on perd aussi un peu de muscle. La balance ne fait pas la différence, mais ton corps, lui, la sent.',
+      replique: 'Moins de muscle, alors j’économise. Je te garde debout.',
+      tests: [['La chaise', 'Deux ou trois jours cette semaine, lève-toi d’une chaise 8 fois de suite.', 'si c’est plus facile à la fin de la semaine'], ['Une protéine par repas', 'Mets une source de protéines à chaque repas. Si tes reins sont malades, demande d’abord à ton médecin.', 'ta force et ta faim'], ['Me faire guider', 'Prends un rendez-vous avec un kiné ou un coach pour démarrer en sécurité.', 'ce qui te fait du bien']] },
+    { fam: 'cortisooo', titre: 'Honte et regard', quand: 'Dimanche', ou: 'Un repas de famille', pese: 'On va encore me dire de faire un effort.', bouge: 'Je me parle comme à une amie.',
+      doux: 'Ces remarques font mal, même dites « pour ton bien ». Tu n’as pas à mériter le respect en maigrissant.',
+      pourquoi: 'Se sentir jugée est un stress à part entière. Il peut donner envie de manger, ou d’éviter le sport et le médecin. Ce n’est pas toi le problème.',
+      replique: 'On t’a blessée. Je monte la garde.',
+      tests: [['La phrase réécrite', 'Note une phrase dure que tu te dis, et réécris-la comme tu la dirais à une amie.', 'ce que ça fait de la relire'], ['Ma réponse toute prête', 'Prépare une phrase pour LA remarque. Par exemple : « Je préfère qu’on ne parle pas de mon corps. »', 'comment tu te sens après l’avoir dite'], ['Un vêtement à ma taille', 'Porte cette semaine un vêtement confortable, à ta taille d’aujourd’hui.', 'ta journée dedans']] },
+    { fam: 'adipooo', titre: 'Régimes à répétition', quand: 'Dimanche soir', ou: 'La veille de lundi', pese: 'Demain, je me reprends en main. Encore.', bouge: 'Lundi, je ne recommence pas un régime.',
+      doux: 'Tu n’as pas raté tes régimes. Ce sont eux qui n’ont pas tenu leurs promesses. Toi, tu as tout fait comme on te le demandait, à chaque fois.',
+      pourquoi: 'Quand on maigrit, les cellules de graisse se vident mais leur nombre ne baisse pas. Le corps garde la place, au cas où.',
+      replique: 'Encore une famine lundi ? Je garde tout. Je ne te laisserai pas tomber.',
+      tests: [['Ma ligne du temps', 'Dessine la ligne de tes régimes : ton âge, la méthode, ce qui est parti, ce qui est revenu.', 'ce que tu vois en la regardant en entier'], ['L’habitude que je garde', 'Choisis UNE habitude d’un ancien régime qui t’a fait du bien, et garde seulement celle-là.', 'si elle tient sans tout le reste'], ['Le tri de mes abonnements', 'Désabonne-toi d’un compte qui te vend un régime ou un corps.', 'ton humeur en ouvrant ton téléphone']] },
+    { fam: 'adipooo', titre: 'Hérédité', quand: 'Un soir', ou: 'Devant une photo de famille', pese: 'Dans ma famille, on est tous comme ça.', bouge: 'Ce n’est ni ma faute, ni mon chantier.',
+      doux: 'Tu n’as pas choisi ton corps de départ, pas plus que la couleur de tes yeux. Tu n’as rien fait de mal.',
+      pourquoi: 'Une grande part des différences de poids entre les gens vient des gènes. Ça ne veut pas dire que rien ne peut changer, mais que ton objectif t’appartient.',
+      replique: 'C’est de famille. Je fais comme mes ancêtres, de mon mieux.',
+      tests: [['Les mots de la table', 'Écris ce qu’on disait des corps et de la nourriture chez toi.', 'les phrases que tu te répètes encore'], ['Un objectif sans chiffre', 'Choisis un objectif qui n’est pas un poids : mieux dormir, monter une côte, moins de fringales.', 'si tu avances vers lui cette semaine'], ['Le plat de famille', 'Cuisine un plat de ta famille que tu aimes, et mange-le à table, sans compenser.', 'le plaisir et le souvenir']] },
+    { fam: 'adipooo', titre: 'Étape hormonale', quand: 'Ces derniers mois', ou: 'Dans ton corps', pese: 'Mon corps change sans me demander.', bouge: 'Je m’adapte à mon corps d’aujourd’hui.',
+      doux: 'Ce n’est pas dans ta tête. Ton corps traverse quelque chose de réel, et c’est déroutant de ne plus le reconnaître.',
+      pourquoi: 'Grossesse, SOPK, ménopause : le corps se réorganise. À la ménopause, on peut gagner de la graisse et perdre du muscle sans que la balance bouge.',
+      replique: 'Tout change là-haut. Je range les réserves autrement.',
+      tests: [['Mon carnet', 'Note chaque jour tes symptômes en un mot : sommeil, humeur, bouffées, ventre.', 'ce qui revient, et quand'], ['J’en parle', 'Prends rendez-vous avec ton médecin ou ta gynécologue, ton carnet sous le bras.', 'les réponses que tu obtiens'], ['Je garde mes muscles', 'Ajoute un peu de renforcement doux, deux fois cette semaine.', 'ton énergie']] }
+  ];
+  var CALMES = { cortisooo: 'Tu as soufflé. Alors moi aussi.', ecooo: 'Du courant ! Je rallume les lumières.', ghrelooo: 'Je suis nourri, je suis tranquille.', adipooo: 'Pas de famine en vue. Je me détends.' };
+  var MILIEUX = {
+    balance: { nom: 'La Balance', la: 'ta balance', il: 'elle', cadran: '0,0 kg', devant: 'Ce mois-ci, rien n’a bougé.', titreDos: 'Ce que je vois', dos: 'Ton eau, tes muscles, tes os, ta graisse et ton dernier repas. Tout mélangé.', reste: 'Tout le reste, je ne le vois pas.' },
+    pantalon: { nom: 'Le Pantalon', la: 'ton pantalon', il: 'il', cadran: 'Il serre', devant: 'Ce mois-ci, toujours pareil.', titreDos: 'Ce que je sens', dos: 'Ton ventre du jour, ton cycle, le sel d’hier et mon dernier lavage.', reste: 'Tout le reste, je ne le sens pas.' }
+  };
+  var SIGNES = ['Mon poids a changé vite, sans explication', 'Il a changé depuis un nouveau traitement', 'Je suis épuisée, frileuse, constipée', 'Je ronfle et je m’endors en journée', 'Mes règles ont disparu ou beaucoup changé', 'Je perds le contrôle en mangeant, je me fais vomir ou je me prive très fort', 'Je n’ai plus envie de rien'];
+  var SIGNE_TCA = 5, SIGNE_MORAL = 6;
+  var RDV = 'https://www.annecharlotte.be/bilan/', ADRESSE = 'https://www.annecharlotte.be/protectooors/';
+
+  // ---------- L'état, gardé sur l'appareil seulement
+  function vide() { return { milieu: '', verdict1: '', verdict2: '', tri: {}, signes: [], mission: null, vertes: [], ecran: '', debut: '' }; }
+  var etat = vide();
+  try { var brut = localStorage.getItem(CLE); if (brut) etat = Object.assign(vide(), JSON.parse(brut)); localStorage.removeItem('acj-protectooors-v1'); } catch (e) {}
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+
+  var $jeu = document.getElementById('jeu'), $accueil = document.getElementById('accueil');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function typo(s) { return s.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (h|kg|minutes|semaines|jours|fois|secondes)/g, '$1\u00a0$2'); }
+  function dateFr(iso) { return new Date(iso + 'T12:00:00').toLocaleDateString('fr-BE', { day: 'numeric', month: 'long' }); }
+  function isoDans(jours) { var d = new Date(); d.setDate(d.getDate() + jours); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function ids(quoi) { return CARTES.map(function (c, i) { return i; }).filter(function (i) { return etat.tri[i] === quoi; }); }
+  function etapes(n) { var h = '<div class="etapes" aria-label="Étape ' + n + ' sur 5">'; for (var i = 1; i <= 5; i++) h += '<i' + (i <= n ? ' class="fait"' : '') + '></i>'; return h + '</div>'; }
+  function mini(i) { var c = CARTES[i]; return '<div class="mini f-' + c.fam + (etat.tri[i] === 'bouge' ? ' mini--bouge' : '') + '">' + esc(c.titre) + '</div>'; }
+  function montrer(html, ecran) {
+    etat.ecran = ecran; sauver();
+    $accueil.hidden = true; $jeu.hidden = false; document.body.classList.add('en-cours');
+    $jeu.innerHTML = typo(html); window.scrollTo(0, 0);
+    var t = $jeu.querySelector('h2'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  }
+  function clic(sel, f) { [].forEach.call($jeu.querySelectorAll(sel), function (el) { el.addEventListener('click', function (e) { f(el, e); }); }); }
+
+  // La carte à collectionner : cadre, titre, moment, créature, dessin, puis un corps libre
+  function pk(i, corps, verte, classe) {
+    var c = CARTES[i], f = FAM[c.fam];
+    return '<div class="pk f-' + c.fam + (verte ? ' pk--verte' : '') + (classe ? ' ' + classe : '') + '"><div class="pk__in"><div class="pk__tete"><span class="pk__titre">' + c.titre + '</span><span class="pk__heure">' + c.quand + '</span><span class="pk__crea">' + creature(c.fam, !!verte) + '</span></div>' +
+      '<div class="pk__art"><img src="img/m' + (i + 1) + '-' + (verte ? 'b' : 'p') + '.jpg" alt="" width="760" height="570"></div><div class="pk__lieu">' + c.ou + '</div>' + corps +
+      '<div class="pk__pied"><span>' + String(i + 1).padStart(2, '0') + ' / 12 · ' + f.nom + '</span><span>' + SIGNATURE + '</span></div></div></div>';
+  }
+  // La carte penche sous le doigt ou la souris
+  function pencher(el) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = 'perspective(1000px) rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg)'; });
+    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+  }
+
+  // ---------- 1 · La carte du milieu et le premier verdict
+  function ecranMilieu() {
+    var h = etapes(1) + '<div class="kicker">Pour commencer</div><h2>Tu regardes quoi pour savoir si ça avance ?</h2><div class="milieux">';
+    ['balance', 'pantalon'].forEach(function (m) { h += '<button type="button" class="milieu' + (etat.milieu === m ? ' choisi' : '') + '" data-m="' + m + '">' + creature(m, false) + '<b>' + MILIEUX[m].nom + '</b><span>« ' + MILIEUX[m].devant + ' »</span></button>'; });
+    h += '</div><label class="champ" for="v1">Et quand tu regardes ça, tu te dis quoi ?</label><textarea id="v1" maxlength="160" placeholder="La première phrase qui vient, sans la corriger…">' + esc(etat.verdict1) + '</textarea>' +
+      '<div class="puces">' + ['J’ai raté.', 'Je fais des efforts pour rien.', 'Ça ne marche pas sur moi.', 'Je ne sais plus quoi faire.'].map(function (p) { return '<button type="button" class="puce">' + p + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="bouton" id="suite"><b>Voir mes 12 cartes</b><span>Tu prends celles qui te ressemblent</span></button>';
+    montrer(h, 'milieu');
+    var v1 = $jeu.querySelector('#v1'), suite = $jeu.querySelector('#suite');
+    function maj() { suite.disabled = !(etat.milieu && v1.value.trim()); }
+    clic('.milieu', function (el) { etat.milieu = el.dataset.m; [].forEach.call($jeu.querySelectorAll('.milieu'), function (b) { b.classList.toggle('choisi', b === el); }); maj(); sauver(); });
+    clic('.puce', function (el) { v1.value = el.textContent; maj(); });
+    v1.addEventListener('input', maj); maj();
+    suite.addEventListener('click', function () { etat.verdict1 = v1.value.trim(); if (!etat.debut) etat.debut = isoDans(0); ecranTable(); });
+  }
+
+  // ---------- 2 · La table : elle prend les cartes qui lui ressemblent, les créatures réagissent
+  function ecranTable() {
+    var m = MILIEUX[etat.milieu];
+    montrer(etapes(2) + '<div class="kicker">Ta table · au milieu, ' + m.nom.toLowerCase() + '</div><h2>Prends les cartes qui te ressemblent</h2><p class="aide">Touche une carte pour la regarder de près. Laisse les autres sur la table, il n’y a rien à réussir.</p>' +
+      '<div class="dortoir" id="dortoir"></div><div class="bulle" id="bulle" aria-live="polite">Chut… ils dorment. Touche une carte.</div><div class="table" id="table"></div>' +
+      '<div class="barre"><span id="compte"></span><button type="button" class="bouton" id="suite"><b>Retourner ' + m.nom.toLowerCase() + '</b><span>Et découvrir mes petits tests</span></button></div><div class="loupe" id="loupe" hidden></div>' +
+      '<div class="nav"><button type="button" class="lien" id="avant">← Retour</button></div>', 'table');
+    var dortoir = $jeu.querySelector('#dortoir'), table = $jeu.querySelector('#table'), loupe = $jeu.querySelector('#loupe'), bulle = $jeu.querySelector('#bulle'), suite = $jeu.querySelector('#suite');
+    function eveil(k) { return ids('pese').some(function (i) { return CARTES[i].fam === k; }); }
+    function fermer() { loupe.hidden = true; loupe.innerHTML = ''; }
+    function ouvrir(html, nom) {
+      loupe.innerHTML = typo('<div class="loupe__fond"></div><div class="loupe__carte" role="dialog" aria-modal="true" aria-label="' + nom + '">' + html + '</div>'); loupe.hidden = false;
+      loupe.querySelector('.loupe__fond').addEventListener('click', fermer);
+      pencher(loupe.querySelector('.loupe__carte'));
+      var f = loupe.querySelector('button'); if (f) f.focus();
+    }
+    function dessiner(saute) {
+      dortoir.innerHTML = Object.keys(FAM).map(function (k) { var e = eveil(k); return '<button type="button" class="dodo' + (e ? ' eveil' : '') + (k === saute ? ' saute' : '') + '" data-k="' + k + '" aria-label="' + FAM[k].nom + (e ? ', réveillé' : ', endormi') + '">' + creature(k, !e) + '<b>' + FAM[k].nom + '</b></button>'; }).join('');
+      table.innerHTML = typo(CARTES.map(function (c, i) { var r = etat.tri[i];
+        return '<button type="button" class="tuile f-' + c.fam + (r ? ' tuile--' + r : '') + '" data-i="' + i + '">' + (r ? '<span class="tuile__e">' + (r === 'pese' ? 'Ça pèse' : 'Ça bouge') + '</span>' : '') + '<span class="tuile__in"><img src="img/m' + (i + 1) + '-' + (r === 'bouge' ? 'b' : 'p') + '.jpg" alt="" width="760" height="570"><span class="tuile__q">' + c.quand + '</span><span class="tuile__t">' + c.titre + '</span></span></button>'; }).join(''));
+      var n = ids('pese').length + ids('bouge').length;
+      $jeu.querySelector('#compte').textContent = n ? n + (n > 1 ? ' cartes prises' : ' carte prise') : 'Prends au moins une carte';
+      suite.disabled = !n;
+      [].forEach.call(table.querySelectorAll('.tuile'), function (t) { t.addEventListener('click', function () { carte(+t.dataset.i); }); });
+      [].forEach.call(dortoir.querySelectorAll('.dodo'), function (d) { d.addEventListener('click', function () { parler(d.dataset.k); }); });
+    }
+    function carte(i) {
+      var c = CARTES[i], r = etat.tri[i], f = FAM[c.fam];
+      ouvrir(pk(i, '<div class="reponses">' +
+        '<button type="button" class="rep' + (r === 'pese' ? ' choisi' : '') + '" data-r="pese"><small>Ça pèse</small>« ' + c.pese + ' »</button>' +
+        '<button type="button" class="rep rep--bouge' + (r === 'bouge' ? ' choisi' : '') + '" data-r="bouge"><small>Ça bouge</small>« ' + c.bouge + ' »</button>' +
+        '<button type="button" class="rep rep--non" data-r="">' + (r ? 'Je repose cette carte' : 'Ce n’est pas moi, je la repose') + '</button></div>'), c.titre);
+      [].forEach.call(loupe.querySelectorAll('.rep'), function (b) { b.addEventListener('click', function () {
+        var v = b.dataset.r;
+        if (v) etat.tri[i] = v; else delete etat.tri[i];
+        sauver();
+        function ranger() {
+          fermer(); dessiner(v === 'pese' ? c.fam : '');
+          bulle.innerHTML = typo(v === 'pese' ? '<b>' + f.nom + ' se réveille :</b> « ' + c.replique + ' »' : v === 'bouge' ? '<b>' + f.nom + ' :</b> « ' + CALMES[c.fam] + ' »' : 'Carte reposée.');
+          bulle.className = 'bulle' + (v === 'pese' ? ' bulle--pese' : v === 'bouge' ? ' bulle--bouge' : '');
+        }
+        if (!v) return ranger();
+        // La carte lui répond avant de retourner sur la table
+        ouvrir(v === 'pese'
+          ? pk(i, '<div class="mot"><small>Ce que j’aimerais te dire</small>' + c.doux + '</div><div class="replique">' + creature(c.fam, false) + '<p><b>' + f.nom + ' se réveille</b>« ' + c.replique + ' »</p></div><button type="button" class="bouton" id="garder"><b>Je garde cette carte</b></button>')
+          : pk(i, '<div class="mot mot--blanc"><small>Ça compte</small>Ça, ' + MILIEUX[etat.milieu].la + ' ne le voit pas. Et pourtant, c’est toi qui l’as fait bouger.</div><div class="replique">' + creature(c.fam, true) + '<p><b>' + f.nom + '</b>« ' + CALMES[c.fam] + ' »</p></div><button type="button" class="bouton" id="garder"><b>Je garde cette carte</b></button>', true, 'pk--entre'), c.titre);
+        loupe.querySelector('#garder').addEventListener('click', ranger);
+        loupe.querySelector('.loupe__fond').addEventListener('click', ranger);
+      }); });
+    }
+    function parler(k) {
+      var f = FAM[k], miens = ids('pese').filter(function (i) { return CARTES[i].fam === k; }), e = miens.length > 0;
+      ouvrir('<div class="pk f-' + k + '"><div class="pk__in"><div class="pk__tete"><span class="pk__titre">' + f.nom + '</span><span class="pk__heure">' + f.role + '</span></div>' + creature(k, !e) +
+        (e ? '<p class="parle">« Je ne te sabote pas. Je te protège. »</p><p class="parle">« ' + f.job + ' »</p>' + miens.map(function (i) { return '<p class="parle parle--carte"><b>' + CARTES[i].titre + '</b>' + CARTES[i].pourquoi + '</p>'; }).join('') + '<p class="parle">« Ce qui me rassure ? ' + f.rassure + ' »</p>'
+           : '<p class="parle">« Zzz… Aucune de tes cartes ne m’a réveillé. »</p><p class="parle">« ' + f.job + ' »</p>') +
+        '<button type="button" class="bouton" id="garder"><b>D’accord</b></button><div class="pk__pied"><span>' + f.nom + '</span><span>' + SIGNATURE + '</span></div></div></div>', f.nom);
+      loupe.querySelector('#garder').addEventListener('click', fermer);
+    }
+    document.onkeydown = function (ev) { if (ev.key === 'Escape' && !loupe.hidden) { fermer(); dessiner(''); } };
+    suite.addEventListener('click', ecranRetourne);
+    $jeu.querySelector('#avant').addEventListener('click', ecranMilieu);
+    dessiner('');
+  }
+
+  // ---------- 3 · Le retournement, puis tout de suite la carte à alléger
+  function grandes(p) {
+    return '<div class="grandes">' + p.map(function (i) { var c = CARTES[i]; return '<button type="button" class="grande f-' + c.fam + '" data-carte="' + i + '"><span class="grande__in"><img src="img/m' + (i + 1) + '-p.jpg" alt="" width="760" height="570"><span><span class="grande__t">' + c.titre + '</span><span class="grande__d">« ' + c.pese + ' »</span><span class="grande__v">Voir mes petits tests →</span></span></span></button>'; }).join('') + '</div>';
+  }
+  function ecranRetourne() {
+    var m = MILIEUX[etat.milieu], b = ids('bouge'), p = ids('pese');
+    var h = etapes(3) + '<div class="kicker">Le retournement</div><h2>Ce qu’' + m.il + ' ne montre pas</h2>' +
+      '<div class="retourne" id="carte-milieu"><div class="retourne__in">' +
+      '<div class="face pk f-milieu"><div class="pk__in"><div class="pk__tete"><span class="pk__titre">La carte du milieu</span><span class="pk__heure">★</span></div>' + creature(etat.milieu, false) + '<h3>' + m.nom + '</h3><div class="cadran">' + m.cadran + '</div><p class="dit">« ' + m.devant + ' »</p></div></div>' +
+      '<div class="face face--dos pk pk--verte f-milieu"><div class="pk__in"><div class="pk__tete"><span class="pk__titre">La carte du milieu</span><span class="pk__heure">★</span></div>' + creature(etat.milieu, true) + '<h3 style="color:#fff">' + m.titreDos + '</h3><p class="dit" style="margin-top:8px">« ' + m.dos + ' »</p><p style="margin:0"><b>' + m.reste + '</b></p></div></div>' +
+      '</div></div><div id="apres" hidden>' +
+      (b.length ? '<p style="margin-top:20px"><b>Ce qu’' + m.il + ' n’a pas vu, et que tu as fait bouger :</b></p><div class="plateau">' + b.map(function (i) { return mini(i); }).join('') + '</div>' : '') +
+      (p.length >= 9 ? '<div class="note"><b>Avec tout ce que tu portes, tenir est déjà énorme.</b> On ne va pas tout changer : une seule carte, la plus douce.</div>' : '') +
+      (p.length ? '<h2 style="margin-top:26px">À toi : quelle carte veux-tu alléger ?</h2><p>Touche-la. Elle se retourne, et tu découvres tes petits tests. ' + (p.length >= 9 ? '' : 'Pas la plus grosse : celle qui te donne envie.') + '</p>' + grandes(p)
+                : '<button type="button" class="bouton" id="suite"><b>Continuer</b></button>') + '</div>' +
+      '<div class="nav"><button type="button" class="lien" id="table-retour">← Revenir à ma table</button></div>';
+    montrer(h, 'retourne');
+    $jeu.querySelector('#table-retour').addEventListener('click', ecranTable);
+    var carte = $jeu.querySelector('#carte-milieu'), apres = $jeu.querySelector('#apres');
+    function tourner() { carte.classList.add('dos'); setTimeout(function () { apres.hidden = false; }, 700); }
+    carte.addEventListener('click', tourner);
+    setTimeout(tourner, 900);
+    clic('[data-carte]', function (el) { ecranTests(+el.dataset.carte); });
+    var s = $jeu.querySelector('#suite'); if (s) s.addEventListener('click', ecranAvant);
+  }
+
+  // ---------- 4 · La carte retournée : ses petits tests
+  function ecranChoix(message) {
+    var p = ids('pese');
+    if (!p.length) return ecranSouvenir();
+    montrer(etapes(4) + (message ? '<div class="note" style="margin:0 0 16px">' + message + '</div>' : '') + '<div class="kicker">Une seule carte</div><h2>Laquelle veux-tu alléger ?</h2><p>Touche-la, tu découvres tout de suite ses petits tests.</p>' + grandes(p), 'choix');
+    clic('[data-carte]', function (el) { ecranTests(+el.dataset.carte, '', true); });
+  }
+  function ecranTests(i, message, retour) {
+    var c = CARTES[i];
+    var h = etapes(4) + (message ? '<div class="note" style="margin:0 0 16px">' + message + '</div>' : '') +
+      '<div class="kicker">Ta carte est retournée</div><h2>Tes petits tests</h2>' +
+      pk(i, '<p class="dit">« ' + c.bouge + ' »</p><div class="mot mot--blanc"><small>Ce qui se passe dans ton corps</small>' + c.pourquoi + '</div>' +
+        '<p style="margin:14px 0 0"><b>Choisis un seul petit test, pour 7 jours.</b> Tu observes, tu ne te notes pas.</p><div class="pistes">' +
+        c.tests.map(function (t, n) { return '<label class="piste"><input type="radio" name="piste" value="' + n + '"><span><b>' + t[0] + '</b>' + t[1] + '<em>' + t[2] + '</em></span></label>'; }).join('') +
+        '<label class="piste"><input type="radio" name="piste" value="idee"><span style="flex:1"><b>Mon idée à moi</b><input type="text" id="idee" maxlength="110" style="margin-top:6px" aria-label="Mon idée de petit test"></span></label></div>', true, 'pk--entre') +
+      '<button type="button" class="bouton" id="suite" disabled><b>C’est mon test</b><span>Pour les 7 prochains jours</span></button>' +
+      '<div class="nav"><button type="button" class="lien" id="avant">← Choisir une autre carte</button></div>';
+    montrer(h, 'tests' + i);
+    var suite = $jeu.querySelector('#suite'), idee = $jeu.querySelector('#idee');
+    function choisi() { var r = $jeu.querySelector('input[name=piste]:checked'); if (!r) return null; if (r.value === 'idee') return idee.value.trim() ? ['Mon idée à moi', idee.value.trim(), ''] : null; return c.tests[+r.value]; }
+    function maj() { suite.disabled = !choisi(); }
+    [].forEach.call($jeu.querySelectorAll('input[name=piste]'), function (x) { x.addEventListener('change', maj); }); idee.addEventListener('input', maj);
+    idee.addEventListener('focus', function () { $jeu.querySelector('input[value=idee]').checked = true; maj(); });
+    $jeu.querySelector('#avant').addEventListener('click', function () { retour ? ecranChoix() : ecranRetourne(); });
+    suite.addEventListener('click', function () {
+      var t = choisi();
+      etat.mission = { carte: i, titre: t[0], consigne: t[1], observe: t[2], depuis: isoDans(0), retour: isoDans(7) };
+      retour ? ecranSouvenir() : ecranAvant();
+    });
+  }
+
+  // ---------- 5 · Avant de partir : le nouveau regard et le Joker médical
+  function ecranAvant() {
+    var h = etapes(5) + '<div class="kicker">Avant de partir</div><h2>Et maintenant, tu te dis quoi ?</h2>' +
+      '<div class="verdict"><small>Tout à l’heure, tu disais</small>« ' + esc(etat.verdict1) + ' »</div>' +
+      '<label class="champ" for="v2">Maintenant que tu as vu tout ce qu’il y a autour</label><textarea id="v2" maxlength="160" placeholder="Ta nouvelle phrase…">' + esc(etat.verdict2) + '</textarea>' +
+      '<div class="puces">' + ['Je porte beaucoup, et je tiens.', 'Il y a des choses qui bougent déjà.', 'Ce n’est pas que moi, c’est aussi tout ce qu’il y a autour.'].map(function (p) { return '<button type="button" class="puce">' + p + '</button>'; }).join('') + '</div>' +
+      '<h3 style="margin-top:30px">Une dernière chose, importante</h3><p style="margin-top:6px">Si une de ces phrases te ressemble, coche-la : elle mérite qu’un médecin s’y arrête. Sinon, passe à la suite.</p><div class="signes">' +
+      SIGNES.map(function (s, i) { return '<label class="signe"><input type="checkbox" value="' + i + '"' + (etat.signes.indexOf(i) > -1 ? ' checked' : '') + '>' + s + '</label>'; }).join('') +
+      '</div><button type="button" class="bouton" id="suite"><b>Voir mon souvenir</b></button>';
+    montrer(h, 'avant');
+    var v2 = $jeu.querySelector('#v2');
+    clic('.puce', function (el) { v2.value = el.textContent; });
+    $jeu.querySelector('#suite').addEventListener('click', function () {
+      etat.verdict2 = v2.value.trim();
+      etat.signes = [].map.call($jeu.querySelectorAll('.signe input:checked'), function (x) { return +x.value; });
+      etat.signes.length ? ecranJoker() : ecranSouvenir();
+    });
+  }
+  function ecranJoker() {
+    var tca = etat.signes.indexOf(SIGNE_TCA) > -1, moral = etat.signes.indexOf(SIGNE_MORAL) > -1;
+    if (tca) etat.mission = null;
+    var h = etapes(5) + '<div class="pk pk--verte f-milieu"><div class="pk__in"><div class="pk__tete"><span class="pk__titre">Le Joker médical</span><span class="pk__heure">+</span></div><div class="pk__art"><img src="img/joker.jpg" alt="" width="760" height="570"></div>' +
+      '<h2 style="color:#fff;margin-top:14px">Là, tu ne restes pas seule</h2>' +
+      '<p>Merci de l’avoir coché, ce n’est pas toujours facile à écrire. Ce que tu vis mérite mieux qu’un jeu : <b>parles-en à ton médecin traitant</b>, en lui montrant cette liste.</p><ul>' +
+      etat.signes.map(function (i) { return '<li>' + SIGNES[i] + '</li>'; }).join('') + '</ul>' +
+      (etat.signes.indexOf(1) > -1 ? '<p>N’arrête jamais un traitement de toi-même.</p>' : '') +
+      (tca ? '<p><b>Pour ton alimentation :</b> ce que tu décris se soigne, avec un médecin et une équipe formée aux troubles alimentaires. Le jeu met ton petit test de côté pour aujourd’hui. La première étape, la plus courageuse, c’est d’en parler.</p>' : '') +
+      (moral ? '<p><b>Si le moral est très bas</b>, tu peux parler à quelqu’un tout de suite : en Belgique, Télé-Accueil répond au 107, jour et nuit.</p>' : '') +
+      '<button type="button" class="bouton" id="fin"><b>Continuer</b>' + (tca ? '' : '<span>Ton petit test reste valable, en plus de l’avis médical</span>') + '</button></div></div>';
+    montrer(h, 'joker');
+    $jeu.querySelector('#fin').addEventListener('click', ecranSouvenir);
+  }
+
+  // ---------- Le souvenir, et la main tendue
+  function ecranSouvenir() {
+    var mi = etat.mission, c = mi && CARTES[mi.carte];
+    var h = '<div class="kicker" style="margin-top:22px">Ta partie est finie</div><h2>' + (mi ? 'Ton petit test est choisi' : etat.signes.length ? 'Tu as fait le plus dur' : 'Ta table est déjà bien verte') + '</h2><p>Voici ta carte souvenir. Garde-la : elle te rappellera où tu en étais, et ce que tu as choisi d’essayer.</p><div class="souvenir" id="apercu">' +
+      '<div class="verdict"><small>Avant</small>« ' + esc(etat.verdict1) + ' »</div>' + (etat.verdict2 ? '<div class="verdict verdict--apres"><small>Après</small>« ' + esc(etat.verdict2) + ' »</div>' : '') +
+      (mi ? '<div class="mission"><small>Ma carte · ' + c.titre + '</small><b>' + esc(mi.titre) + '</b><br>' + esc(mi.consigne) + (mi.observe ? '<br><span class="aide"><b>J’observe :</b> ' + esc(mi.observe) + '</span>' : '') + '</div>' +
+        '<div class="note" style="margin:0"><b>Reviens le ' + dateFr(mi.retour) + '.</b> Le jeu te demandera ce que tu as observé. Si ça t’a fait du bien, ta carte passe au vert. Sinon, on change de test, pas de toi.</div>'
+        : etat.signes.length ? '<div class="note" style="margin:0"><b>Ta prochaine étape : en parler.</b> Tu as regardé autour de la balance, et tu as osé dire ce qui ne va pas.</div>'
+        : '<div class="note" style="margin:0"><b>Rien ne pèse en ce moment, et c’est précieux.</b> Si ' + MILIEUX[etat.milieu || 'balance'].la + ' ne bouge pas, ton corps a peut-être simplement besoin de temps. Garde ce qui te fait du bien.</div>') + '</div>' +
+      '<button type="button" class="bouton bouton--clair" id="image"><b>Enregistrer ma carte</b><span>Une image à garder dans tes photos</span></button>' +
+      (mi ? '<button type="button" class="bouton bouton--clair" id="agenda"><b>Ajouter à mon agenda</b><span>Un rappel le ' + dateFr(mi.retour) + '</span></button>' : '') +
+      '<div class="accompagne"><h3>Tu n’as pas à faire ça toute seule</h3><p>Si tu veux, on regarde ta table ensemble, à ton rythme, sans régime ni pesée obligatoire.</p><a class="bouton" href="' + RDV + '"><b>Me faire accompagner</b><span>Un premier rendez-vous en visio avec Anne-Charlotte</span></a></div>' +
+      '<button type="button" class="bouton bouton--clair" id="partager"><b>Envoyer le jeu à une amie</b><span>Le lien du jeu, pas tes réponses</span></button>' +
+      '<p class="rassure" style="max-width:none;text-align:center">Vouloir maigrir reste légitime. Ce jeu ne promet pas ce que fera la balance : il t’aide à prendre soin de ce qu’il y a autour.</p>' +
+      '<div class="nav" style="justify-content:center"><button type="button" class="lien" id="accueil-retour">Revenir à l’accueil</button></div>';
+    montrer(h, 'souvenir');
+    // la carte affichée est exactement celle qu'elle enregistre
+    carteSouvenir(function (cv) {
+      var a = $jeu.querySelector('#apercu'); if (!cv || !a) return;
+      try { var n = a.querySelector('.note'), src = cv.toDataURL('image/png'); a.innerHTML = '<img class="souvenir-img" alt="Ma carte souvenir : mes deux phrases et mon petit test de 7 jours" src="' + src + '">'; if (n) a.appendChild(n); } catch (e) {}
+    });
+    $jeu.querySelector('#image').addEventListener('click', image);
+    var a = $jeu.querySelector('#agenda'); if (a) a.addEventListener('click', agenda);
+    $jeu.querySelector('#partager').addEventListener('click', function () {
+      var b = this.querySelector('span'), d = { title: 'Les Protectooors', text: 'Un petit jeu de 5 minutes : la balance ne voit pas tout.', url: ADRESSE };
+      if (navigator.share) navigator.share(d).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(ADRESSE).then(function () { b.textContent = 'Lien copié, tu peux le coller où tu veux'; });
+      else b.textContent = ADRESSE;
+    });
+    $jeu.querySelector('#accueil-retour').addEventListener('click', accueil);
+  }
+  function telecharger(blob, nom) { var u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = nom; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }
+  function agenda() {
+    var mi = etat.mission, j = mi.retour.replace(/-/g, ''), fin = new Date(mi.retour + 'T12:00:00'); fin.setDate(fin.getDate() + 1);
+    var j2 = fin.getFullYear() + String(fin.getMonth() + 1).padStart(2, '0') + String(fin.getDate()).padStart(2, '0');
+    function ics(s) { return s.replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n'); }
+    var t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//annecharlotte.be//Protectooors//FR', 'BEGIN:VEVENT', 'UID:protectooors-' + j + '@annecharlotte.be', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + j, 'DTEND;VALUE=DATE:' + j2,
+      'SUMMARY:' + ics('Les Protectooors : qu’as-tu observé ?'), 'DESCRIPTION:' + ics('Mon petit test : ' + mi.titre + '. ' + mi.consigne + '\nJe retourne voir sur ' + ADRESSE), 'URL:' + ADRESSE, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    telecharger(new Blob([t], { type: 'text/calendar' }), 'protectooors-rappel.ics');
+  }
+  // La carte souvenir : une vraie carte du jeu, qui se comprend toute seule une semaine plus tard
+  var TEINTES = { cortisooo: '#e5b3aa', ecooo: '#8a8455', ghrelooo: '#b98d45', adipooo: '#3a3833', milieu: '#2e4a38' };
+  function carteSouvenir(fini) {
+    var mi = etat.mission, c = mi && CARTES[mi.carte], fam = c ? c.fam : 'milieu', m = MILIEUX[etat.milieu || 'balance'];
+    var L = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = L; cv.height = H;
+    var x = cv.getContext('2d');
+    function lignes(t, police, larg, max) {
+      x.font = police; var mots = typo(t).split(' '), l = '', r = [];
+      mots.forEach(function (w) { if (x.measureText(l + w).width > larg && l) { r.push(l.trim()); l = ''; } l += w + ' '; }); r.push(l.trim());
+      if (r.length > max) { r = r.slice(0, max); r[max - 1] = r[max - 1].replace(/.{1,3}$/, '…'); }
+      return r;
+    }
+    function boite(y, h, fond) { x.fillStyle = fond; x.beginPath(); x.roundRect(84, y, L - 168, h, 34); x.fill(); }
+    function etiquette(t, y, couleur) { x.fillStyle = couleur; x.font = '700 23px Poppins, sans-serif'; x.fillText(typo(t).toUpperCase(), 120, y); }
+    function phrase(y, fond, encre, petit, texte) {
+      var ls = lignes('« ' + texte + ' »', 'italic 600 38px Poppins, sans-serif', L - 250, 3), h = 84 + ls.length * 52;
+      boite(y, h, fond); etiquette(petit, y + 52, encre === '#fff' ? '#f2d3cd' : '#8a8455');
+      x.fillStyle = encre; x.font = 'italic 600 38px Poppins, sans-serif'; ls.forEach(function (l, n) { x.fillText(l, 120, y + 106 + n * 52); });
+      return y + h + 20;
+    }
+    function dessiner(img) {
+      // le cadre à la couleur de la créature, l'intérieur quadrillé
+      var g = x.createLinearGradient(0, 0, L, H); g.addColorStop(0, TEINTES[fam]); g.addColorStop(1, '#24382b');
+      x.fillStyle = g; x.fillRect(0, 0, L, H);
+      x.save(); x.beginPath(); x.roundRect(30, 30, L - 60, H - 60, 46); x.clip();
+      x.fillStyle = '#f7f4ed'; x.fillRect(0, 0, L, H);
+      x.strokeStyle = '#e9e3d6'; x.lineWidth = 2; x.beginPath();
+      for (var i = 30; i < L; i += 54) { x.moveTo(i, 0); x.lineTo(i, H); } for (var j = 30; j < H; j += 54) { x.moveTo(0, j); x.lineTo(L, j); } x.stroke(); x.restore();
+      // l'en-tête : le jeu, la date, la créature
+      x.fillStyle = '#24382b'; x.font = '800 62px Archivo, sans-serif'; x.fillText('LES PROTECTOOORS', 84, 138);
+      x.fillStyle = '#e5b3aa'; x.beginPath(); x.roundRect(84, 162, 560, 62, 22); x.fill();
+      x.fillStyle = '#24382b'; x.font = 'italic 800 34px Archivo, sans-serif'; x.fillText(typo('Ma partie du ' + dateFr(etat.debut || isoDans(0))), 106, 205);
+      if (img) { var e = Math.min(230 / img.width, 230 / img.height); x.drawImage(img, L - 96 - img.width * e, 52, img.width * e, img.height * e); }
+      if (c) { x.fillStyle = '#5d6b60'; x.font = '600 26px Poppins, sans-serif'; x.fillText(typo('Ma créature à rassurer : ' + FAM[fam].nom + ', ' + FAM[fam].role), 88, 268); }
+      var y = c ? 296 : 262;
+      y = phrase(y, '#fff', '#24382b', 'En regardant ' + m.la.replace('ta ', 'ma ').replace('ton ', 'mon ') + ', je me disais', etat.verdict1);
+      if (etat.verdict2) y = phrase(y, '#2e4a38', '#fff', 'Après avoir vu tout ce qu’il y a autour', etat.verdict2);
+      var p = ids('pese').length, b = ids('bouge').length;
+      x.fillStyle = '#24382b'; x.font = '600 29px Poppins, sans-serif';
+      x.fillText(typo('Sur ma table : ' + p + (p > 1 ? ' cartes pèsent' : ' carte pèse') + ', ' + b + (b > 1 ? ' bougent' : ' bouge') + ' déjà.'), 96, y + 30); y += 62;
+      if (mi) {
+        var cons = lignes(mi.consigne, '500 31px Poppins, sans-serif', L - 250, 3), obs = mi.observe ? lignes('J’observe : ' + mi.observe, '600 29px Poppins, sans-serif', L - 250, 2) : [];
+        var h = 150 + cons.length * 42 + obs.length * 40 + (obs.length ? 14 : 0);
+        boite(y, h, '#f2d3cd'); etiquette('Mon petit test de 7 jours · carte ' + c.titre, y + 52, '#5d6b60');
+        x.fillStyle = '#24382b'; x.font = '800 40px Archivo, sans-serif'; x.fillText(typo(mi.titre).toUpperCase(), 120, y + 106);
+        x.font = '500 31px Poppins, sans-serif'; cons.forEach(function (l, n) { x.fillText(l, 120, y + 154 + n * 42); });
+        x.fillStyle = '#5d6b60'; x.font = '600 29px Poppins, sans-serif'; obs.forEach(function (l, n) { x.fillText(l, 120, y + 168 + cons.length * 42 + n * 40); });
+        y += h + 20;
+      } else {
+        var t = etat.signes.length ? 'Ma prochaine étape : en parler à mon médecin.' : 'Rien ne pèse en ce moment. Je garde ce qui me fait du bien.';
+        boite(y, 110, '#f2d3cd'); x.fillStyle = '#24382b'; x.font = '600 32px Poppins, sans-serif'; x.fillText(typo(t), 120, y + 68); y += 130;
+      }
+      // le pied : quand revenir, et où
+      x.fillStyle = '#24382b'; x.font = '700 31px Poppins, sans-serif';
+      if (mi) x.fillText(typo('Je reviens le ' + dateFr(mi.retour) + ' dire ce que j’ai observé.'), 96, H - 150);
+      x.fillStyle = '#2e4a38'; x.font = '800 30px Archivo, sans-serif'; x.fillText('ANNECHARLOTTE.BE/PROTECTOOORS', 96, H - 102);
+      x.fillStyle = '#5d6b60'; x.font = '600 23px Poppins, sans-serif'; x.fillText(SIGNATURE + ' · La balance ne voit pas tout', 96, H - 64);
+      fini(cv);
+    }
+    var img = new Image(), pret = false;
+    function lancer(i) { if (pret) return; pret = true; try { dessiner(i); } catch (e) { fini(null); } }
+    img.onload = function () { var f = document.fonts && document.fonts.load ? Promise.all(['800 40px Archivo', 'italic 800 34px Archivo', 'italic 600 38px Poppins', '600 29px Poppins', '500 31px Poppins', '700 23px Poppins'].map(function (p) { return document.fonts.load(p); })) : Promise.resolve(); f.then(function () { lancer(img); }, function () { lancer(img); }); };
+    img.onerror = function () { lancer(null); };
+    img.src = creature(fam === 'milieu' ? (etat.milieu || 'balance') : fam, true, true);
+  }
+  function image() {
+    carteSouvenir(function (cv) {
+      if (!cv) return;
+      try { cv.toBlob(function (b) {
+        var f = new File([b], 'ma-carte-protectooors.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] }) && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) navigator.share({ files: [f] }).catch(function () {});
+        else telecharger(b, 'ma-carte-protectooors.png');
+      }); } catch (e) {}
+    });
+  }
+
+  // ---------- L'accueil, et le retour une semaine plus tard
+  function accueil() {
+    $jeu.hidden = true; $accueil.hidden = false; document.body.classList.remove('en-cours'); etat.ecran = ''; sauver();
+    var r = document.getElementById('reprise'), mi = etat.mission, h = '';
+    if (mi) {
+      var c = CARTES[mi.carte];
+      h = '<div class="retour"><div class="kicker">Ton petit test depuis le ' + dateFr(mi.depuis) + ' · ' + c.titre + '</div><h2 style="font-size:22px">' + esc(mi.titre) + '</h2><p>' + esc(mi.consigne) + '</p>' + (mi.observe ? '<p class="aide"><b>Tu observais :</b> ' + esc(mi.observe) + '</p>' : '') + '<p><b>Alors, ça t’a fait du bien ?</b></p>' +
+        '<div class="choix2"><button type="button" class="rep rep--bouge" id="oui">Oui, ça m’a fait du bien</button><button type="button" class="rep" id="non">Pas vraiment, ou pas encore</button></div></div>';
+    } else if (etat.verdict1 && etat.milieu) {
+      h = '<div class="retour"><div class="kicker">Ta partie du ' + dateFr(etat.debut || isoDans(0)) + '</div><p style="margin:0">Ta table t’attend, comme tu l’as laissée.</p><button type="button" class="bouton" id="reprendre" style="margin-top:14px"><b>Reprendre ma partie</b></button></div>';
+    }
+    if (etat.vertes.length) h += '<div class="retour"><div class="kicker">Ta collection</div><p style="margin:0"><b>' + etat.vertes.length + ' carte' + (etat.vertes.length > 1 ? 's' : '') + ' passée' + (etat.vertes.length > 1 ? 's' : '') + ' au vert</b> grâce à toi.</p><div class="collection">' + CARTES.map(function (c, i) { return '<i' + (etat.vertes.indexOf(i) > -1 ? ' class="verte"' : '') + ' title="' + c.titre + '"></i>'; }).join('') + '</div></div>';
+    r.innerHTML = typo(h);
+    var b = document.getElementById('commencer');
+    b.querySelector('b').textContent = h ? 'Recommencer une partie' : 'Commencer ma partie';
+    b.classList.toggle('bouton--clair', !!h);
+    var oui = document.getElementById('oui'), non = document.getElementById('non'), rep = document.getElementById('reprendre');
+    if (oui) oui.addEventListener('click', function () {
+      etat.tri[mi.carte] = 'bouge'; if (etat.vertes.indexOf(mi.carte) < 0) etat.vertes.push(mi.carte); etat.mission = null; sauver();
+      ids('pese').length ? ecranChoix('<b>Bravo. Ta carte « ' + c.titre + ' » passe au vert.</b> Garde ce qui t’a fait du bien. Envie d’en alléger une autre ?') : accueil();
+    });
+    if (non) non.addEventListener('click', function () { ecranTests(mi.carte, '<b>On change de test, pas de toi.</b> Une semaine, c’est court. Garde le même si tu veux lui laisser du temps, ou essaies-en un autre.', true); });
+    if (rep) rep.addEventListener('click', reprendre);
+  }
+  function reprendre() {
+    var e = etat.ecran || '';
+    if (e === 'table' || e === 'milieu' || !(ids('pese').length + ids('bouge').length)) return ecranTable();
+    return ecranRetourne();
+  }
+  document.getElementById('commencer').addEventListener('click', function () {
+    if ((etat.verdict1 || etat.mission) && !confirm('Recommencer une partie ? Ta partie en cours sera remplacée. Ta collection de cartes vertes est gardée.')) return;
+    var v = etat.vertes; etat = vide(); etat.vertes = v; ecranMilieu();
+  });
+  document.getElementById('equipe').innerHTML = Object.keys(FAM).map(function (k) { return '<div>' + creature(k, false) + '<b>' + FAM[k].nom + '</b>' + FAM[k].role + '</div>'; }).join('');
+  document.getElementById('eventail').innerHTML = typo([0, 9, 6].map(function (i) { var c = CARTES[i]; return '<div class="pk f-' + c.fam + '"><div class="pk__in"><div class="pk__tete"><span class="pk__titre">' + c.titre + '</span><span class="pk__heure">' + c.quand + '</span></div><div class="pk__art"><img src="img/m' + (i + 1) + '-p.jpg" alt="" width="760" height="570"></div><p class="pk__dit">« ' + c.pese + ' »</p></div></div>'; }).join(''));
+  var enCours = etat.ecran; accueil(); etat.ecran = enCours;
+})();
+</script>
+<script src="/js/liens-suivi.js" defer></script>
+<script src="/js/consentement.js" defer></script>
+</body>
+</html>
