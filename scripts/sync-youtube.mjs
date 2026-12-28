@@ -125,7 +125,7 @@ async function principal() {
       {
         _commentaire:
           'Généré par scripts/sync-youtube.mjs depuis le flux de la chaîne Manger libre. Ne pas éditer à la main : les choix de vidéos par page sont dans src/data/videos.ts.',
-        chaine: 'https://www.youtube.com/@mangerlibre',
+        chaine: 'https://www.youtube.com/@annecha-mangerlibre',
         majLe: new Date().toISOString().slice(0, 10),
         videos,
       },

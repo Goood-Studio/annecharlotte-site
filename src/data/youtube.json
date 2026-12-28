@@ -1,6 +1,6 @@
 {
   "_commentaire": "Généré par scripts/sync-youtube.mjs depuis le flux de la chaîne Manger libre. Ne pas éditer à la main : les choix de vidéos par page sont dans src/data/videos.ts.",
-  "chaine": "https://www.youtube.com/@mangerlibre",
+  "chaine": "https://www.youtube.com/@annecha-mangerlibre",
   "majLe": "2026-12-01",
   "videos": [
     {
